@@ -142,6 +142,10 @@ def manage(s, entry, R, adr, bars, j0, ser, x, datr=None):
                 dist = rule["k"] * (ser["atr"][j] if kind == "ATR" else unit[kind])
                 t = best - s * dist
                 stop = max(stop, t) if s == 1 else min(stop, t)
+            elif kind.endswith("_loss"):        # EMA as a STOP only: a close beyond the EMA while the trade is losing
+                line = ser[kind[:-5]][j]
+                if not np.isnan(line) and (c - line) * s < 0 and (c - entry) * s < 0:
+                    close_all(c, m); break
             else:                                # close-based: EMA / VWAP cross
                 line = ser[kind][j]
                 if not np.isnan(line) and (c - line) * s < 0:
