@@ -135,8 +135,9 @@ def find_entries(cand, e):
     if e.get("type") == "stop_order":                      # buy stop at the range high / sell stop at the low
         R = orh - orl
         b_pct, b_r = e.get("buffer_pct", 0.0) / 100, e.get("buffer_r", 0.0)
-        hi_lvl = orh * (1 + b_pct) + b_r * R               # optional buffer beyond the range edge
-        lo_lvl = orl * (1 - b_pct) - b_r * R
+        b_c = e.get("buffer_cents", 0.0) / 100
+        hi_lvl = orh * (1 + b_pct) + b_r * R + b_c         # optional buffer beyond the range edge
+        lo_lvl = orl * (1 - b_pct) - b_r * R - b_c
         gap_thru = cand.setdefault("gap_thru", {})
         for j in range(start, len(a)):
             m, op, h, l, c, v = a[j]
