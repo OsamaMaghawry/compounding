@@ -1,0 +1,5 @@
+version,trades,win_rate,profit_factor,avg_win,avg_loss,win_loss_ratio,total,pct,best_trade,worst_trade,worst_day,max_dd,max_dd_pct,days_up,days_down
+"Current: ADR 25%/50%, trail 25% ADR, BE 1x, out 12:00",105,61.0,1.14,74.1,-101.1,0.73,593.0,2.4,242,-774,-463.0,-573.0,-2.3,12,9
+"All out at 2x the range, BE 1x, out 15:55",105,51.4,1.35,164.2,-128.9,1.27,2294.0,9.2,1100,-774,-655.0,-1390.0,-5.6,10,11
+"1x / 2x the range, trail 25% ADR, BE 1x, out 15:55",105,59.0,1.28,134.7,-152.4,0.88,1802.0,7.2,790,-774,-617.0,-1249.0,-5.0,11,10
+"All out at 1x the range, BE 1x, out 12:00",105,56.2,1.35,135.1,-128.6,1.05,2050.0,8.2,548,-774,-682.0,-1018.0,-4.1,13,8
