@@ -11,10 +11,31 @@ if not f.exists():
     o.TEST_START, o.TEST_END, o.MIN_PRICE, o.MIN_RVOL = S, E, 10.0, 2.0
     v.CACHE = f
     v.load_candidates()
-src = open("orb_five_ema.py").read().split("rows = [")[0]
-src = src.replace('CANDS = {m: pickle.load(open(f"/tmp/claude-0/orb_days_p10_{m[0]}_{m[1]}.pkl", "rb")) for m in MONTHS}',
-                  'CANDS = {m: pickle.load(open(f"/tmp/claude-0/orb_days_v3_{m[0]}_{m[1]}.pkl", "rb")) for m in MONTHS}')
-exec(src.replace("MONTHS = [", "MONTHS = [(S, E)]\n_OLD = [", 1).replace("DAYS = [", "DAYS = [d for d in o.trading_days() if S <= d <= E]\n_OLD_DAYS = [", 1))
+import orb_exits as ox
+import orb_tune as tu
+import orb_frozen as fz
+MONTHS = [(S, E)]
+DAYS = [d for d in o.trading_days() if S <= d <= E]
+o.CAPITAL = 25_000
+ADR, DATR = ox.adr_table(), ox.atr_table()
+FILT_A = fz.VERSIONS["A: long+short"][1]
+CANDS = {(S, E): pickle.load(open(f, "rb"))}
+
+
+def full(name, ts):
+    taken = o.portfolio(ts, 5, False, news_required=False, commission_pct="TTP", max_per_day=5)
+    d = pd.DataFrame(taken)
+    st = o.stats(taken, DAYS)
+    win, loss = d[d.pnl > 0].pnl, d[d.pnl < 0].pnl
+    r = {"version": name, "trades": len(d), "win_rate": st["win_pct"], "profit_factor": st["pf"],
+         "avg_win": round(win.mean(), 1), "avg_loss": round(loss.mean(), 1), "win_loss_ratio": round(win.mean() / -loss.mean(), 2),
+         "total": st["total"], "pct": round(st["total"] / o.CAPITAL * 100, 1), "best_trade": round(d.pnl.max()),
+         "worst_trade": round(d.pnl.min()), "worst_day": st["worst_day"], "max_dd": st["max_dd"],
+         "max_dd_pct": round(st["max_dd"] / o.CAPITAL * 100, 1), "days_up": st["days_up"], "days_down": st["days_down"]}
+    print(r, flush=True)
+    return r
+
+
 VERSIONS = [
     ("Current: ADR 25%/50%, trail 25% ADR, BE 1x, out 12:00",
      {"be": 1.0, "targets": [(.25, .5, "ADR"), (.5, .25, "ADR")], "trail": [{"type": "ADR", "k": .25, "start": "t2"}], "exit_at_m": o.hm("12:00")}, .25, "ADR"),
