@@ -1,0 +1,2 @@
+version,2025-11,2025-12,2026-01,2026-02,2026-03,2026-04,2026-05,2026-06,2026-07,2026-08,2026-09,total,pct,trades,win_rate,profit_factor,avg_win,avg_loss,win_loss,positive_months,worst_month,worst_day,max_dd_pct
+pb1 | stop 1/3 into of range | close vs 9 EMA 1-min from entry | BE none | all out 3x risk,-444,-143,-392,-59,746,-724,-608,146,-689,-453,73,-2547.0,-10.2,1149,35.0,0.88,45.5,-27.9,1.63,3,-724,-339.0,-10.8
