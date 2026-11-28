@@ -1,0 +1,2 @@
+version,2025-11,2025-12,2026-01,2026-02,2026-03,2026-04,2026-05,2026-06,2026-07,2026-08,2026-09,total,pct,trades,trades_per_day,reentries,reentry_pnl,win_rate,profit_factor,avg_win,avg_loss,win_loss,stopped_pct,positive_months,worst_month,worst_day,max_dd_pct
+1-min candle close beyond range + higher volume | stop past breakout candle -5c | with 10-min re-entry,-388,-29,-1079,-1195,-2320,-179,415,-185,327,-707,-1152,-6492,-26.0,1374,6.0,387,-2444,35.5,0.81,56.9,-38.7,1.47,57.4,2,-2320,-1184,-26.2
