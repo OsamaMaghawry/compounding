@@ -26,3 +26,5 @@ results/orb/run_buffer.log
 results/orb/run_grades.log
 results/orb/run_ttp.log
 results/orb/run_pb_*.log
+results/orb/run_els*.log
+results/orb/run_pb_q*.log
