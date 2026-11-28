@@ -108,6 +108,8 @@ def manage(s, entry, R, adr, bars, j0, ser, x, datr=None):
         adverse, fav = (l, h) if s == 1 else (h, l)
         if (adverse - stop) * s <= 0:
             close_all(op if (op - stop) * s <= 0 else stop, m); break
+        if x.get("fail_exit_min") and m - bars[j0, 0] < x["fail_exit_min"] and (c - x["fail_level"]) * s < 0:
+            close_all(c, m); break                  # a 1-min close back inside the range soon after the fill: out
         best = max(best, fav) if s == 1 else min(best, fav)
         day_hi, day_lo = max(day_hi, h), min(day_lo, l)
         for i in range(hit, len(tgts)):
@@ -228,6 +230,62 @@ def pullback_entries(cand, mode):
     return out
 
 
+def confirm_entries(cand, mode):
+    """5-min range entries with a confirmation layer (stop at the other side of the range):
+    hold3    - after the first trade beyond the range, buy at the close of the 3rd minute if none of the 3 one-minute
+               closes (breakout bar included) went back inside the range
+    strong   - buy at the close of the breakout bar only if it closes beyond the range in the top 30% of its own bar
+    pullhold - after the breakout, wait (max 15 min) for a pullback bar (closes against the move) that stays in the outer
+               quarter of the range or beyond, then buy on a break of that bar's high (low for shorts); cancelled if a
+               1-min close goes deeper than the outer quarter of the range"""
+    a = cand["bars"]
+    m_ = a[:, 0]
+    rng = a[m_ < 5]
+    if len(rng) < 3 or rng[0, 0] > 2:
+        return {}
+    orh, orl = rng[:, 2].max(), rng[:, 3].min()
+    R = orh - orl
+    if R <= 0:
+        return {}
+    last_entry = o.hm(o.LAST_ENTRY)
+    out = {}
+    for side in ("long", "short"):
+        s = 1 if side == "long" else -1
+        level = orh if s == 1 else orl
+        quarter = level - s * 0.25 * R
+        j0 = next((j for j in range(len(a)) if a[j, 0] >= 5 and a[j, 0] <= last_entry and
+                   ((a[j, 2] > level) if s == 1 else (a[j, 3] < level))), None)
+        if j0 is None:
+            continue
+        if mode == "hold3":
+            if j0 + 2 >= len(a) or a[j0 + 2, 0] > last_entry:
+                continue
+            if all((a[k, 4] - level) * s > 0 for k in (j0, j0 + 1, j0 + 2)):
+                out[side] = (a[j0 + 2, 0], a[j0 + 2, 4] * (1 + s * SLIP), orh, orl, j0 + 3, None)
+        elif mode == "strong":
+            mm, op, h, l, c = a[j0, :5]
+            pos = (c - l) / (h - l) if h > l else 0.5
+            pos = pos if s == 1 else 1 - pos
+            if (c - level) * s > 0 and pos >= 0.7:
+                out[side] = (mm, c * (1 + s * SLIP), orh, orl, j0 + 1, None)
+        elif mode == "pullhold":
+            trigger = None
+            for k in range(j0 + 1, min(len(a), j0 + 16)):
+                mm, op, h, l, c, vol = a[k]
+                if mm > last_entry or (c - quarter) * s < 0:
+                    break
+                if trigger is not None and ((h > trigger) if s == 1 else (l < trigger)):
+                    fill = (max(op, trigger) if s == 1 else min(op, trigger)) * (1 + s * SLIP)
+                    out[side] = (mm, fill, orh, orl, k + 1, None)
+                    break
+                pulled = (c < op) if s == 1 else (c > op)
+                holds = ((l - quarter) * s >= 0) if s == 1 else ((quarter - h) * -s >= 0)
+                holds = (l >= quarter) if s == 1 else (h <= quarter)
+                if pulled and holds:
+                    trigger = h if s == 1 else l
+    return out
+
+
 def trades(cands, x, adr, vwap_filter=False, datr_tab=None):
     out = []
     for cand in cands:
@@ -244,6 +302,8 @@ def trades(cands, x, adr, vwap_filter=False, datr_tab=None):
             continue                             # 15/30-min range: first 15 minutes (known at 09:45)
         if ENTRY_MODE == "breakout":
             ents = {k_: tuple(v_) + (None,) for k_, v_ in v.find_entries(cand, ENTRY).items()}
+        elif ENTRY_MODE in ("hold3", "strong", "pullhold"):
+            ents = confirm_entries(cand, ENTRY_MODE)
         else:
             ents = pullback_entries(cand, ENTRY_MODE)
         if not ents:
@@ -273,7 +333,10 @@ def trades(cands, x, adr, vwap_filter=False, datr_tab=None):
             d_atr = (datr_tab or {}).get((cand["ticker"], cand["day"]))
             if x.get("be_atr") and not d_atr:
                 continue
-            pnl, exit_m, fills = manage(s, entry, R, a_, bars, nxt, ser, dict(x, stop=stop), d_atr)
+            xx = dict(x, stop=stop)
+            if x.get("fail_exit_min"):              # early failure exit: level of the range edge for this trade
+                xx["fail_level"] = orh if s == 1 else orl
+            pnl, exit_m, fills = manage(s, entry, R, a_, bars, nxt, ser, xx, d_atr)
             out.append({"ticker": cand["ticker"], "day": cand["day"], "side": side, "entry_m": int(m),
                         "entry": entry, "risk": risk, "pnl_ps": pnl, "r": pnl / risk, "exit_m": int(exit_m),
                         "rvol": (cand["rvol_n"][ENTRY["or"]] if "rvol_n" in cand else (cand["rvol5"] if ENTRY["or"] == 5 else cand["rvol"])), "gap": cand["gap"],
