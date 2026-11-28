@@ -7,9 +7,13 @@ import orb_exits as ox
 import orb_frozen as fz
 import orb_tune as tu
 import os
-ALL_MONTHS = {"2026-04": ("2026-04-17", "2026-05-16"), "2026-06": ("2026-06-17", "2026-07-16"),
-              "2026-07": ("2026-07-17", "2026-08-16"), "2026-09": ("2026-09-17", "2026-10-16")}
-MONTHS = list(ALL_MONTHS.values())   # the losing months only
+ALL_MONTHS = {"2025-11": ("2025-11-17", "2025-12-16"), "2025-12": ("2025-12-17", "2026-01-16"),
+              "2026-01": ("2026-01-17", "2026-02-16"), "2026-02": ("2026-02-17", "2026-03-16"),
+              "2026-03": ("2026-03-17", "2026-04-16"), "2026-04": ("2026-04-17", "2026-05-16"),
+              "2026-05": ("2026-05-17", "2026-06-16"), "2026-06": ("2026-06-17", "2026-07-16"),
+              "2026-07": ("2026-07-17", "2026-08-16"), "2026-08": ("2026-08-17", "2026-09-16"),
+              "2026-09": ("2026-09-17", "2026-10-16")}
+MONTHS = list(ALL_MONTHS.values())   # all 11 months
 o.CAPITAL = 25_000
 ADR, DATR = ox.adr_table(), ox.atr_table()
 FILT = fz.VERSIONS["A: long+short"][1]
@@ -36,5 +40,5 @@ for name, x in VERSIONS:
              avg_loss=round(d[d.pnl < 0].pnl.mean(), 1), worst_day=st["worst_day"], max_dd_pct=round(st["max_dd"] / 250, 1))
     rows.append(r)
     print(r, flush=True)
-pd.DataFrame(rows).to_csv(f"{o.OUT_DIR}/be_half_losing_months.csv", index=False)
+pd.DataFrame(rows).to_csv(f"{o.OUT_DIR}/be_half_11months.csv", index=False)
 print("ALL DONE")
