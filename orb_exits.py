@@ -75,7 +75,7 @@ LAST_INFO = {}   # details of the last managed trade (best price reached, breake
 
 def manage(s, entry, R, adr, bars, j0, ser, x, datr=None):
     """Runs exit rules x from bar j0. Units: 'R' = range size, 'ADR' = average daily range."""
-    unit = {"R": R, "ADR": adr}
+    unit = {"R": R, "ADR": adr, "RISK": x.get("risk_abs", R)}   # RISK = the trade's own stop distance
     stop = x["stop"]
     tgts = [(entry + s * k * unit[u], frac) for k, frac, u in x.get("targets", [])]
     remaining, pnl, hit, be, best, exit_m = 1.0, 0.0, 0, False, entry, None
@@ -327,13 +327,16 @@ def trades(cands, x, adr, vwap_filter=False, datr_tab=None):
             if x.get("stop_cap_pct"):                # never more than this % from the entry
                 cap = entry * (1 - s * x["stop_cap_pct"] / 100)
                 stop = max(stop, cap) if s == 1 else min(stop, cap)
+            if x.get("force_stop_frac") is not None:   # stop inside the range, whatever the entry type sets
+                f_ = x["force_stop_frac"]
+                stop = (orl + R * f_) if s == 1 else (orh - R * f_)
             risk = (entry - stop) * s
             if risk <= 0:
                 continue
             d_atr = (datr_tab or {}).get((cand["ticker"], cand["day"]))
             if x.get("be_atr") and not d_atr:
                 continue
-            xx = dict(x, stop=stop)
+            xx = dict(x, stop=stop, risk_abs=risk)
             if x.get("fail_exit_min"):              # early failure exit: level of the range edge for this trade
                 xx["fail_level"] = orh if s == 1 else orl
             pnl, exit_m, fills = manage(s, entry, R, a_, bars, nxt, ser, xx, d_atr)
