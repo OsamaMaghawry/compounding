@@ -17,8 +17,15 @@ MONTHS = list(ALL_MONTHS.values())   # all 11 months
 o.CAPITAL = 25_000
 ADR, DATR = ox.adr_table(), ox.atr_table()
 FILT = fz.VERSIONS["A: long+short"][1]
-VERSIONS = [("All out at 1x, BE at 1x (current)", {"be": 1.0, "targets": [(1, 1.0, "R")], "trail": [], "exit_at_m": o.hm("12:00")}),
-            ("All out at 1x, BE at 0.5x", {"be": 0.5, "targets": [(1, 1.0, "R")], "trail": [], "exit_at_m": o.hm("12:00")})]
+T1 = {"targets": [(1, 1.0, "R")], "trail": [], "exit_at_m": o.hm("12:00")}
+T2 = {"targets": [(2, 1.0, "R")], "trail": [], "exit_at_m": o.hm("15:55")}
+STEP = [(0.5, -0.25)]          # at +0.5x the range: stop to the upper quarter of the range (entry - 0.25x range)
+VERSIONS = [("All out at 1x, BE at 1x (current)", dict(T1, be=1.0)),
+            ("All out at 1x, BE at 0.5x", dict(T1, be=0.5)),
+            ("All out at 1x, at 0.5x stop to upper quarter", dict(T1, be=1.0, steps=STEP)),
+            ("All out at 2x, BE at 1x", dict(T2, be=1.0)),
+            ("All out at 2x, BE at 0.5x", dict(T2, be=0.5)),
+            ("All out at 2x, at 0.5x stop to upper quarter, at 1x BE", dict(T2, be=1.0, steps=STEP))]
 CANDS = {m: pickle.load(open(f"/tmp/claude-0/orb_days_v3_{m[0]}_{m[1]}.pkl", "rb")) for m in MONTHS}
 rows = []
 for name, x in VERSIONS:
@@ -40,5 +47,5 @@ for name, x in VERSIONS:
              avg_loss=round(d[d.pnl < 0].pnl.mean(), 1), worst_day=st["worst_day"], max_dd_pct=round(st["max_dd"] / 250, 1))
     rows.append(r)
     print(r, flush=True)
-pd.DataFrame(rows).to_csv(f"{o.OUT_DIR}/be_half_11months.csv", index=False)
+pd.DataFrame(rows).to_csv(f"{o.OUT_DIR}/stop_steps_11months.csv", index=False)
 print("ALL DONE")

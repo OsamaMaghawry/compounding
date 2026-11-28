@@ -124,6 +124,10 @@ def manage(s, entry, R, adr, bars, j0, ser, x, datr=None):
                 stop = max(stop, lvl) if s == 1 else min(stop, lvl)
         if remaining <= 1e-9:
             exit_m = m; break
+        for trig, off in x.get("steps", []):    # (trigger in R, new stop relative to the entry in R), e.g. (0.5, -0.25)
+            if (fav - (entry + s * trig * R)) * s >= 0:
+                lvl = entry + s * off * R
+                stop = max(stop, lvl) if s == 1 else min(stop, lvl)
         be_move = x["be_atr"] * datr if x.get("be_atr") else (x["be"] * R if x.get("be") is not None else None)
         if be_move is not None and not be and (fav - (entry + s * be_move)) * s >= 0:
             lvl = entry + s * x.get("be_lock", 0) * R
