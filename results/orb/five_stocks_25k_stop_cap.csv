@@ -1,0 +1,4 @@
+version,trades,win_rate,profit_factor,avg_win,avg_loss,win_loss_ratio,total,pct,best_trade,worst_trade,worst_day,max_dd,max_dd_pct,days_up,days_down,months_positive,m1,m2,m3,m4,m5,m6
+Current: trail 25% ADR (no cap),620,64.2,1.27,63.6,-89.8,0.71,5357.0,21.4,242,-505,-806.0,-964.0,-3.9,78,46,5,-342,1077,1993,1475,804,350
+Stop cap 3%,620,59.8,1.1,62.7,-85.3,0.73,2021.0,8.1,222,-171,-390.0,-995.0,-4.0,66,58,4,-642,652,1235,932,339,-496
+Stop cap 2%,620,54.7,1.05,62.4,-71.6,0.87,1058.0,4.2,222,-168,-326.0,-959.0,-3.8,61,63,4,-754,134,871,875,241,-310

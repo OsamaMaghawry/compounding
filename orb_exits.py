@@ -252,6 +252,9 @@ def trades(cands, x, adr, vwap_filter=False, datr_tab=None):
                 if not d_atr0:
                     continue
                 stop = entry - s * x["stop_atr"] * d_atr0
+            if x.get("stop_cap_pct"):                # never more than this % from the entry
+                cap = entry * (1 - s * x["stop_cap_pct"] / 100)
+                stop = max(stop, cap) if s == 1 else min(stop, cap)
             risk = (entry - stop) * s
             if risk <= 0:
                 continue
