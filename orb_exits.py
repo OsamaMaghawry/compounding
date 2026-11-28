@@ -226,9 +226,13 @@ def trades(cands, x, adr, vwap_filter=False, datr_tab=None):
         a_ = adr.get((cand["ticker"], cand["day"]))
         if not a_:
             continue
-        if ENTRY["or"] == 5 and (cand["rvol5"] < o.MIN_RVOL or cand["price5"] < o.MIN_PRICE):
+        if "rvol_n" in cand:                     # relative volume and price over the range's own length
+            n_ = ENTRY["or"]
+            if cand["rvol_n"][n_] < o.MIN_RVOL or cand["price_n"][n_] < o.MIN_PRICE:
+                continue
+        elif ENTRY["or"] == 5 and (cand["rvol5"] < o.MIN_RVOL or cand["price5"] < o.MIN_PRICE):
             continue                             # stocks in play judged on what is known at 09:35
-        if ENTRY["or"] != 5 and cand["rvol"] < o.MIN_RVOL:
+        elif ENTRY["or"] != 5 and cand["rvol"] < o.MIN_RVOL:
             continue                             # 15/30-min range: first 15 minutes (known at 09:45)
         if ENTRY_MODE == "breakout":
             ents = {k_: tuple(v_) + (None,) for k_, v_ in v.find_entries(cand, ENTRY).items()}
@@ -264,8 +268,8 @@ def trades(cands, x, adr, vwap_filter=False, datr_tab=None):
             pnl, exit_m, fills = manage(s, entry, R, a_, bars, nxt, ser, dict(x, stop=stop), d_atr)
             out.append({"ticker": cand["ticker"], "day": cand["day"], "side": side, "entry_m": int(m),
                         "entry": entry, "risk": risk, "pnl_ps": pnl, "r": pnl / risk, "exit_m": int(exit_m),
-                        "rvol": cand["rvol5"] if ENTRY["or"] == 5 else cand["rvol"], "gap": cand["gap"],
-                        "fills": fills, "R": R, "adr": a_, "price5": cand.get("price5"),
+                        "rvol": (cand["rvol_n"][ENTRY["or"]] if "rvol_n" in cand else (cand["rvol5"] if ENTRY["or"] == 5 else cand["rvol"])), "gap": cand["gap"],
+                        "fills": fills, "R": R, "adr": a_, "price5": cand["price_n"][ENTRY["or"]] if "rvol_n" in cand else cand.get("price5"),
                         "gap_thru": cand.get("gap_thru", {}).get(side, False)})
     return out
 

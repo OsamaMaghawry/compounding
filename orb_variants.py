@@ -16,6 +16,7 @@ import pandas as pd
 import orb_backtest as o
 
 OR_LENGTHS = (5, 15, 30)
+RANGE_LENGTHS = (5, 10, 15, 30)   # opening range lengths with their own relative volume
 CACHE = Path(f"/tmp/claude-0/orb_days2_{o.TEST_START}_{o.TEST_END}.pkl")   # derived from saved data, rebuilt for free
 SLIP = o.SLIPPAGE_PCT / 100
 EXIT_AT = o.hm(o.EXIT_TIME)
@@ -30,16 +31,20 @@ def candidate_days(ticker):
         return []
     days = o.trading_days()
     info = o.daily_info(ticker, days)
-    hist, out = {}, []
+    hist, hist_n, out = {}, {}, []
     for day, g in df.groupby("day", sort=True):
         a = g[["m", "open", "high", "low", "close", "volume"]].to_numpy(float)
         first = a[a[:, 0] < 15]
         if len(first) < 9 or first[0, 0] > 2:
             continue
         v15, v5 = first[:, 5].sum(), a[a[:, 0] < 5][:, 5].sum()
+        vol_n = {n: a[a[:, 0] < n][:, 5].sum() for n in RANGE_LENGTHS}
+        px_n = {n: (a[a[:, 0] < n][-1, 4] if (a[:, 0] < n).any() else first[-1, 4]) for n in RANGE_LENGTHS}
         i = days.index(day)
         prior = [hist[d] for d in days[max(0, i - o.RVOL_LOOKBACK_DAYS):i] if d in hist]
+        prior_n = [hist_n[d] for d in days[max(0, i - o.RVOL_LOOKBACK_DAYS):i] if d in hist_n]
         hist[day] = (v5, v15)
+        hist_n[day] = vol_n
         if not (o.TEST_START <= day <= o.TEST_END) or day not in info or len(prior) < o.MIN_RVOL_HISTORY_DAYS:
             continue
         m5, m15 = np.mean([p[0] for p in prior]), np.mean([p[1] for p in prior])
@@ -47,9 +52,13 @@ def candidate_days(ticker):
         rvol5 = v5 / m5 if m5 > 0 else 0            # first 5 minutes (known at 09:35)
         prev_close, adv = info[day]
         price5 = a[a[:, 0] < 5][-1, 4] if (a[:, 0] < 5).any() else first[-1, 4]
-        if max(rvol, rvol5) < o.MIN_RVOL or min(first[-1, 4], price5) < o.MIN_PRICE or adv < o.MIN_AVG_DAILY_VOLUME:
+        rvol_n = {n: (vol_n[n] / np.mean([p[n] for p in prior_n]) if np.mean([p[n] for p in prior_n]) > 0 else 0)
+                  for n in RANGE_LENGTHS}           # relative volume over each range length (known when that range ends)
+        if max(list(rvol_n.values()) + [rvol, rvol5]) < o.MIN_RVOL or adv < o.MIN_AVG_DAILY_VOLUME or \
+                max(px_n.values()) < o.MIN_PRICE:
             continue
         out.append({"ticker": ticker, "day": day, "rvol": round(rvol, 2), "rvol5": round(rvol5, 2), "price5": price5,
+                    "rvol_n": {n: round(r, 2) for n, r in rvol_n.items()}, "price_n": px_n,
                     "gap": round((a[0, 1] / prev_close - 1) * 100, 2), "bars": a})
     return out
 
