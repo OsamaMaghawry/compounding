@@ -70,6 +70,9 @@ def series(bars):
     return {"ema9": ema(c, 9), "ema20": ema(c, 20), "vwap": vwap, "ema9_5": ema9_5, "atr": atr}
 
 
+LAST_INFO = {}   # details of the last managed trade (best price reached, breakeven, targets hit)
+
+
 def manage(s, entry, R, adr, bars, j0, ser, x, datr=None):
     """Runs exit rules x from bar j0. Units: 'R' = range size, 'ADR' = average daily range."""
     unit = {"R": R, "ADR": adr}
@@ -143,6 +146,7 @@ def manage(s, entry, R, adr, bars, j0, ser, x, datr=None):
             close_all(c, m); break
     if remaining > 1e-9:
         close_all(bars[-1, 4], bars[-1, 0])
+    LAST_INFO.update(best=best, be=be, targets_hit=hit, stop_final=stop)
     return pnl, exit_m, fills
 
 
@@ -269,7 +273,8 @@ def trades(cands, x, adr, vwap_filter=False, datr_tab=None):
             out.append({"ticker": cand["ticker"], "day": cand["day"], "side": side, "entry_m": int(m),
                         "entry": entry, "risk": risk, "pnl_ps": pnl, "r": pnl / risk, "exit_m": int(exit_m),
                         "rvol": (cand["rvol_n"][ENTRY["or"]] if "rvol_n" in cand else (cand["rvol5"] if ENTRY["or"] == 5 else cand["rvol"])), "gap": cand["gap"],
-                        "fills": fills, "R": R, "adr": a_, "price5": cand["price_n"][ENTRY["or"]] if "rvol_n" in cand else cand.get("price5"),
+                        "fills": fills, "R": R, "adr": a_, "mfe_r": (LAST_INFO["best"] - entry) * s / risk,
+                        "be_hit": LAST_INFO["be"], "targets_hit": LAST_INFO["targets_hit"], "price5": cand["price_n"][ENTRY["or"]] if "rvol_n" in cand else cand.get("price5"),
                         "gap_thru": cand.get("gap_thru", {}).get(side, False)})
     return out
 
