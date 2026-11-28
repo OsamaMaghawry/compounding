@@ -1,0 +1,2 @@
+version,2025-11,2025-12,2026-01,2026-02,2026-03,2026-04,2026-05,2026-06,2026-07,2026-08,2026-09,total,pct,trades,trades_per_day,avg_capital_per_day,win_rate,profit_factor,avg_win,avg_loss,win_loss,positive_months,worst_month,worst_day,max_dd_pct
+"2. Top-5 only, breakout bar vol >= 0.5x, stop middle of range",-495,744,102,-385,-191,-33,564,-488,-775,234,-768,-1490.0,-6.0,349,1.5,7552,59.3,0.91,68.7,-110.7,0.62,4,-775,-853.0,-8.9

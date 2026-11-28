@@ -266,6 +266,14 @@ def confirm_entries(cand, mode):
                 continue
             if all((a[k, 4] - level) * s > 0 for k in (j0, j0 + 1, j0 + 2)):
                 out[side] = (a[j0 + 2, 0], a[j0 + 2, 4] * (1 + s * SLIP), orh, orl, j0 + 3, None)
+        elif mode == "volbar":                   # breakout bar volume >= k x the range's average 1-min volume
+            mm, op, h, l, c, vol = a[j0]
+            avg_rng_vol = rng[:, 5].mean()
+            pos = (c - l) / (h - l) if h > l else 0.5
+            pos = pos if s == 1 else 1 - pos
+            if (c - level) * s > 0 and vol >= ENTRY.get("vol_mult", 2.0) * avg_rng_vol and \
+                    (not ENTRY.get("strong_close") or pos >= 0.7):
+                out[side] = (mm, c * (1 + s * SLIP), orh, orl, j0 + 1, None)
         elif mode == "strong":
             mm, op, h, l, c = a[j0, :5]
             pos = (c - l) / (h - l) if h > l else 0.5
@@ -306,7 +314,7 @@ def trades(cands, x, adr, vwap_filter=False, datr_tab=None):
             continue                             # 15/30-min range: first 15 minutes (known at 09:45)
         if ENTRY_MODE == "breakout":
             ents = {k_: tuple(v_) + (None,) for k_, v_ in v.find_entries(cand, ENTRY).items()}
-        elif ENTRY_MODE in ("hold3", "strong", "pullhold"):
+        elif ENTRY_MODE in ("hold3", "strong", "pullhold", "volbar"):
             ents = confirm_entries(cand, ENTRY_MODE)
         else:
             ents = pullback_entries(cand, ENTRY_MODE)

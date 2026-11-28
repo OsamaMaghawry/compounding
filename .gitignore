@@ -28,3 +28,4 @@ results/orb/run_ttp.log
 results/orb/run_pb_*.log
 results/orb/run_els*.log
 results/orb/run_pb_q*.log
+results/orb/run_q*.log
