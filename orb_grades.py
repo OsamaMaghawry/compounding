@@ -46,22 +46,53 @@ def run_month(s, e):
         for t in first.values():
             t["rank"] = rank.get((t["ticker"], t["day"]), 999)
         out[name] = list(first.values())
+    # when each A-list stock fails: touched its range edge and closed back inside without confirming, or no
+    # confirmation by 10:00 (minute 30)
+    conf = {(t["ticker"], t["day"]): t["entry_m"] for t in out["10c"]}
+    fail = {}
+    for c in cands:
+        k = (c["ticker"], c["day"])
+        if rank.get(k, 999) > 5:
+            continue
+        a = c["bars"]; m = a[:, 0]
+        rng = a[m < 5]
+        if not len(rng):
+            continue
+        orh, orl = rng[:, 2].max(), rng[:, 3].min()
+        f = 30
+        touched = False
+        for j in np.where((m >= 5) & (m < 30))[0]:
+            if a[j, 2] > orh or a[j, 3] < orl:
+                touched = True
+            if touched and orl <= a[j, 4] <= orh:
+                f = int(m[j]); break
+        cm = conf.get(k)
+        fail[k] = None if (cm is not None and cm <= f) else f
+    out["alist"] = {k: (conf.get(k) if fail.get(k) is None else None, fail.get(k)) for k in fail}
     return out
 
 
-def portfolio(ts, a_size, b_size, a_only_top5=True):
+def portfolio(ts, a_size, b_size, a_only_top5=True, alist=None):
     taken = []
     by_day = {}
     for t in ts:
         by_day.setdefault(t["day"], []).append(t)
     for day, lst in by_day.items():
         n = 0
+        events = {k: v for k, v in (alist or {}).items() if k[1] == day}
         for t in sorted(lst, key=lambda t: (t["entry_m"], t["rank"])):
             if n >= 5:
                 break
             if t["rank"] <= 5:
+                if alist is not None and events.get((t["ticker"], day), (None, None))[0] is None:
+                    continue                          # this A-list stock failed before confirming: no A trade
                 size, grade = a_size, "A"
             elif t["rank"] <= 10 and b_size:
+                # slots still reserved for A-list stocks that have neither confirmed nor failed yet
+                pending = sum(1 for (cm, fm) in events.values()
+                              if (cm is not None and cm > t["entry_m"]) or (fm is not None and fm >= t["entry_m"]))
+                if n + pending >= 5:
+                    continue
                 size, grade = b_size, "B"
             elif not a_only_top5:
                 size, grade = a_size, "any"
@@ -90,7 +121,7 @@ for name, kind, a_sz, b_sz, top5 in VERS:
     r = {"version": name}
     parts = []
     for m in MONTHS:
-        d = portfolio(data[m][kind], a_sz, b_sz, top5)
+        d = portfolio(data[m][kind], a_sz, b_sz, top5, data[m]["alist"] if top5 else None)
         r[m[0][:7]] = round(d.pnl.sum()) if len(d) else 0
         parts.append(d)
     d = pd.concat(parts)
