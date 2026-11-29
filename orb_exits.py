@@ -112,6 +112,20 @@ def manage(s, entry, R, adr, bars, j0, ser, x, datr=None):
             close_all(c, m); break                  # a 1-min close back inside the range soon after the fill: out
         if x.get("fail_exit_5m") and int(m) % 5 == 4 and (c - x["fail_level"]) * s < 0:
             close_all(c, m); break                  # a 5-min close back inside the range: out
+        lr = x.get("loss_rule")                  # loss exit until breakeven: middle / quarter of the range / VWAP
+        if lr and not be:
+            lv = []
+            if "mid" in lr["levels"]:
+                lv.append(x["edge"] - s * 0.5 * R)
+            if "q" in lr["levels"]:
+                lv.append(x["edge"] - s * 0.25 * R)
+            if "vwap" in lr["levels"] and j > 0 and (ser["vwap"][j - 1] - entry) * s < 0:
+                lv.append(ser["vwap"][j - 1])
+            level = max(lv) if s == 1 else min(lv)   # the one closest to the entry
+            if lr["mode"] == "cross" and (adverse - level) * s <= 0:
+                close_all(op if (op - level) * s <= 0 else level, m); break
+            if lr["mode"] == "close" and (c - level) * s < 0:
+                close_all(c, m); break
         best = max(best, fav) if s == 1 else min(best, fav)
         day_hi, day_lo = max(day_hi, h), min(day_lo, l)
         for i in range(hit, len(tgts)):
@@ -350,7 +364,7 @@ def trades(cands, x, adr, vwap_filter=False, datr_tab=None):
             d_atr = (datr_tab or {}).get((cand["ticker"], cand["day"]))
             if x.get("be_atr") and not d_atr:
                 continue
-            xx = dict(x, stop=stop, risk_abs=risk)
+            xx = dict(x, stop=stop, risk_abs=risk, edge=orh if s == 1 else orl)
             if x.get("fail_exit_min") or x.get("fail_exit_5m"):   # failure exit: the range edge for this trade
                 xx["fail_level"] = orh if s == 1 else orl
             pnl, exit_m, fills = manage(s, entry, R, a_, bars, nxt, ser, xx, d_atr)
