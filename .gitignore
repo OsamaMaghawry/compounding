@@ -30,3 +30,4 @@ results/orb/run_els*.log
 results/orb/run_pb_q*.log
 results/orb/run_q*.log
 results/orb/run_re*.log
+results/orb/run_rs_*.log
