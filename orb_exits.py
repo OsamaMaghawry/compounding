@@ -110,6 +110,8 @@ def manage(s, entry, R, adr, bars, j0, ser, x, datr=None):
             close_all(op if (op - stop) * s <= 0 else stop, m); break
         if x.get("fail_exit_min") and m - bars[j0, 0] < x["fail_exit_min"] and (c - x["fail_level"]) * s < 0:
             close_all(c, m); break                  # a 1-min close back inside the range soon after the fill: out
+        if x.get("fail_exit_5m") and int(m) % 5 == 4 and (c - x["fail_level"]) * s < 0:
+            close_all(c, m); break                  # a 5-min close back inside the range: out
         best = max(best, fav) if s == 1 else min(best, fav)
         day_hi, day_lo = max(day_hi, h), min(day_lo, l)
         for i in range(hit, len(tgts)):
@@ -349,7 +351,7 @@ def trades(cands, x, adr, vwap_filter=False, datr_tab=None):
             if x.get("be_atr") and not d_atr:
                 continue
             xx = dict(x, stop=stop, risk_abs=risk)
-            if x.get("fail_exit_min"):              # early failure exit: level of the range edge for this trade
+            if x.get("fail_exit_min") or x.get("fail_exit_5m"):   # failure exit: the range edge for this trade
                 xx["fail_level"] = orh if s == 1 else orl
             pnl, exit_m, fills = manage(s, entry, R, a_, bars, nxt, ser, xx, d_atr)
             out.append({"ticker": cand["ticker"], "day": cand["day"], "side": side, "entry_m": int(m),
