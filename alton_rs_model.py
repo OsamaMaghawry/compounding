@@ -1,5 +1,40 @@
 import os
+import sys
 import json
+
+
+class _Tee:
+    """Every printed line goes to the screen/task log AND to alton_run_log.txt, written immediately (no buffering),
+    so the progress can be followed while the run is still going."""
+    def __init__(self, stream, path):
+        self.stream, self.file = stream, open(path, "a", buffering=1)
+
+    def write(self, data):
+        try:
+            self.stream.write(data); self.stream.flush()
+        except Exception:
+            pass
+        try:
+            self.file.write(data)
+        except Exception:
+            pass
+        return len(data)
+
+    def flush(self):
+        for x in (self.stream, self.file):
+            try:
+                x.flush()
+            except Exception:
+                pass
+
+
+if not isinstance(sys.stdout, _Tee) and __name__ == "__main__":
+    try:
+        sys.stdout = _Tee(sys.stdout, "alton_run_log.txt")
+        sys.stderr = _Tee(sys.stderr, "alton_run_log.txt")
+        print(f"\n===== run started {__import__('datetime').datetime.now():%Y-%m-%d %H:%M:%S} =====")
+    except Exception:
+        pass
 import numpy as np
 import pandas as pd
 import yfinance as yf
@@ -51,6 +86,8 @@ MIN_TRADE_VALUE = 500               # never place an Alton order smaller than th
 MIN_CONFIDENCE_TO_SWITCH = 0.65     # a BUY/SELL flip with less than 65% confidence is ignored (your original confidence_threshold)
 SH_HEDGE_ENABLED = True             # normal mode: SELL cycles build the monthly SH hedge (SH_MONTHLY_ALLOCATION)
 ORDER_WAIT_MINUTES = 30             # how long to wait for orders to fill before cancelling what is left
+ORDER_MARKET_AFTER_MINUTES = 10     # regular session: an order still open after this many minutes becomes a market order
+                                    # (pre-market / after-hours: the limit keeps moving 0.05% a minute toward the market, max 1%)
 EXTENDED_HOURS_TRADING = True       # True = also trade in pre-market (4:00-9:30 ET) and after-hours (16:00-20:00 ET;
                                     # 13:00-17:00 on half days) with extended-hours limit orders. Overnight/weekends: no trading
 
@@ -1682,9 +1719,11 @@ def monitor_orders_loop(api):
     while monitor_thread_running:
         try:
             with order_lock:
-                if not active_orders:
-                    time.sleep(2)
-                    continue
+                idle = not active_orders
+            if idle:
+                time.sleep(2)
+                continue
+            with order_lock:
 
                 current_prices = get_prices(api, [o['ticker'] for o in active_orders.values()])   # one request for all
 
@@ -1702,24 +1741,27 @@ def monitor_orders_loop(api):
                         continue
 
                     attempt = order_attempts.get(order_id, 1)
+                    first_at = order_info.get('first_submitted', order_info.get('submitted_at', datetime.now()))
+                    minutes_open = (datetime.now() - first_at).total_seconds() / 60
 
+                    if order_id in open_order_dict and order_info.get('market'):
+                        continue                                   # market order: nothing to re-price, it fills
                     if order_id in open_order_dict:
                         open_order = open_order_dict[order_id]
                         current_limit = float(open_order.limit_price) if open_order.limit_price else order_info['price']
 
                         base_limit = calculate_limit_price(current_price, side)
+                        # +0.05% toward the market for every minute the order has been open (max 1%), even when the
+                        # last trade price does not change (the free IEX feed can show the same price for minutes)
+                        adjustment = 0.0005 * min(int(minutes_open), 20)
+                        new_limit = round(base_limit * (1 + adjustment) if side == 'buy' else base_limit * (1 - adjustment), 2)
+                        go_market = (market_session() == 'regular' and minutes_open >= ORDER_MARKET_AFTER_MINUTES
+                                     and not order_info.get('market'))
 
-                        if attempt <= 3:
-                            new_limit = base_limit
-                        else:
-                            adjustment = 0.0005 * min(attempt - 3, 15)
-                            if side == 'buy':
-                                new_limit = round(base_limit * (1 + adjustment), 2)
-                            else:
-                                new_limit = round(base_limit * (1 - adjustment), 2)
-
-                        if abs(new_limit - current_limit) > 0.01:
-                            print(f"  🔄 [{strategy_id}] Adjusting {ticker} {side}: ${current_limit:.2f} -> ${new_limit:.2f} (market: ${current_price:.2f}, attempt: {attempt})")
+                        if go_market or abs(new_limit - current_limit) > 0.01:
+                            print(f"  🔄 [{strategy_id}] {'MARKET ORDER after ' + str(int(minutes_open)) + ' min: ' if go_market else 'Adjusting '}"
+                                  f"{ticker} {side}: ${current_limit:.2f} -> {'market' if go_market else f'${new_limit:.2f}'} "
+                                  f"(last trade ${current_price:.2f}, open {minutes_open:.0f} min)")
 
                             try:
                                 api.cancel_order(order_id)
@@ -1740,7 +1782,11 @@ def monitor_orders_loop(api):
                                 timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
                                 client_id = f"{strategy_id}_ADJ_{ticker}_{timestamp}_{attempt}"
 
-                                new_order, remaining_qty = place_limit_order(api, ticker, remaining_qty, side, new_limit, client_id)
+                                if go_market:
+                                    new_order = api.submit_order(symbol=ticker, qty=remaining_qty, side=side, type='market',
+                                                                 time_in_force='day', client_order_id=client_id + "_MKT")
+                                else:
+                                    new_order, remaining_qty = place_limit_order(api, ticker, remaining_qty, side, new_limit, client_id)
 
                                 order_attempts[new_order.id] = attempt + 1
                                 del active_orders[order_id]
@@ -1751,7 +1797,9 @@ def monitor_orders_loop(api):
                                     'price': new_limit,
                                     'client_id': client_id,
                                     'strategy_id': strategy_id,
-                                    'submitted_at': datetime.now()
+                                    'submitted_at': datetime.now(),
+                                    'first_submitted': first_at,
+                                    'market': go_market or order_info.get('market', False),
                                 }
 
                                 if order_id in order_attempts:
@@ -1760,8 +1808,7 @@ def monitor_orders_loop(api):
                             except Exception as e:
                                 print(f"  ❌ [{strategy_id}] Failed to adjust {ticker}: {e}")
                         else:
-                            if attempt % 6 == 0:
-                                print(f"  ⏳ [{strategy_id}] {ticker} {side}: waiting at ${current_limit:.2f} (market: ${current_price:.2f}, attempt: {attempt})")
+                            pass
 
                     elif order_id not in open_order_dict:
                         try:
@@ -3380,7 +3427,6 @@ def execute_batch(api, batch):
           f"({', '.join(f'{sid}: {len(v)}' for sid, v in batch.items() if v)})"
           f"{f' - {len(later)} buy(s) wait for the sell on the same ticker: ' + ', '.join(sorted(conflict)) if later else ''}\n{'=' * 60}")
     run_start = datetime.now(timezone('UTC')) - timedelta(minutes=1)
-    monitor_thread = start_monitor_thread(api)
 
     def place(group):
         for side in ('sell', 'buy'):
@@ -3393,8 +3439,10 @@ def execute_batch(api, batch):
                                   f"{LAST_ORDER_ERRORS.get(o['ticker'], 'rejected by the broker')}" for o in part if o['ticker'] not in placed]
 
     place(now)
-    print(f"\n📊 WAITING FOR ALL ORDERS TO FILL (up to {ORDER_WAIT_MINUTES} min)")
+    monitor_thread = start_monitor_thread(api)          # started after everything is placed, so placing is never slowed down
+    print(f"\n📊 WAITING FOR ALL ORDERS TO FILL (up to {ORDER_WAIT_MINUTES} min; status every minute)")
     start_wait = datetime.now()
+    last_status = -1
     while True:
         with order_lock:
             open_tickers = {a['ticker'] for a in active_orders.values()}
@@ -3407,9 +3455,17 @@ def execute_batch(api, batch):
             continue
         if n_open == 0 and not later:
             break
-        if (datetime.now() - start_wait).total_seconds() / 60 > ORDER_WAIT_MINUTES:
+        waited = (datetime.now() - start_wait).total_seconds() / 60
+        if waited > ORDER_WAIT_MINUTES:
             print(f"⚠️ Timeout - cancelling {n_open} unfilled order(s)")
             break
+        if int(waited) > last_status:
+            last_status = int(waited)
+            with order_lock:
+                open_list = [f"{a['strategy_id']} {a['ticker']} {a['side']} {a['qty']:.2f} @ {'mkt' if a.get('market') else a['price']}"
+                             for a in active_orders.values()]
+            print(f"⏳ {ny_now():%H:%M} ET - {waited:.0f} min - {len(open_list)} open: {', '.join(open_list[:12])}"
+                  f"{' ...' if len(open_list) > 12 else ''}{f' | {len(later)} buy(s) waiting for a sell' if later else ''}")
         time.sleep(10)
     stop_monitor_thread()
     if monitor_thread and monitor_thread.is_alive():
@@ -3654,7 +3710,7 @@ if __name__ == "__main__":
 
             print("\n" + "="*60)
             print("ALTON RS HYBRID MODEL - EQUITY-BASED ALTON & 3-DAY CYCLES")
-            print("Code version: 2026-12-03d COMBO 1 + all orders placed at once (Alton, MR, RS) + cash in SGOV + extended hours")
+            print("Code version: 2026-12-03e COMBO 1 + all orders at once + live log (alton_run_log.txt) + orders never stuck")
             print(f"Alton: {(1-rs_allocation_percentage)*100:.0f}% | RS: {rs_allocation_percentage*100:.0f}%")
             print(f"Cash Reserve: {ALTON_CASH_RESERVE_PCT:.1f}% | Execution Days: {execution_days}")
             print(f"Min Confidence To Switch: {MIN_CONFIDENCE_TO_SWITCH*100:.0f}%")
