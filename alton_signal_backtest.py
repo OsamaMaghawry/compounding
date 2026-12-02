@@ -76,8 +76,11 @@ for D in days:
     check = [c for c in df.columns if c != "SPY_Fwd_Return" and not (os.environ.get("NO_IBIT_CHECK") and "IBIT" in c)]
     complete = df.dropna(subset=check)
     train = complete[complete["SPY_Fwd_Return"].notna()]
-    live_sig, live_conf = predict(train, complete.iloc[[-1]])                       # NEW: today's row
-    old_sig, old_conf = (live_sig, live_conf) if os.environ.get("SKIP_OLD") else predict(train, train.iloc[[-1]])  # OLD: row ~10 days back
+    if os.environ.get("SKIP_LIVE"):
+        live_sig, live_conf = predict(train, train.iloc[[-1]])                      # only the old model is wanted
+    else:
+        live_sig, live_conf = predict(train, complete.iloc[[-1]])                   # NEW: today's row
+    old_sig, old_conf = (live_sig, live_conf) if (os.environ.get("SKIP_OLD") or os.environ.get("SKIP_LIVE")) else predict(train, train.iloc[[-1]])  # OLD: row ~10 days back
     rows.append({"date": D.date().isoformat(), "spy": round(float(RAW.loc[D, "SPY_Close"]), 2),
                  "live_signal": live_sig, "live_conf": round(live_conf, 3),
                  "old_signal": old_sig, "old_conf": round(old_conf, 3), "old_features_date": train.index[-1].date().isoformat()})
