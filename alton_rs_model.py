@@ -51,6 +51,8 @@ MIN_TRADE_VALUE = 500               # never place an Alton order smaller than th
 MIN_CONFIDENCE_TO_SWITCH = 0.65     # a BUY/SELL flip with less than 65% confidence is ignored (your original confidence_threshold)
 SH_HEDGE_ENABLED = True             # normal mode: SELL cycles build the monthly SH hedge (SH_MONTHLY_ALLOCATION)
 ORDER_WAIT_MINUTES = 30             # how long to wait for orders to fill before cancelling what is left
+EXTENDED_HOURS_TRADING = True       # True = also trade in pre-market (4:00-9:30 ET) and after-hours (16:00-20:00 ET;
+                                    # 13:00-17:00 on half days) with extended-hours limit orders. Overnight/weekends: no trading
 
 # ============================================================================
 # MERCURY BANK CONFIGURATION
@@ -799,7 +801,7 @@ class SignalHistoryManager:
 
     def has_signal_today(self, date=None):
         if date is None:
-            date = datetime.now().strftime('%Y-%m-%d')
+            date = ny_today_str()
         elif isinstance(date, datetime):
             date = date.strftime('%Y-%m-%d')
         else:
@@ -980,6 +982,50 @@ def verify_api_connection(api, api_key):
         print(f"[X] API connection failed: {e}")
         return False
 
+NY_TZ = timezone('America/New_York')
+_SESSION_CACHE = {}
+
+
+def ny_now():
+    return datetime.now(NY_TZ)
+
+
+def ny_today_str():
+    return ny_now().strftime('%Y-%m-%d')
+
+
+def market_session():
+    """'regular' | 'pre' | 'after' | 'closed' right now (New York time, NYSE calendar: holidays and half days)."""
+    if TEST_MODE:
+        return 'regular'
+    now = ny_now()
+    key = now.strftime('%Y-%m-%d %H:%M')
+    if key in _SESSION_CACHE:
+        return _SESSION_CACHE[key]
+    day = now.strftime('%Y-%m-%d')
+    try:
+        sched = mcal.get_calendar('NYSE').schedule(start_date=day, end_date=day)
+        if len(sched) == 0:
+            result = 'closed'
+        else:
+            open_t = sched.iloc[0]['market_open'].tz_convert(NY_TZ).to_pydatetime()
+            close_t = sched.iloc[0]['market_close'].tz_convert(NY_TZ).to_pydatetime()
+            pre_t = open_t.replace(hour=4, minute=0)
+            after_end = close_t + timedelta(hours=4)
+            result = ('regular' if open_t <= now < close_t else 'pre' if pre_t <= now < open_t
+                      else 'after' if close_t <= now < after_end else 'closed')
+    except Exception:
+        hm = now.hour * 60 + now.minute
+        result = ('closed' if now.weekday() >= 5 else 'regular' if 570 <= hm < 960 else 'pre' if 240 <= hm < 570
+                  else 'after' if 960 <= hm < 1200 else 'closed')
+    _SESSION_CACHE.clear(); _SESSION_CACHE[key] = result
+    return result
+
+
+def is_extended_session():
+    return EXTENDED_HOURS_TRADING and market_session() in ('pre', 'after')
+
+
 def is_market_open_today():
     if TEST_MODE:
         print(f"[TEST MODE] Market check bypassed - treating as open")
@@ -987,7 +1033,7 @@ def is_market_open_today():
 
     try:
         nyse = mcal.get_calendar('NYSE')
-        today = datetime.now().strftime('%Y-%m-%d')
+        today = ny_today_str()                         # New York date (the server may run on UTC)
         schedule = nyse.schedule(start_date=today, end_date=today)
         is_trading_day = len(schedule) > 0
         if not is_trading_day:
@@ -1007,13 +1053,8 @@ def is_market_open_now():
         print(f"[TEST MODE] Market hours check bypassed - treating as open")
         return True
 
-    pacific = timezone('America/Los_Angeles')
-    now = datetime.now(pacific)
-    market_open = now.replace(hour=6, minute=30, second=0, microsecond=0)
-    market_close = now.replace(hour=13, minute=0, second=0, microsecond=0)
-    if not is_market_open_today():
-        return False
-    return market_open <= now <= market_close
+    session = market_session()
+    return session == 'regular' or (EXTENDED_HOURS_TRADING and session in ('pre', 'after'))
 
 def is_market_open():
     if TEST_MODE:
@@ -1085,7 +1126,9 @@ def floor_qty(qty, decimals=6):
     factor = 10 ** decimals
     return math.floor(qty * factor + 1e-9) / factor
 
-def calculate_limit_price(price, side, margin=0.0002):
+def calculate_limit_price(price, side, margin=None):
+    if margin is None:
+        margin = 0.001 if is_extended_session() else 0.0002    # wider outside regular hours (thinner trading)
     return round(price * (1 - margin) if side == "sell" else price * (1 + margin), 2)
 
 
@@ -1655,10 +1698,7 @@ def monitor_orders_loop(api):
                         open_order = open_order_dict[order_id]
                         current_limit = float(open_order.limit_price) if open_order.limit_price else order_info['price']
 
-                        if side == 'buy':
-                            base_limit = round(current_price * 1.0002, 2)
-                        else:
-                            base_limit = round(current_price * 0.9998, 2)
+                        base_limit = calculate_limit_price(current_price, side)
 
                         if attempt <= 3:
                             new_limit = base_limit
@@ -1691,15 +1731,7 @@ def monitor_orders_loop(api):
                                 timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
                                 client_id = f"{strategy_id}_ADJ_{ticker}_{timestamp}_{attempt}"
 
-                                new_order = api.submit_order(
-                                    symbol=ticker,
-                                    qty=remaining_qty,
-                                    side=side,
-                                    type='limit',
-                                    limit_price=new_limit,
-                                    time_in_force='day',
-                                    client_order_id=client_id
-                                )
+                                new_order, remaining_qty = place_limit_order(api, ticker, remaining_qty, side, new_limit, client_id)
 
                                 order_attempts[new_order.id] = attempt + 1
                                 del active_orders[order_id]
@@ -1768,6 +1800,28 @@ def stop_monitor_thread():
 # ORDER SUBMISSION FUNCTIONS
 # ============================================================================
 
+def place_limit_order(api, ticker, qty, side, limit_price, client_id):
+    """Limit order, day. In pre-market / after-hours it is sent as an extended-hours order; if Alpaca refuses a
+    fractional quantity there, it is sent again for the whole shares. Returns (order, qty actually ordered)."""
+    ext = is_extended_session()
+    kwargs = dict(symbol=ticker, side=side, type='limit', limit_price=limit_price, time_in_force='day',
+                  client_order_id=client_id)
+    if ext:
+        kwargs['extended_hours'] = True
+    try:
+        return api.submit_order(qty=qty, **kwargs), qty
+    except Exception as e:
+        whole = math.floor(qty + 1e-9)
+        if ext and whole < 1:
+            raise Exception(f"{qty:.4f} shares is less than 1 share - Alpaca only takes whole shares outside regular hours, "
+                            f"so this waits for the regular session") from e
+        if ext and whole >= 1 and abs(whole - qty) > 1e-9:
+            print(f"  ↩️ {ticker}: {e} - extended hours, sending {whole} whole shares instead of {qty:.4f}")
+            kwargs['client_order_id'] = client_id + "_W"
+            return api.submit_order(qty=whole, **kwargs), float(whole)
+        raise
+
+
 def submit_order_no_polling(api, ticker, qty, side, limit_price, strategy_id):
     if qty <= 0.0001:
         return None
@@ -1777,15 +1831,7 @@ def submit_order_no_polling(api, ticker, qty, side, limit_price, strategy_id):
     client_id = f"{strategy_id}_{side}_{ticker}_{timestamp}_{unique_id}"
 
     try:
-        order = api.submit_order(
-            symbol=ticker,
-            qty=qty,
-            side=side,
-            type='limit',
-            limit_price=limit_price,
-            time_in_force='day',
-            client_order_id=client_id
-        )
+        order, qty = place_limit_order(api, ticker, qty, side, limit_price, client_id)
 
         with order_lock:
             active_orders[order.id] = {
@@ -1840,6 +1886,7 @@ def execute_orders(api, orders, side, strategy_id):
         submitted_order = submit_order_no_polling(api, ticker, target_qty, side, limit_price, strategy_id)
 
         if submitted_order:
+            target_qty = float(getattr(submitted_order, 'qty', target_qty) or target_qty)
             results.append({
                 'ticker': ticker,
                 'side': side,
@@ -2286,7 +2333,7 @@ def liquidate_cash_equivalents_for_rs(api, portfolio, target_rs_value, executed_
 
 def is_rs_rebalance_day(today=None):
     if today is None:
-        today = datetime.now().date()
+        today = ny_now().date()
     us_holidays_cal = holidays.US(years=today.year)
     if today.weekday() == rs_rebalance_day:
         if today in us_holidays_cal:
@@ -2297,7 +2344,7 @@ def is_rs_rebalance_day(today=None):
 
 def get_next_rs_rebalance_day():
     day_names = {0: 'Monday', 1: 'Tuesday', 2: 'Wednesday', 3: 'Thursday', 4: 'Friday'}
-    today = datetime.now().date()
+    today = ny_now().date()
     days_ahead = rs_rebalance_day - today.weekday()
     if days_ahead <= 0:
         days_ahead += 7
@@ -2977,7 +3024,7 @@ def run_rs(api, api_key, account_equity, account_qty):
         if holdings[t] <= 1e-6:
             del holdings[t]
     targets = {t: float(q) for t, q in book.get("targets", {}).items()}
-    today = datetime.now().date()
+    today = ny_now().date()
     budget = account_equity * rs_allocation_percentage * (1 - ALTON_CASH_RESERVE_PCT / 100)
     note = ""
 
@@ -3172,7 +3219,7 @@ def run_mr(api, api_key, account_equity, account_qty):
         ind = {}
     elif not is_market_open_now():
         ind = {}
-        notes.append("Market not open - MR checks and trades only during market hours")
+        notes.append("Outside trading hours - MR checks and trades only in the regular / extended sessions")
     else:
         ind = mr_indicators(api, MR_TICKERS)
         for t in MR_TICKERS:
@@ -3284,7 +3331,7 @@ def trading_strategy(api, portfolio, transaction_log, api_key):
     """Run one day of the Alton strategy on Alton's own book."""
 
     portfolio_name = get_portfolio_name(api_key)
-    current_date = datetime.now().strftime('%Y-%m-%d')
+    current_date = ny_today_str()                   # New York trading date (the server may be on UTC)
 
     print(f"\n{'='*60}")
     print(f"Processing: {portfolio_name}")
@@ -3296,6 +3343,16 @@ def trading_strategy(api, portfolio, transaction_log, api_key):
 
     if not is_market_open_today():
         print("Market closed today - skipping execution")
+        return None, None
+    session = market_session()
+    print(f"Session now: {session} ({ny_now():%H:%M} ET){' - extended-hours orders' if is_extended_session() else ''}")
+    if not is_market_open_now():
+        msg = (f"Outside trading hours ({ny_now():%H:%M} ET). Orders are placed in the regular session"
+               f"{' and in pre-market 4:00-9:30 / after-hours 16:00-20:00 ET' if EXTENDED_HOURS_TRADING else ''} - nothing traded.")
+        print(msg)
+        email_body = create_email_header("Alton - outside trading hours", "Nothing traded", "update", portfolio_name)
+        email_body += create_alert_box("No trading now", msg, "warning") + create_email_footer()
+        send_email_with_attachment(f"{portfolio_name} - Alton: outside trading hours", email_body)
         return None, None
 
     signal_history = SignalHistoryManager(api_key)
@@ -3477,7 +3534,7 @@ if __name__ == "__main__":
 
             print("\n" + "="*60)
             print("ALTON RS HYBRID MODEL - EQUITY-BASED ALTON & 3-DAY CYCLES")
-            print("Code version: 2026-12-03 momentum signal + MR add-on (SPY/QQQ 20% each) + sector RS top 3 (10%)")
+            print("Code version: 2026-12-03b momentum signal + MR add-on (SPY/QQQ 20% each) + sector RS top 3 (10%) + extended hours")
             print(f"Alton: {(1-rs_allocation_percentage)*100:.0f}% | RS: {rs_allocation_percentage*100:.0f}%")
             print(f"Cash Reserve: {ALTON_CASH_RESERVE_PCT:.1f}% | Execution Days: {execution_days}")
             print(f"Min Confidence To Switch: {MIN_CONFIDENCE_TO_SWITCH*100:.0f}%")
