@@ -16,11 +16,12 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 
 TICKERS = ["SPY", "VIXY", "TLT", "GLD", "IBIT", "SH", "VGSH", "IEF", "HYG", "CPER"]
-START, END, WARMUP = "2025-12-01", "2026-12-01", "2025-10-01"
+START, END, WARMUP = (os.environ.get("BT_START", "2025-12-01"), os.environ.get("BT_END", "2026-12-01"),
+                      os.environ.get("BT_WARMUP", "2025-10-01"))
 MIN_CONF = 0.65
 OUT = "results/alton"
 H = int(os.environ.get("HORIZON", "10"))          # forecast horizon in trading days (the live code uses 10)
-SFX = "" if H == 10 else f"_h{H}"
+SFX = ("" if H == 10 else f"_h{H}") + os.environ.get("TAG", "")
 
 
 def load(t):
@@ -135,6 +136,6 @@ for d, side, c, kind in ev:
                 fontsize=8, color="#c62828", fontweight="bold")
 ax.set_ylim(lo - (hi - lo) * 0.3, hi + (hi - lo) * 0.3)
 ax.set_title("Alton model - live signal, walk-forward (trained only on what was known each day): day-1 switches at >= 65% "
-             "confidence\nGreen shade = in a BUY cycle, red = in a SELL cycle. Dec 1 2025 - Dec 1 2026", fontsize=11, loc="left")
+             f"confidence\nGreen shade = in a BUY cycle, red = in a SELL cycle. {START} to {END}, {H}-day forecast", fontsize=11, loc="left")
 ax.grid(alpha=0.3); ax.legend(loc="upper left", frameon=False)
 plt.tight_layout(); plt.savefig(f"{OUT}/alton_live_signal_spy{SFX}.png"); print("chart saved")

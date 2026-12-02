@@ -10,7 +10,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-OUT, START = "results/alton", "2025-12-01"
+OUT, START = "results/alton", os.environ.get("BT_START", "2025-12-01")
+END = os.environ.get("BT_END", "2026-12-01")
 SFX = os.environ.get("SFX", "")
 W = {"SPY": .50, "QQQ": .25, "IVV": .15, "VOO": .10}
 SH_M = {1: 0, 2: 0, 3: .10, 4: .10, 5: .25, 6: .25, 7: .20, 8: .25, 9: .30, 10: .15, 11: 0, 12: 0}
@@ -58,7 +59,7 @@ for th in (0.65, 0.50):
         y, sw, st = run(th, hedge)
         res[(th, hedge)] = (y, sw, st)
         print(f"switch at {th:.0%} | hedge {'ON ' if hedge else 'OFF'} | {st}")
-bh = (1 + (pd.DataFrame(R)[list(W)] * pd.Series(W)).sum(axis=1)[lambda s: s.index > START] * .995).cumprod()
+bh = (1 + (pd.DataFrame(R)[list(W)] * pd.Series(W)).sum(axis=1)[lambda s: (s.index > START) & (s.index <= END)] * .995).cumprod()
 print(f"Buy and hold Alton ETFs: total {(bh.iloc[-1]-1)*100:+.1f}%, max_dd {((bh/bh.cummax()-1).min())*100:.1f}%")
 summary = [dict(threshold=f"{th:.0%}", hedge=h, **st) for (th, h), (_, _, st) in res.items()]
 summary.append(dict(threshold="buy & hold", hedge=False, total=round((bh.iloc[-1]-1)*100, 1),
@@ -73,7 +74,7 @@ print(tab.to_string(index=False))
 
 # chart: SPY with the 50% switches, shading, and the equity curves below
 fig, (ax, ax2) = plt.subplots(2, 1, figsize=(15, 10), dpi=140, gridspec_kw={"height_ratios": [2.2, 1]}, sharex=True)
-s = spy[spy.index >= START]
+s = spy[(spy.index >= START) & (spy.index <= END)]
 ax.plot(s.index, s, color="#1f3b57", lw=1.4, label="SPY (S&P 500 ETF)")
 lo, hi = s.min(), s.max()
 d0 = y50.direction
