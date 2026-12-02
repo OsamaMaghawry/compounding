@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Continuous 2020-01-02 .. 2026-12-01 run of the Alton strategy (walk-forward signals, year files joined), risk figures
+and alpha vs SPY, and a 20% mean-reversion sleeve.
+Mean reversion (on SPY, daily closes): buy when RSI(2) < 10 (optionally only when SPY > its 200-day average), sell when
+SPY closes above its 5-day average; otherwise cash. Portfolio = 80% Alton + 20% sleeve (rebalanced daily).
+Positions are set at each day's close (as in the Alton backtests); costs and margin interest not counted, cash earns 0."""
+import gzip, json
+import numpy as np
+import pandas as pd
+
+W = {"SPY": .50, "QQQ": .25, "IVV": .15, "VOO": .10}
+SH_M = {1: 0, 2: 0, 3: .10, 4: .10, 5: .25, 6: .25, 7: .20, 8: .25, 9: .30, 10: .15, 11: 0, 12: 0}
+px = lambda t: (lambda d: d.set_index(pd.to_datetime(d.date)).adjusted_close)(pd.DataFrame(json.load(gzip.open(
+    f"/home/user/market-data/eodhd_cache/json/eod_{t}.US_2014-01-01_2026-12-02.json.gz"))))
+P = pd.DataFrame({t: px(t) for t in list(W) + ["SH"]})
+R = P.pct_change()
+START, END = "2020-01-02", "2026-12-01"
+YEARS = range(2020, 2027)
+
+
+def signals(model, h):
+    parts = []
+    for y in YEARS:
+        f = f"results/alton/signal_daily_live_vs_old{'' if h == 10 else f'_h{h}'}_wf{y}{'old' if model == 'old' else ''}.csv"
+        s = pd.read_csv(f); s["d"] = pd.to_datetime(s.date)
+        parts.append(s[(s.d.dt.year == y)])
+    s = pd.concat(parts).sort_values("d")
+    return s.rename(columns={f"{model}_signal": "sig", f"{model}_conf": "conf"})[["d", "sig", "conf"]]
+
+
+def alton(s, th):
+    direction, day, st, prog, rows, sw = None, 3, 0.0, 0.0, [], 0
+    for r in s.itertuples():
+        if direction is None:
+            direction, prog = r.sig, (100.0 if r.sig == "BUY" else 0.0)
+        elif r.sig != direction and r.conf >= th:
+            st, direction, day, sw = prog, r.sig, 1, sw + 1
+        elif day < 3:
+            day += 1
+        prog = st + ((100.0 if direction == "BUY" else 0.0) - st) * min(day, 3) / 3
+        w = {t: .995 * prog / 100 * x for t, x in W.items()}
+        w["SH"] = .995 * SH_M[r.d.month] * (1 - prog / 100)
+        rows.append(dict(date=r.d, **w))
+    df = pd.DataFrame(rows).set_index("date")
+    ret = (df.shift(1).fillna(0) * R.reindex(df.index)[df.columns].fillna(0)).sum(axis=1)
+    expo = df[list(W)].sum(axis=1)
+    return ret, sw, expo
+
+
+def mean_reversion(trend_filter):
+    c = P.SPY
+    d = c.diff(); up = d.clip(lower=0).ewm(alpha=1 / 2, adjust=False).mean(); dn = (-d.clip(upper=0)).ewm(alpha=1 / 2, adjust=False).mean()
+    rsi2 = 100 - 100 / (1 + up / dn)
+    sma5, sma200 = c.rolling(5).mean(), c.rolling(200).mean()
+    pos, inpos, trades = [], False, 0
+    for t in c.index:
+        if not inpos and rsi2[t] < 10 and (not trend_filter or c[t] > sma200[t]):
+            inpos, trades = True, trades + 1
+        elif inpos and c[t] > sma5[t]:
+            inpos = False
+        pos.append(1.0 if inpos else 0.0)
+    pos = pd.Series(pos, index=c.index)
+    return (pos.shift(1).fillna(0) * R.SPY.fillna(0)), pos, trades
+
+
+def stats(ret, name, expo=None, switches=None):
+    r = ret[(ret.index >= START) & (ret.index <= END)]
+    spy = R.SPY.reindex(r.index).fillna(0)
+    eq = (1 + r).cumprod(); yrs = len(r) / 252
+    cagr = eq.iloc[-1] ** (1 / yrs) - 1
+    vol = r.std() * np.sqrt(252)
+    down = r[r < 0].std() * np.sqrt(252)
+    dd = (eq / eq.cummax() - 1)
+    beta = np.cov(r, spy)[0, 1] / spy.var()
+    alpha = (r.mean() - beta * spy.mean()) * 252
+    m = (1 + r).resample("ME").prod() - 1
+    yearly = {y: round(((1 + r[r.index.year == y]).prod() - 1) * 100, 1) for y in YEARS}
+    return dict(strategy=name, **{str(y): v for y, v in yearly.items()},
+                total_pct=round((eq.iloc[-1] - 1) * 100, 1), CAGR_pct=round(cagr * 100, 1), vol_pct=round(vol * 100, 1),
+                sharpe=round(r.mean() / r.std() * np.sqrt(252), 2), sortino=round(r.mean() * 252 / down, 2),
+                max_dd_pct=round(dd.min() * 100, 1), max_dd_date=dd.idxmin().date().isoformat(),
+                calmar=round(cagr / -dd.min(), 2), beta=round(beta, 2), alpha_pct_yr=round(alpha * 100, 1),
+                worst_month_pct=round(m.min() * 100, 1), pos_months_pct=round((m > 0).mean() * 100),
+                in_market_pct=None if expo is None else round(expo.reindex(r.index).mean() * 100),
+                switches_per_yr=None if switches is None else round(switches / yrs, 1))
+
+
+rows = []
+bh = (R[list(W)] * pd.Series(W)).sum(axis=1) * .995
+rows.append(stats(bh, "Buy & hold Alton ETFs", pd.Series(.995, index=R.index)))
+rows.append(stats(R.SPY.fillna(0), "SPY alone"))
+cfg = {"OLD 10d 65% calendar SH": ("old", 10, .65), "LIVE 15d 50% calendar SH": ("live", 15, .50),
+       "LIVE 10d 50% calendar SH": ("live", 10, .50)}
+mr = {"MR RSI2 (no filter)": mean_reversion(False), "MR RSI2 + 200-day filter": mean_reversion(True)}
+for k, (ret, pos, n) in mr.items():
+    st = stats(ret, f"{k} - sleeve alone (100%)", pos)
+    st["switches_per_yr"] = round(n / 7, 1)
+    rows.append(st)
+for name, (m_, h, th) in cfg.items():
+    ret, sw, expo = alton(signals(m_, h), th)
+    rows.append(stats(ret, name, expo, sw))
+    for k, (mret, _, _) in mr.items():
+        rows.append(stats(0.8 * ret + 0.2 * mret.reindex(ret.index).fillna(0), f"{name} 80% + {k} 20%"))
+out = pd.DataFrame(rows)
+out.to_csv("results/alton/risk_alpha_mean_reversion_2020_2026.csv", index=False)
+pd.set_option("display.width", 300); pd.set_option("display.max_columns", 40)
+print(out.to_string(index=False))
