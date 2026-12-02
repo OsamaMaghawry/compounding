@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Charts of the old 10-day Alton signal (65%, calendar SH in SELL cycles) + mean-reversion add-on (RSI(2) < 10, exit above
 the 5-day average) on SPY and QQQ: main-model switches, MR entries/exits, equity vs SPY. Also MR add-on 20% vs 30% (2020-2026)."""
+import os
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
@@ -31,7 +32,7 @@ for size in (0.0, 0.20, 0.30, 0.40):
     rows.append(st)
 rows.append(stats(R.SPY.fillna(0), "SPY alone"))
 out = pd.DataFrame(rows)
-out.to_csv("results/alton/mr_size_2020_2026.csv", index=False)
+out.to_csv(f"results/alton/mr_size_{START[:4]}_{END[:4]}.csv", index=False)
 pd.set_option("display.width", 300)
 print(out[["strategy", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "total_pct", "CAGR_pct", "vol_pct", "sharpe",
            "max_dd_pct", "calmar", "beta", "alpha_pct_yr", "max_exposure_pct", "days_on_margin_pct"]].to_string(index=False))
@@ -77,6 +78,6 @@ def chart(a, b, title, fname):
     plt.tight_layout(); plt.savefig(f"results/alton/{fname}"); plt.close()
 
 
-chart("2020-01-02", "2020-12-31", "COVID year 2020", "mr_chart_2020.png")
-chart("2025-01-02", "2025-12-31", "2025", "mr_chart_2025.png")
+for spec in os.environ.get("CHARTS", "2020-01-02|2020-12-31|COVID year 2020|mr_chart_2020.png;2025-01-02|2025-12-31|2025|mr_chart_2025.png").split(";"):
+    chart(*spec.split("|"))
 print("charts saved")

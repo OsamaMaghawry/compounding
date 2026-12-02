@@ -43,7 +43,7 @@ for ma in (5, 9, 21):
         st["switches_per_yr"] = round(((expo + sh_w + mr_w) > 1.0001)[on].mean() * 100)   # here: % of MR days needing margin
         rows.append(st)
 out = pd.DataFrame(rows)
-out.to_csv("results/alton/mr_exit_ma_2020_2026.csv", index=False)
+out.to_csv(f"results/alton/mr_exit_ma_{START[:4]}_{END[:4]}.csv", index=False)
 pd.set_option("display.width", 300)
 print(out[["strategy", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "total_pct", "CAGR_pct", "vol_pct", "sharpe",
            "max_dd_pct", "calmar", "beta", "alpha_pct_yr", "in_market_pct", "switches_per_yr"]].to_string(index=False))

@@ -4,24 +4,26 @@ and alpha vs SPY, and a 20% mean-reversion sleeve.
 Mean reversion (on SPY, daily closes): buy when RSI(2) < 10 (optionally only when SPY > its 200-day average), sell when
 SPY closes above its 5-day average; otherwise cash. Portfolio = 80% Alton + 20% sleeve (rebalanced daily).
 Positions are set at each day's close (as in the Alton backtests); costs and margin interest not counted, cash earns 0."""
-import gzip, json
+import gzip, json, os
 import numpy as np
 import pandas as pd
 
 W = {"SPY": .50, "QQQ": .25, "IVV": .15, "VOO": .10}
 SH_M = {1: 0, 2: 0, 3: .10, 4: .10, 5: .25, 6: .25, 7: .20, 8: .25, 9: .30, 10: .15, 11: 0, 12: 0}
 px = lambda t: (lambda d: d.set_index(pd.to_datetime(d.date)).adjusted_close)(pd.DataFrame(json.load(gzip.open(
-    f"/home/user/market-data/eodhd_cache/json/eod_{t}.US_2014-01-01_2026-12-02.json.gz"))))
+    f"/home/user/market-data/eodhd_cache/json/eod_{t}.US_{os.environ.get('DATA', '2014-01-01')}_2026-12-02.json.gz"))))
 P = pd.DataFrame({t: px(t) for t in list(W) + ["SH"]})
 R = P.pct_change()
-START, END = "2020-01-02", "2026-12-01"
-YEARS = range(2020, 2027)
+START, END = os.environ.get("RS_START", "2020-01-02"), os.environ.get("RS_END", "2026-12-01")
+YEARS = range(int(START[:4]), int(END[:4]) + 1)
 
 
 def signals(model, h):
     parts = []
     for y in YEARS:
         f = f"results/alton/signal_daily_live_vs_old{'' if h == 10 else f'_h{h}'}_wf{y}{'old' if model == 'old' else ''}.csv"
+        if not os.path.exists(f):
+            f = f.replace(f"_wf{y}.csv", f"_wf{y}old.csv")                 # live 10-day kept in the same file as the old model
         s = pd.read_csv(f); s["d"] = pd.to_datetime(s.date)
         parts.append(s[(s.d.dt.year == y)])
     s = pd.concat(parts).sort_values("d")
@@ -102,7 +104,7 @@ for name, (m_, h, th) in cfg.items():
     for k, (mret, _, _) in mr.items():
         rows.append(stats(0.8 * ret + 0.2 * mret.reindex(ret.index).fillna(0), f"{name} 80% + {k} 20%"))
 out = pd.DataFrame(rows)
-out.to_csv("results/alton/risk_alpha_mean_reversion_2020_2026.csv", index=False)
+out.to_csv(f"results/alton/risk_alpha_mean_reversion_{START[:4]}_{END[:4]}.csv", index=False)
 pd.set_option("display.width", 300); pd.set_option("display.max_columns", 40)
 print(out.to_string(index=False))
 
@@ -127,6 +129,6 @@ for filt, fname in ((False, "no filter"), (True, "200-day filter")):
               f"{fits.mean()*100:.0f}%, needs margin {100 - fits.mean()*100:.0f}% (avg margin then "
               f"{((expo + sh_w + mr_w - 1)[on & ~(expo + sh_w + mr_w <= 1.0001)]).mean()*100:.0f}% of equity)")
 out2 = pd.DataFrame(rows2)
-pd.concat([out, out2]).to_csv("results/alton/risk_alpha_mean_reversion_2020_2026.csv", index=False)
+pd.concat([out, out2]).to_csv(f"results/alton/risk_alpha_mean_reversion_{START[:4]}_{END[:4]}.csv", index=False)
 print(out2[["strategy", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "total_pct", "CAGR_pct", "vol_pct", "sharpe",
             "max_dd_pct", "calmar", "beta", "alpha_pct_yr"]].to_string(index=False))
