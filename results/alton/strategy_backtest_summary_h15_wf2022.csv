@@ -1,0 +1,10 @@
+threshold,hedge,total,max_dd,days_in_buy,switches
+65%,False,-16.9,-22.1,60,8
+65%,True,-14.3,-21.5,60,8
+50%,False,0.1,-15.3,56,63
+50%,True,5.0,-14.1,56,63
+buy & hold,False,-21.8,-26.9,100,0
+"old model, 65% + monthly hedge",True,-14.3,-21.5,60,8
+"old model, any flip (50%) + monthly hedge",True,5.0,-14.1,56,63
+"live model, any flip (50%) + SH 25% all year",True,5.7,-13.1,56,63
+"live model, 65% + SH 25% all year",True,-16.0,-21.5,60,8
