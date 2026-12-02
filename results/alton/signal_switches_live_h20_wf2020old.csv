@@ -1,0 +1,6 @@
+date,signal,confidence,kind,spy,spy_next_switch,spy_move_pct_until_next,trading_days_held
+2019-10-01,BUY,0.61,start,265.33,239.31,-9.81,124
+2020-03-30,SELL,0.69,switch,239.31,259.55,8.46,10
+2020-04-14,BUY,0.65,switch,259.55,271.57,4.63,26
+2020-05-20,SELL,0.66,switch,271.57,274.94,1.24,15
+2020-06-11,BUY,0.65,switch,274.94,346.3,25.95,142
