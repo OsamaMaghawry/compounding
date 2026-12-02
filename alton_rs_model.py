@@ -71,10 +71,19 @@ SIGNAL_METHOD = "momentum"          # "momentum" = the original model: predicts 
 # ============================================================================
 MR_ENABLED = True                   # False = MR sells the shares it holds and stops
 MR_TICKERS = ["SPY", "QQQ"]
-MR_SIZE_PER_TICKER = 0.20           # 20% of account equity per ticker (SPY 20% + QQQ 20% = 40%)
+MR_SIZE_PER_TICKER = 0.25           # 25% of account equity per ticker (SPY 25% + QQQ 25% = 50%)
 MR_RSI_ENTRY = 10                   # buy when the 2-day RSI (today's live price as today's close) is below this
 MR_EXIT_MA = 5                      # sell when the live price is above the 5-day average (from the day after the buy)
 MR_STRATEGY_ID = "MR"
+
+# ============================================================================
+# CASH IN T-BILLS - idle cash goes into SGOV; sold back the same day when the strategies used margin
+# ============================================================================
+CASH_SWEEP_ENABLED = True
+CASH_SWEEP_TICKER = "SGOV"
+CASH_SWEEP_BUFFER_PCT = 1.0         # % of equity always kept as cash
+CASH_SWEEP_MIN_TRADE = 1000         # only trade SGOV when the gap is bigger than this ($) ...
+CASH_SWEEP_MIN_TRADE_PCT = 5.0      # ... and bigger than this % of the SGOV target (no daily back-and-forth)
 
 # ============================================================================
 # HEDGE MODE CONFIGURATION
@@ -153,11 +162,11 @@ rs_invalid_tickers = {'BRK.B', 'SQ', 'MRO', 'HEI.A', 'CTLT', 'CHK', 'BF.B', 'TPX
 # ============================================================================
 # ALTON TICKERS - The core Alton portfolio
 # ============================================================================
-ALTON_TICKERS = {
+ALTON_TICKERS = {                   # 50 SPY / 50 QQQ (tested 2007-2026: 12.4%/yr, max drawdown -17.8%)
     "SPY": 0.50,
-    "QQQ": 0.25,
-    "IVV": 0.15,
-    "VOO": 0.10,
+    "QQQ": 0.50,
+    "IVV": 0.0,                     # weight 0 = Alton sells what the account holds of it (it stays an Alton ticker)
+    "VOO": 0.0,
 }
 
 # ============================================================================
@@ -2694,8 +2703,9 @@ def alton_hedge_tickers():
     return ["SH"] if SH_HEDGE_ENABLED else []
 
 def alton_book_tickers():
-    """Every ticker that belongs to Alton: the ETFs plus the hedge ticker(s) in use."""
-    return alton_etf_tickers() + [t for t in alton_hedge_tickers() if t not in alton_etf_tickers()]
+    """Every ticker that belongs to Alton: the ETFs (weight 0 ones too, so Alton sells them out) plus the hedge ticker(s)."""
+    etfs = list(buy_tickers.keys())
+    return etfs + [t for t in alton_hedge_tickers() if t not in etfs]
 
 def get_prices(api, tickers):
     """Latest prices for many tickers in one Alpaca request per 100 tickers (one by one only as a fallback),
@@ -3294,6 +3304,74 @@ def run_mr(api, api_key, account_equity, account_qty):
         html += create_alert_box("MR orders not filled", "<br>".join(problems), "error")
     return html, fills, problems
 
+
+# ============================================================================
+# CASH SWEEP - its own orders (MM_...) and its own book; only the SGOV it bought
+# ============================================================================
+
+def run_cash_sweep(api, api_key):
+    """At the end of the run: idle cash above CASH_SWEEP_BUFFER_PCT of equity goes into SGOV; if the account is on
+    margin (cash below the buffer), SGOV is sold to cover it. Returns the html section for the email."""
+    book_mgr = MRBook(api_key)
+    book_mgr.file = book_mgr.file.with_name(f"cash_sweep_book_{api_key[-8:]}.json")
+    book = book_mgr.load()
+    held = float(book.get("holdings", {}).get(CASH_SWEEP_TICKER, 0))
+    pos = fetch_current_positions(api)
+    held = min(held, float(pos["other_stocks"].get(CASH_SWEEP_TICKER, 0)))
+    note, fills, problems = "", [], []
+    try:
+        acct = api.get_account()
+        cash, equity = float(acct.cash), float(acct.equity)
+    except Exception as e:
+        return create_alert_box("Cash sweep", f"Could not read the account: {e}", "error")
+    price = get_prices(api, [CASH_SWEEP_TICKER]).get(CASH_SWEEP_TICKER)
+    if not price:
+        return create_alert_box("Cash sweep", f"No price for {CASH_SWEEP_TICKER} - nothing done", "warning")
+    if not CASH_SWEEP_ENABLED:
+        target_qty = 0.0
+    else:
+        target_value = max(0.0, cash + held * price - equity * CASH_SWEEP_BUFFER_PCT / 100)
+        target_qty = floor_qty(target_value / price)
+    diff = target_qty - held
+    order = None
+    if not is_market_open_now():
+        note = "Outside trading hours - no SGOV trade"
+    elif target_qty <= 0 < held:
+        order = {'ticker': CASH_SWEEP_TICKER, 'qty': floor_qty(held), 'side': 'sell'}
+        note = "Account needs the cash (margin or sweep off) - selling all SGOV"
+    elif abs(diff) * price < max(CASH_SWEEP_MIN_TRADE, target_qty * price * CASH_SWEEP_MIN_TRADE_PCT / 100):
+        note = f"SGOV ${held * price:,.0f} is close to its target ${target_qty * price:,.0f} - no trade"
+    else:
+        side = 'buy' if diff > 0 else 'sell'
+        order = {'ticker': CASH_SWEEP_TICKER, 'qty': floor_qty(abs(diff) if side == 'buy' else min(abs(diff), held)), 'side': side}
+        note = f"{'Idle cash into' if side == 'buy' else 'Covering margin from'} SGOV: {side} ${abs(diff) * price:,.0f}"
+    if order and order['qty'] > 0:
+        run_start = datetime.now(timezone('UTC')) - timedelta(minutes=1)
+        monitor_thread = start_monitor_thread(api)
+        if not execute_orders(api, [order], order['side'], MM_STRATEGY_ID):
+            problems.append(f"SGOV {order['side']} not placed: {LAST_ORDER_ERRORS.get(CASH_SWEEP_TICKER, 'rejected')}")
+        start_wait = datetime.now()
+        while active_orders and (datetime.now() - start_wait).total_seconds() / 60 <= ORDER_WAIT_MINUTES:
+            time.sleep(10)
+        stop_monitor_thread()
+        if monitor_thread and monitor_thread.is_alive():
+            monitor_thread.join(timeout=10)
+        cancel_open_strategy_orders(api, MM_STRATEGY_ID)
+        active_orders.clear()
+        time.sleep(2)
+        fills = collect_strategy_fills(api, run_start, MM_STRATEGY_ID)
+        for f in fills:
+            held += f['qty'] if f['side'] == 'buy' else -f['qty']
+    book["holdings"] = {CASH_SWEEP_TICKER: max(0.0, held)} if held > 1e-6 else {}
+    book_mgr.save(book)
+    print(f"CASH SWEEP: {note} | SGOV held {held:.4f} sh (${held * price:,.0f})")
+    html = (f'<div class="vmfxx-box"><div class="vmfxx-title">Cash in T-bills ({CASH_SWEEP_TICKER})</div>'
+            f'<div class="vmfxx-amount">${held * price:,.2f}</div><div class="vmfxx-yield">{note}<br>'
+            f'Keeps {CASH_SWEEP_BUFFER_PCT:.0f}% of equity as cash. Orders tagged MM_ - only the SGOV it bought.</div></div>')
+    if problems:
+        html += create_alert_box("SGOV order", "<br>".join(problems), "error")
+    return html
+
 # ============================================================================
 # ALTON EMAIL SECTIONS
 # ============================================================================
@@ -3493,6 +3571,17 @@ def trading_strategy(api, portfolio, transaction_log, api_key):
         rs_html = create_alert_box("RS error", f"RS did not run today: {e}", "error")
 
     # ----------------------------------------------------------------
+    # 5c. Idle cash into T-bills (SGOV), or SGOV sold to cover margin - last, after all strategies traded
+    # ----------------------------------------------------------------
+    sweep_html = ""
+    try:
+        sweep_html = run_cash_sweep(api, api_key)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        sweep_html = create_alert_box("Cash sweep error", f"Cash sweep did not run today: {e}", "error")
+
+    # ----------------------------------------------------------------
     # 6. Daily email
     # ----------------------------------------------------------------
     if plan['cycle_complete']:
@@ -3513,6 +3602,7 @@ def trading_strategy(api, portfolio, transaction_log, api_key):
         email_body += create_sh_allocation_box(MONTH_NAMES[datetime.now().month], sh_allocation)
     email_body += mr_html
     email_body += rs_html
+    email_body += sweep_html
     email_body += create_signal_history_summary(signal_history)
     email_body += create_email_footer()
     send_email_with_attachment(subject, email_body)
@@ -3534,7 +3624,7 @@ if __name__ == "__main__":
 
             print("\n" + "="*60)
             print("ALTON RS HYBRID MODEL - EQUITY-BASED ALTON & 3-DAY CYCLES")
-            print("Code version: 2026-12-03b momentum signal + MR add-on (SPY/QQQ 20% each) + sector RS top 3 (10%) + extended hours")
+            print("Code version: 2026-12-03c COMBO 1: Alton 50 SPY/50 QQQ (momentum) + MR 25%/25% + sectors top 3 10% + cash in SGOV + extended hours")
             print(f"Alton: {(1-rs_allocation_percentage)*100:.0f}% | RS: {rs_allocation_percentage*100:.0f}%")
             print(f"Cash Reserve: {ALTON_CASH_RESERVE_PCT:.1f}% | Execution Days: {execution_days}")
             print(f"Min Confidence To Switch: {MIN_CONFIDENCE_TO_SWITCH*100:.0f}%")
