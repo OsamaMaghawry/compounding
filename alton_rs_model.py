@@ -113,12 +113,13 @@ MONEY_MARKET_LEVERAGE_REBALANCE_THRESHOLD = 0.10
 # ============================================================================
 # HYBRID PARAMETERS
 # ============================================================================
-rs_allocation_percentage = 0.00     # share of Alton's value given to RS when RS is switched on
+rs_allocation_percentage = 0.10     # share of the account EQUITY given to RS (0.10 = 10%); Alton gets the rest. 0 = RS off
+                                    # (setting it back to 0 sells every share RS bought, and only those)
 rs_num_stocks = 50
 rs_rebalance_day = 3
 rs_rsi_period = 50
 rs_max_tickers_to_process = 3000
-rs_min_order_cost = 0.0
+rs_min_order_cost = 25.0            # RS never places an order smaller than this ($), except selling out
 rs_lookback_days = 100
 
 PRICE_SHOCK_THRESHOLD = 0.10
@@ -242,8 +243,8 @@ if rs_allocation_percentage > 0:
         valid_russell_tickers = valid_russell_tickers[:rs_max_tickers_to_process]
         print(f"Loaded {len(valid_russell_tickers)} tickers from Russell 3000 CSV")
     except Exception as e:
-        print(f"WARNING: Error loading Russell 3000 CSV: {e}")
-        rs_allocation_percentage = 0.0
+        print(f"WARNING: Error loading Russell 3000 CSV: {e} - RS will not scan or trade today (its stocks are kept)")
+        valid_russell_tickers = []
 else:
     print("RS allocation is 0% - skipping Russell 3000 CSV load")
 
@@ -2752,6 +2753,261 @@ def cancel_open_alton_orders(api):
     except Exception as e:
         print(f"⚠️ Could not cancel open Alton orders: {e}")
 
+
+# ============================================================================
+# RS BOOK - RS only ever trades the shares it bought itself
+# ============================================================================
+# Every RS order has a client order ID starting with "RS_" (Alton's start with "ALTON_"), and the shares RS
+# bought are kept in strategy_state/rs_book_XXXXXXXX.json. RS sells only those shares, so your own positions
+# and Alton's are never touched, even when they are in the same ticker.
+
+def rs_excluded_tickers():
+    return set(alton_book_tickers()) | set(HEDGE_TICKERS_LIST) | {"SH", "PSQ"} | set(CASH_EQUIVALENTS)
+
+class RSBook:
+    def __init__(self, api_key, state_dir="strategy_state"):
+        self.file = Path(state_dir) / f"rs_book_{api_key[-8:]}.json"
+        self.file.parent.mkdir(exist_ok=True)
+
+    def load(self):
+        try:
+            with open(self.file) as f:
+                return json.load(f)
+        except Exception:
+            return {"holdings": {}, "targets": {}, "top_stocks": [], "last_rebalance_date": None}
+
+    def save(self, book):
+        book["last_updated"] = datetime.now().isoformat()
+        tmp = self.file.with_suffix(".tmp")
+        with open(tmp, "w") as f:
+            json.dump(book, f, indent=2, default=str)
+        os.replace(tmp, self.file)
+
+def collect_strategy_fills(api, since, strategy_id):
+    """What the orders of one strategy (client order ID '<strategy_id>_...') filled since `since`."""
+    fills = []
+    try:
+        orders = api.list_orders(status='all', after=since.isoformat(), limit=500, direction='asc')
+    except Exception as e:
+        print(f"⚠️ Could not read {strategy_id} orders from Alpaca: {e}")
+        return fills
+    for o in orders:
+        if not (o.client_order_id or '').startswith(f"{strategy_id}_"):
+            continue
+        qty = float(o.filled_qty or 0)
+        if qty <= 0:
+            continue
+        price = float(o.filled_avg_price)
+        fills.append({'ticker': o.symbol, 'side': o.side, 'qty': qty, 'price': price, 'total': qty * price})
+    return fills
+
+def cancel_open_strategy_orders(api, strategy_id):
+    try:
+        for order in api.list_orders(status='open', limit=500):
+            if (order.client_order_id or '').startswith(f"{strategy_id}_"):
+                api.cancel_order(order.id)
+                print(f"  Cancelled unfilled {strategy_id} {order.symbol} {order.side} order")
+    except Exception as e:
+        print(f"⚠️ Could not cancel open {strategy_id} orders: {e}")
+
+def get_top_rs_stocks_fast():
+    """Same RSI-of-ratio ranking as get_top_rs_stocks (stock / SPY, RSI over rs_rsi_period days), but prices are
+    downloaded 200 tickers at a time, so the Russell 3000 scan takes minutes instead of an hour."""
+    if not valid_russell_tickers:
+        print("RS: no Russell 3000 list loaded - no scan")
+        return []
+    end_date = datetime.now() - timedelta(days=1)
+    start_date = end_date - timedelta(days=rs_lookback_days + rs_rsi_period)
+    start_s, end_s = start_date.strftime('%Y-%m-%d'), end_date.strftime('%Y-%m-%d')
+    spy = yf.download('SPY', start=start_s, end=end_s, interval="1d", auto_adjust=True, progress=False)
+    if spy.empty:
+        print("RS: no SPY data - no scan")
+        return []
+    spy_close = spy['Close']['SPY'] if isinstance(spy.columns, pd.MultiIndex) else spy['Close']
+    excluded = rs_excluded_tickers()
+    tickers = [t for t in valid_russell_tickers if t not in rs_invalid_tickers and t not in excluded
+               and not any(ch in t for ch in ['.', '^', '-', '/', '$'])][:rs_max_tickers_to_process]
+    print(f"\nRS SCAN: {len(tickers)} tickers, {start_s} to {end_s}, RSI period {rs_rsi_period}")
+    results, t0 = [], time.time()
+    for i in range(0, len(tickers), 200):
+        chunk = tickers[i:i + 200]
+        try:
+            df = yf.download(chunk, start=start_s, end=end_s, interval="1d", auto_adjust=True, progress=False,
+                             group_by='column', threads=True)
+        except Exception as e:
+            print(f"  RS: chunk {i // 200 + 1} failed: {e}")
+            continue
+        if df is None or df.empty:
+            continue
+        closes = df['Close'] if isinstance(df.columns, pd.MultiIndex) else df[['Close']].rename(columns={'Close': chunk[0]})
+        for t in chunk:
+            if t not in closes.columns:
+                continue
+            c = closes[t].dropna()
+            if len(c) < rs_rsi_period + 20:
+                continue
+            common = spy_close.index.intersection(c.index)
+            if len(common) < rs_rsi_period + 10:
+                continue
+            ratio = (c.loc[common] / spy_close.loc[common]).replace([np.inf, -np.inf], np.nan).dropna()
+            if len(ratio) < rs_rsi_period:
+                continue
+            rsi = calculate_rsi(ratio, period=rs_rsi_period)
+            if rsi.empty or np.isnan(rsi.iloc[-1]):
+                continue
+            results.append({'ticker': t, 'rsi': float(rsi.iloc[-1]),
+                            'ratio_change': float(ratio.iloc[-1] / ratio.iloc[0] - 1)})
+        print(f"  RS scan: {min(i + 200, len(tickers))}/{len(tickers)} tickers, {len(results)} ranked, "
+              f"{(time.time() - t0) / 60:.1f} min")
+    if len(results) < rs_num_stocks:
+        print(f"RS: only {len(results)} stocks could be ranked - no rebalance today")
+        return []
+    top = pd.DataFrame(results).sort_values('rsi', ascending=False).head(rs_num_stocks)
+    print("RS top 10: " + ", ".join(f"{r.ticker} ({r.rsi:.0f})" for r in top.head(10).itertuples()))
+    return top['ticker'].tolist()
+
+def rs_rebalance_due(book, today):
+    last = book.get("last_rebalance_date")
+    if not last:
+        return True                                   # first start: build the RS portfolio now
+    if last == today.strftime('%Y-%m-%d'):
+        return False                                  # already rebalanced today
+    return today.weekday() == rs_rebalance_day or (today - datetime.strptime(last, '%Y-%m-%d').date()).days >= 7
+
+def is_fractionable(api, ticker, cache={}):
+    if ticker not in cache:
+        try:
+            cache[ticker] = bool(api.get_asset(ticker).fractionable)
+        except Exception:
+            cache[ticker] = False
+    return cache[ticker]
+
+def run_rs(api, api_key, account_equity, account_qty):
+    """One day of RS. Returns (html section for the email, fills, problems)."""
+    rs_book = RSBook(api_key)
+    book = rs_book.load()
+    holdings = {t: float(q) for t, q in book.get("holdings", {}).items()}
+    # shares sold by hand outside RS are taken out of the RS book
+    for t in list(holdings):
+        holdings[t] = min(holdings[t], float(account_qty.get(t, 0)))
+        if holdings[t] <= 1e-6:
+            del holdings[t]
+    targets = {t: float(q) for t, q in book.get("targets", {}).items()}
+    today = datetime.now().date()
+    budget = account_equity * rs_allocation_percentage * (1 - ALTON_CASH_RESERVE_PCT / 100)
+    note = ""
+
+    if rs_allocation_percentage <= 0:
+        if not holdings:
+            return "", [], []
+        targets = {}
+        note = "RS switched off - selling every share RS bought"
+    elif rs_rebalance_due(book, today):
+        top = get_top_rs_stocks_fast()
+        if top:
+            prices = get_prices(api, set(top) | set(holdings))
+            top = [t for t in top if t in prices]
+            per_stock = budget / len(top) if top else 0
+            new_targets = {}
+            for t in top:
+                held_value = holdings.get(t, 0) * prices[t]
+                if holdings.get(t, 0) > 0 and abs(held_value - per_stock) <= per_stock * RS_REBALANCE_TOLERANCE:
+                    new_targets[t] = holdings[t]                       # within 20% of its target: left alone
+                else:
+                    new_targets[t] = per_stock / prices[t]
+            targets = new_targets                                    # stocks no longer in the top get target 0
+            book.update(top_stocks=top, last_rebalance_date=today.strftime('%Y-%m-%d'))
+            note = (f"Weekly rebalance: top {len(top)} RS stocks, ${per_stock:,.0f} each "
+                    f"(RS budget ${budget:,.0f} = {rs_allocation_percentage * 100:.0f}% of equity)")
+        else:
+            note = "RS scan unavailable today - RS stocks kept, nothing traded"
+            targets = {t: holdings[t] for t in holdings}
+    else:
+        note = f"Holding (next rebalance {get_next_rs_rebalance_day()}) - finishing any orders left from the last rebalance"
+
+    prices = get_prices(api, set(targets) | set(holdings))
+    orders = []
+    for t in sorted(set(targets) | set(holdings)):
+        price = prices.get(t)
+        if not price:
+            continue
+        held, tgt = holdings.get(t, 0.0), targets.get(t, 0.0)
+        frac = is_fractionable(api, t)
+        if tgt <= 0 and held > 0:
+            qty = floor_qty(held) if frac else math.floor(held)
+            if qty > 0:
+                orders.append({'ticker': t, 'qty': qty, 'side': 'sell'})
+            continue
+        diff = tgt - held
+        if abs(diff) * price < max(rs_min_order_cost, 1.0):
+            continue
+        qty = floor_qty(abs(diff)) if frac else math.floor(abs(diff))
+        if diff < 0:
+            qty = min(qty, held)
+        if qty > 0:
+            orders.append({'ticker': t, 'qty': qty, 'side': 'buy' if diff > 0 else 'sell'})
+
+    fills, problems = [], []
+    if orders:
+        print(f"\nRS: {len(orders)} order(s) - {note}")
+        run_start = datetime.now(timezone('UTC')) - timedelta(minutes=1)
+        monitor_thread = start_monitor_thread(api)
+        for side in ('sell', 'buy'):
+            side_orders = [o for o in orders if o['side'] == side]
+            submitted = {s['ticker'] for s in execute_orders(api, side_orders, side, RS_STRATEGY_ID)}
+            problems += [f"{o['ticker']} {side} {o['qty']:.4f} shares was not placed: "
+                         f"{LAST_ORDER_ERRORS.get(o['ticker'], 'rejected by the broker')}"
+                         for o in side_orders if o['ticker'] not in submitted]
+        start_wait = datetime.now()
+        while active_orders and (datetime.now() - start_wait).total_seconds() / 60 <= ORDER_WAIT_MINUTES:
+            time.sleep(10)
+        stop_monitor_thread()
+        if monitor_thread and monitor_thread.is_alive():
+            monitor_thread.join(timeout=10)
+        cancel_open_strategy_orders(api, RS_STRATEGY_ID)
+        active_orders.clear()
+        time.sleep(2)
+        fills = collect_strategy_fills(api, run_start, RS_STRATEGY_ID)
+        for f in fills:
+            holdings[f['ticker']] = holdings.get(f['ticker'], 0.0) + (f['qty'] if f['side'] == 'buy' else -f['qty'])
+            if holdings[f['ticker']] <= 1e-6:
+                del holdings[f['ticker']]
+        done = {}
+        for f in fills:
+            done[(f['ticker'], f['side'])] = done.get((f['ticker'], f['side']), 0) + f['qty']
+        for o in orders:
+            got = done.get((o['ticker'], o['side']), 0)
+            if got < o['qty'] - 0.0001 and not any(p.startswith(f"{o['ticker']} {o['side']} ") for p in problems):
+                problems.append(f"{o['ticker']} {o['side']}: {got:.4f} of {o['qty']:.4f} shares filled - the rest is retried next run")
+        print(f"RS: {len(fills)} fill(s)")
+
+    book["holdings"] = holdings
+    book["targets"] = {t: q for t, q in targets.items() if q > 0}
+    rs_book.save(book)
+
+    value_rows = []
+    total = 0.0
+    for t in sorted(holdings, key=lambda x: -holdings[x] * prices.get(x, 0)):
+        v = holdings[t] * prices.get(t, 0)
+        total += v
+        value_rows.append(f'<tr><td class="ticker">{t}</td><td>{holdings[t]:.4f}</td><td>${v:,.2f}</td></tr>')
+    fills_html = "".join(f'<div class="trade-item {"trade-buy" if f["side"] == "buy" else "trade-sell"}"><div class="trade-ticker">'
+                         f'{f["side"].upper()} {f["ticker"]}</div><div class="trade-details">{f["qty"]:.4f} shares @ ${f["price"]:.2f}'
+                         f'</div><div class="trade-amount">${f["total"]:,.2f}</div></div>' for f in fills)
+    html = f"""<div class="rs-box"><div class="rs-title">RS Momentum ({rs_allocation_percentage * 100:.0f}% of equity)</div>
+        <div class="rs-percentage">${total:,.2f} in {len(holdings)} stocks</div>
+        <div style="font-size:13px;color:#666;margin-top:8px;">Budget ${budget:,.2f} | {note}<br>
+        Orders tagged RS_ - RS only trades the shares it bought.</div></div>"""
+    if fills_html:
+        html += f'<div class="section"><div class="section-title">RS Filled Today</div>{fills_html}</div>'
+    if problems:
+        html += create_alert_box("RS orders not filled", "<br>".join(problems), "error")
+    if value_rows:
+        html += (f'<div class="section"><div class="section-title">RS Holdings</div><table class="holdings-table"><thead><tr>'
+                 f'<th>Ticker</th><th>Shares</th><th>Value</th></tr></thead><tbody>{"".join(value_rows)}</tbody></table></div>')
+    print(f"RS: {len(holdings)} stocks, ${total:,.2f} | {note}")
+    return html, fills, problems
+
 # ============================================================================
 # ALTON EMAIL SECTIONS
 # ============================================================================
@@ -2912,6 +3168,17 @@ def trading_strategy(api, portfolio, transaction_log, api_key):
         r['value'] = r['qty'] * r['price']
 
     # ----------------------------------------------------------------
+    # 5b. RS (its own orders, tagged RS_, on the shares it bought)
+    # ----------------------------------------------------------------
+    rs_html = ""
+    try:
+        rs_html, rs_fills, rs_problems = run_rs(api, api_key, account_equity, after_qty)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        rs_html = create_alert_box("RS error", f"RS did not run today: {e}", "error")
+
+    # ----------------------------------------------------------------
     # 6. Daily email
     # ----------------------------------------------------------------
     if plan['cycle_complete']:
@@ -2930,6 +3197,7 @@ def trading_strategy(api, portfolio, transaction_log, api_key):
     email_body += create_alton_book_section(rows, capital, account_cash, plan['progress_pct'], "Alton", hedge_note)
     if SH_HEDGE_ENABLED or HEDGE_MODE_ENABLED:
         email_body += create_sh_allocation_box(MONTH_NAMES[datetime.now().month], sh_allocation)
+    email_body += rs_html
     email_body += create_signal_history_summary(signal_history)
     email_body += create_email_footer()
     send_email_with_attachment(subject, email_body)
