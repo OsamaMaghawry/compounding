@@ -2446,7 +2446,30 @@ def create_signal_history_summary(signal_history):
 # GENERATE MODEL SIGNAL
 # ============================================================================
 
-def generate_model_signal():
+def add_live_prices(df, api):
+    """Puts today's LIVE Alpaca prices in the last row of the daily data (adds today's row when Yahoo has none yet),
+    so the newest features are computed on live prices. Only while the market is open; otherwise the latest close."""
+    if api is None or not is_market_open_now():
+        return df, "latest daily close (market not open)"
+    live = get_prices(api, TICKERS)
+    live = {t: p for t, p in live.items() if f"{t}_Close" in df.columns}
+    if not live:
+        return df, "latest daily close (no live prices from Alpaca)"
+    today = pd.Timestamp(datetime.now(timezone('America/New_York')).date())
+    if df.index.tz is not None:
+        today = today.tz_localize(df.index.tz)
+    if today not in df.index:
+        new_row = df.iloc[[-1]].copy()               # yesterday's values for everything that is not a live price
+        new_row.index = pd.DatetimeIndex([today], name=df.index.name)
+        df = pd.concat([df, new_row])
+    for t, p in live.items():
+        df.loc[today, f"{t}_Close"] = p
+    missing = [t for t in TICKERS if t not in live]
+    when = datetime.now(timezone('America/New_York')).strftime('%Y-%m-%d %H:%M ET')
+    return df, f"LIVE Alpaca prices at {when}" + (f" (no live price for {', '.join(missing)})" if missing else "")
+
+
+def generate_model_signal(api=None):
     """Generate the model signal with feature importance."""
 
     print(f"\n{'='*60}")
@@ -2461,6 +2484,8 @@ def generate_model_signal():
         return 1, 0.5, {}, []
 
     df = combined_df.copy()
+    df, price_source = add_live_prices(df, api)
+    print(f"Signal prices: {price_source}")
 
     try:
         if "SPY_Close" in df.columns:
@@ -2519,9 +2544,14 @@ def generate_model_signal():
             print("⚠️ SPY data missing - defaulting to BUY")
             return 1, 0.5, {}, []
 
-        df.dropna(inplace=True)
+        # Training: only days whose 10-day result is already known. Prediction: the NEWEST day (today, live).
+        # (Before, dropna also removed the last 10 days, so the "current" row was ~10 trading days old.)
+        check_cols = [c for c in df.columns if c not in ("SPY_Fwd_Return", "Target")]
+        complete = df.dropna(subset=check_cols)
+        current_row = complete.iloc[-1:]
+        df = complete[complete["SPY_Fwd_Return"].notna()].copy()
 
-        if len(df) < 100:
+        if len(df) < 100 or current_row.empty:
             print(f"⚠️ Insufficient data: {len(df)} rows - defaulting to BUY")
             return 1, 0.5, {}, []
 
@@ -2540,7 +2570,8 @@ def generate_model_signal():
         model = RandomForestClassifier(n_estimators=100, random_state=42)
         model.fit(X_train, y_train)
 
-        X_current = df[available_features].iloc[-1:]
+        X_current = current_row[available_features]
+        print(f"Signal features as of: {X_current.index[-1].date()} (training data up to {df.index[-1].date()})")
         signal = model.predict(X_current)[0]
         proba = model.predict_proba(X_current)[0]
         confidence = max(proba)
@@ -3120,7 +3151,7 @@ def trading_strategy(api, portfolio, transaction_log, api_key):
         today_signal, confidence = stored['signal'], stored['confidence']
         print(f"\n📊 Using today's recorded signal: {today_signal} ({confidence:.1%})")
     else:
-        signal_value, confidence, feature_importance, feature_names = generate_model_signal()
+        signal_value, confidence, feature_importance, feature_names = generate_model_signal(api)
         today_signal = 'BUY' if signal_value == 1 else 'SELL'
         signal_history.add_signal(current_date, today_signal, confidence, feature_importance, feature_names)
         print(f"✅ Added signal to history: {current_date} - {today_signal} ({confidence:.1%})")
@@ -3243,7 +3274,7 @@ if __name__ == "__main__":
 
             print("\n" + "="*60)
             print("ALTON RS HYBRID MODEL - EQUITY-BASED ALTON & 3-DAY CYCLES")
-            print("Code version: 2026-12-02c with RS (RS_ order IDs, own RS book, scan retry, batch prices)")
+            print("Code version: 2026-12-02d with RS + live model signal")
             print(f"Alton: {(1-rs_allocation_percentage)*100:.0f}% | RS: {rs_allocation_percentage*100:.0f}%")
             print(f"Cash Reserve: {ALTON_CASH_RESERVE_PCT:.1f}% | Execution Days: {execution_days}")
             print(f"Min Confidence To Switch: {MIN_CONFIDENCE_TO_SWITCH*100:.0f}%")
