@@ -4,13 +4,14 @@ switch BUY/SELL when the new signal reaches the threshold (65% or 50%), 3-day ex
 ETFs SPY 50% / QQQ 25% / IVV 15% / VOO 10% at 99.5% when fully in, monthly SH hedge = SH_MONTHLY_ALLOCATION[month] x
 (1 - progress) during SELL cycles. Positions set at each day's close (the live run trades at ~12:40 ET), cash earns 0.
 Writes results/alton/strategy_backtest.csv, switch tables and a chart."""
-import gzip, json
+import gzip, json, os
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 OUT, START = "results/alton", "2025-12-01"
+SFX = os.environ.get("SFX", "")
 W = {"SPY": .50, "QQQ": .25, "IVV": .15, "VOO": .10}
 SH_M = {1: 0, 2: 0, 3: .10, 4: .10, 5: .25, 6: .25, 7: .20, 8: .25, 9: .30, 10: .15, 11: 0, 12: 0}
 
@@ -20,7 +21,7 @@ def px(t):
     return d.set_index(pd.to_datetime(d.date)).adjusted_close
 P = pd.DataFrame({t: px(t) for t in list(W) + ["SH"]})
 R = P.pct_change()
-sig = pd.read_csv(f"{OUT}/signal_daily_live_vs_old.csv"); sig["d"] = pd.to_datetime(sig.date)
+sig = pd.read_csv(f"{OUT}/signal_daily_live_vs_old{SFX}.csv"); sig["d"] = pd.to_datetime(sig.date)
 
 
 def run(th, hedge=True, col="live", flat=None):
@@ -62,12 +63,12 @@ print(f"Buy and hold Alton ETFs: total {(bh.iloc[-1]-1)*100:+.1f}%, max_dd {((bh
 summary = [dict(threshold=f"{th:.0%}", hedge=h, **st) for (th, h), (_, _, st) in res.items()]
 summary.append(dict(threshold="buy & hold", hedge=False, total=round((bh.iloc[-1]-1)*100, 1),
                     max_dd=round(((bh/bh.cummax()-1).min())*100, 1), days_in_buy=100, switches=0))
-pd.DataFrame(summary).to_csv(f"{OUT}/strategy_backtest_summary.csv", index=False)
+pd.DataFrame(summary).to_csv(f"{OUT}/strategy_backtest_summary{SFX}.csv", index=False)
 y50, sw50, _ = res[(0.50, True)]
 spy = P.SPY
 tab = pd.DataFrame(sw50, columns=["date", "signal", "confidence"])
 tab["spy"] = [round(spy[pd.Timestamp(d)], 2) for d in tab.date]
-tab.to_csv(f"{OUT}/signal_switches_live_50pct.csv", index=False)
+tab.to_csv(f"{OUT}/signal_switches_live_50pct{SFX}.csv", index=False)
 print(tab.to_string(index=False))
 
 # chart: SPY with the 50% switches, shading, and the equity curves below
@@ -96,7 +97,7 @@ for (th, h), col, lab in (((0.50, True), "#2e7d32", "Switch at 50% + SH hedge"),
 ax2.plot(bh.index, (bh - 1) * 100, color="#1f3b57", lw=1.2, ls="--", label=f"Buy & hold Alton ETFs: {(bh.iloc[-1]-1)*100:+.1f}%")
 ax2.axhline(0, color="gray", lw=.8); ax2.grid(alpha=.3); ax2.legend(loc="upper left", frameon=False, fontsize=9)
 ax2.set_ylabel("Return %")
-plt.tight_layout(); plt.savefig(f"{OUT}/alton_strategy_50pct_hedge.png"); print("chart saved")
+plt.tight_layout(); plt.savefig(f"{OUT}/alton_strategy_50pct_hedge{SFX}.png"); print("chart saved")
 
 
 # ---- old (10-day delayed) model and the flat 25% hedge ----
@@ -108,15 +109,15 @@ for name, kw in (("old model, 65% + monthly hedge", dict(th=0.65, col="old")),
     extra[name] = run(**kw)
     print(name, extra[name][2])
 pd.DataFrame(summary + [dict(threshold=n, hedge=True, **v[2]) for n, v in extra.items()]).to_csv(
-    f"{OUT}/strategy_backtest_summary.csv", index=False)
+    f"{OUT}/strategy_backtest_summary{SFX}.csv", index=False)
 yo, swo, _ = extra["old model, any flip (50%) + monthly hedge"]
 tab = pd.DataFrame(swo, columns=["date", "signal", "confidence"])
 tab["spy"] = [round(spy[pd.Timestamp(d)], 2) for d in tab.date]
-tab.to_csv(f"{OUT}/signal_switches_old_50pct.csv", index=False)
+tab.to_csv(f"{OUT}/signal_switches_old_50pct{SFX}.csv", index=False)
 y65o, sw65o, _ = extra["old model, 65% + monthly hedge"]
 tab = pd.DataFrame(sw65o, columns=["date", "signal", "confidence"])
 tab["spy"] = [round(spy[pd.Timestamp(d)], 2) for d in tab.date]
-tab.to_csv(f"{OUT}/signal_switches_old_65pct.csv", index=False)
+tab.to_csv(f"{OUT}/signal_switches_old_65pct{SFX}.csv", index=False)
 
 fig, (ax, ax2) = plt.subplots(2, 1, figsize=(15, 10), dpi=140, gridspec_kw={"height_ratios": [2.2, 1]}, sharex=True)
 ax.plot(s.index, s, color="#1f3b57", lw=1.4, label="SPY (S&P 500 ETF)")
@@ -143,4 +144,4 @@ for (yy, _, st), col_, lab in curves:
 ax2.plot(bh.index, (bh - 1) * 100, color="#1f3b57", lw=1.2, ls="--", label=f"Buy & hold Alton ETFs: {(bh.iloc[-1]-1)*100:+.1f}%")
 ax2.axhline(0, color="gray", lw=.8); ax2.grid(alpha=.3); ax2.legend(loc="upper left", frameon=False, fontsize=8.5)
 ax2.set_ylabel("Return %")
-plt.tight_layout(); plt.savefig(f"{OUT}/alton_strategy_old_model.png"); print("old chart saved")
+plt.tight_layout(); plt.savefig(f"{OUT}/alton_strategy_old_model{SFX}.png"); print("old chart saved")

@@ -6,7 +6,7 @@ alton_rs_model.generate_model_signal, the model is trained ONLY on days whose 10
 The cycle rule: BUY/SELL switches only when the new signal has >= 65% confidence. Reports the switch days (day 1 of
 each cycle) and draws SPY with the arrows. The old (10-day delayed) prediction is kept in the CSV for comparison.
 Data: EODHD daily (market-data repo)."""
-import gzip, json
+import gzip, json, os
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -19,6 +19,8 @@ TICKERS = ["SPY", "VIXY", "TLT", "GLD", "IBIT", "SH", "VGSH", "IEF", "HYG", "CPE
 START, END, WARMUP = "2025-12-01", "2026-12-01", "2025-10-01"
 MIN_CONF = 0.65
 OUT = "results/alton"
+H = int(os.environ.get("HORIZON", "10"))          # forecast horizon in trading days (the live code uses 10)
+SFX = "" if H == 10 else f"_h{H}"
 
 
 def load(t):
@@ -52,7 +54,7 @@ def features(df):
     df["cos_day_of_year"] = np.cos(2 * np.pi * doy / 365)
     for i, (s, e) in enumerate(SEASONS, 1):
         df[f"season_{i}"] = [int(pd.Timestamp(d.year, *s) <= d <= pd.Timestamp(d.year, *e)) for d in df.index]
-    df["SPY_Fwd_Return"] = df["SPY_Close"].pct_change(10).shift(-10)
+    df["SPY_Fwd_Return"] = df["SPY_Close"].pct_change(H).shift(-H)
     return df
 
 
@@ -69,7 +71,7 @@ days = RAW.index[(RAW.index >= WARMUP) & (RAW.index <= END)]
 for D in days:
     hist = RAW[(RAW.index <= D) & (RAW.index > D - pd.DateOffset(years=5))]        # what yfinance period="5y" gives on D
     df = features(hist)
-    df.loc[df.index[-10:], "SPY_Fwd_Return"] = np.nan                               # not known on D
+    df.loc[df.index[-H:], "SPY_Fwd_Return"] = np.nan                               # not known on D
     check = [c for c in df.columns if c != "SPY_Fwd_Return"]
     complete = df.dropna(subset=check)
     train = complete[complete["SPY_Fwd_Return"].notna()]
@@ -94,7 +96,7 @@ def cycles(col, conf):
     return out
 
 
-sig.to_csv(f"{OUT}/signal_daily_live_vs_old.csv", index=False)
+sig.to_csv(f"{OUT}/signal_daily_live_vs_old{SFX}.csv", index=False)
 for label, col, conf in (("live", "live_signal", "live_conf"), ("old", "old_signal", "old_conf")):
     ev = cycles(col, conf)
     tab = pd.DataFrame(ev, columns=["date", "signal", "confidence", "kind"])
@@ -102,7 +104,7 @@ for label, col, conf in (("live", "live_signal", "live_conf"), ("old", "old_sign
     tab["spy_next_switch"] = list(tab.spy[1:]) + [sig.spy.iloc[-1]]
     tab["spy_move_pct_until_next"] = ((tab.spy_next_switch / tab.spy - 1) * 100).round(2)
     tab["trading_days_held"] = [((sig.date >= a) & (sig.date < b)).sum() for a, b in zip(tab.date, list(tab.date[1:]) + ["9999"])]
-    tab.to_csv(f"{OUT}/signal_switches_{label}.csv", index=False)
+    tab.to_csv(f"{OUT}/signal_switches_{label}{SFX}.csv", index=False)
     print(f"\n{label.upper()} switches:\n{tab.to_string(index=False)}")
 
 # chart: SPY last year with the live switch arrows
@@ -135,4 +137,4 @@ ax.set_ylim(lo - (hi - lo) * 0.3, hi + (hi - lo) * 0.3)
 ax.set_title("Alton model - live signal, walk-forward (trained only on what was known each day): day-1 switches at >= 65% "
              "confidence\nGreen shade = in a BUY cycle, red = in a SELL cycle. Dec 1 2025 - Dec 1 2026", fontsize=11, loc="left")
 ax.grid(alpha=0.3); ax.legend(loc="upper left", frameon=False)
-plt.tight_layout(); plt.savefig(f"{OUT}/alton_live_signal_spy.png"); print("chart saved")
+plt.tight_layout(); plt.savefig(f"{OUT}/alton_live_signal_spy{SFX}.png"); print("chart saved")
