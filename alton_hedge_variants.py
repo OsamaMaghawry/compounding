@@ -25,8 +25,8 @@ def run(mode):
             day += 1
         prog = start + ((100.0 if direction == "BUY" else 0.0) - start) * min(day, 3) / 3
         w = {t: .995 * prog / 100 * x for t, x in W.items()}
-        m = SH_M[r.d.month]
-        w["SH"] = 0.0 if mode == "none" else .995 * m * ((1 - prog / 100) if mode == "sell_only" else 1.0)
+        m = 0.25 if mode.startswith("flat25") else SH_M[r.d.month]
+        w["SH"] = 0.0 if mode == "none" else .995 * m * ((1 - prog / 100) if mode.endswith("sell_only") else 1.0)
         rows.append(dict(date=r.d, **w))
     df = pd.DataFrame(rows).set_index("date")
     ret = (df.shift(1).fillna(0) * R.reindex(df.index)[df.columns].fillna(0)).sum(axis=1)
@@ -36,6 +36,8 @@ def run(mode):
 
 
 for mode, name in (("none", "no SH"), ("sell_only", "SH calendar % only in SELL cycles (current code)"),
-                   ("all_year", "SH calendar % ALL YEAR (BUY cycles too)")):
+                   ("all_year", "SH calendar % ALL YEAR (BUY cycles too)"),
+                   ("flat25_sell_only", "SH 25% in every month, only in SELL cycles"),
+                   ("flat25_all_year", "SH 25% ALL YEAR, every day (BUY cycles too)")):
     tot, dd = run(mode)
     print(f"{col} {th:.0%} | {name}: return {tot:+.1f}%, max drawdown {dd}%")
