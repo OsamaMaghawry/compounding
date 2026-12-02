@@ -23,20 +23,21 @@ R = P.pct_change()
 sig = pd.read_csv(f"{OUT}/signal_daily_live_vs_old.csv"); sig["d"] = pd.to_datetime(sig.date)
 
 
-def run(th, hedge=True):
+def run(th, hedge=True, col="live", flat=None):
     direction, day, start, prog, rows, switches = None, 3, 0.0, 0.0, [], []
     for r in sig.itertuples():
+        sg, cf = getattr(r, f"{col}_signal"), getattr(r, f"{col}_conf")
         if direction is None:
-            direction, prog = r.live_signal, (100.0 if r.live_signal == "BUY" else 0.0)
-        elif r.live_signal != direction and r.live_conf >= th:
-            start, direction, day = prog, r.live_signal, 1
-            switches.append((r.date, direction, r.live_conf))
+            direction, prog = sg, (100.0 if sg == "BUY" else 0.0)
+        elif sg != direction and cf >= th:
+            start, direction, day = prog, sg, 1
+            switches.append((r.date, direction, cf))
         elif day < 3:
             day += 1
         end = 100.0 if direction == "BUY" else 0.0
         prog = start + (end - start) * min(day, 3) / 3
         w = {t: .995 * prog / 100 * x for t, x in W.items()}
-        w["SH"] = .995 * SH_M[r.d.month] * (1 - prog / 100) if hedge else 0.0
+        w["SH"] = .995 * (flat if flat is not None else SH_M[r.d.month]) * (1 - prog / 100) if hedge else 0.0
         rows.append(dict(date=r.d, direction=direction, progress=prog, **{f"w_{k}": v for k, v in w.items()}))
     df = pd.DataFrame(rows).set_index("date")
     wt = df[[f"w_{t}" for t in list(W) + ["SH"]]].shift(1).fillna(0)          # positions held into the next day
@@ -96,3 +97,50 @@ ax2.plot(bh.index, (bh - 1) * 100, color="#1f3b57", lw=1.2, ls="--", label=f"Buy
 ax2.axhline(0, color="gray", lw=.8); ax2.grid(alpha=.3); ax2.legend(loc="upper left", frameon=False, fontsize=9)
 ax2.set_ylabel("Return %")
 plt.tight_layout(); plt.savefig(f"{OUT}/alton_strategy_50pct_hedge.png"); print("chart saved")
+
+
+# ---- old (10-day delayed) model and the flat 25% hedge ----
+extra = {}
+for name, kw in (("old model, 65% + monthly hedge", dict(th=0.65, col="old")),
+                 ("old model, any flip (50%) + monthly hedge", dict(th=0.50, col="old")),
+                 ("live model, any flip (50%) + SH 25% all year", dict(th=0.50, flat=0.25)),
+                 ("live model, 65% + SH 25% all year", dict(th=0.65, flat=0.25))):
+    extra[name] = run(**kw)
+    print(name, extra[name][2])
+pd.DataFrame(summary + [dict(threshold=n, hedge=True, **v[2]) for n, v in extra.items()]).to_csv(
+    f"{OUT}/strategy_backtest_summary.csv", index=False)
+yo, swo, _ = extra["old model, any flip (50%) + monthly hedge"]
+tab = pd.DataFrame(swo, columns=["date", "signal", "confidence"])
+tab["spy"] = [round(spy[pd.Timestamp(d)], 2) for d in tab.date]
+tab.to_csv(f"{OUT}/signal_switches_old_50pct.csv", index=False)
+y65o, sw65o, _ = extra["old model, 65% + monthly hedge"]
+tab = pd.DataFrame(sw65o, columns=["date", "signal", "confidence"])
+tab["spy"] = [round(spy[pd.Timestamp(d)], 2) for d in tab.date]
+tab.to_csv(f"{OUT}/signal_switches_old_65pct.csv", index=False)
+
+fig, (ax, ax2) = plt.subplots(2, 1, figsize=(15, 10), dpi=140, gridspec_kw={"height_ratios": [2.2, 1]}, sharex=True)
+ax.plot(s.index, s, color="#1f3b57", lw=1.4, label="SPY (S&P 500 ETF)")
+d0 = yo.direction
+for i, (d, st) in enumerate(d0.items()):
+    nxt = d0.index[i + 1] if i + 1 < len(d0) else d
+    ax.axvspan(d, nxt, color="#2e7d32" if st == "BUY" else "#c62828", alpha=0.07, lw=0)
+for k, (d, side, c) in enumerate(swo):
+    t = pd.Timestamp(d); p = spy[t]; off = (hi - lo) * (0.08 + 0.05 * (k % 2)); up = side == "BUY"
+    ax.annotate("", xy=(t, p), xytext=(t, p - off if up else p + off),
+                arrowprops=dict(arrowstyle="-|>", color="#2e7d32" if up else "#c62828", lw=1.8, mutation_scale=14))
+    ax.text(t, p - off if up else p + off, f"{'BUY' if up else 'SELL'}\n{t:%b %d}", ha="center", va="top" if up else "bottom",
+            fontsize=7, color="#2e7d32" if up else "#c62828", fontweight="bold")
+ax.set_ylim(lo - (hi - lo) * 0.3, hi + (hi - lo) * 0.3)
+ax.set_title(f"OLD model (features ~10 trading days late), switch on any flip (50%): {len(swo)} switches. "
+             "Green = BUY cycle, red = SELL cycle", loc="left", fontsize=11)
+ax.grid(alpha=.3); ax.legend(loc="upper left", frameon=False)
+curves = [(res[(0.50, True)], "#2e7d32", "LIVE, any flip + monthly hedge"),
+          (extra["live model, any flip (50%) + SH 25% all year"], "#6a1b9a", "LIVE, any flip + SH 25% all year"),
+          (extra["old model, any flip (50%) + monthly hedge"], "#c62828", "OLD, any flip + monthly hedge"),
+          (extra["old model, 65% + monthly hedge"], "#ef6c00", "OLD, 65% + monthly hedge")]
+for (yy, _, st), col_, lab in curves:
+    ax2.plot(yy.index, (yy.equity - 1) * 100, color=col_, lw=1.4, label=f"{lab}: {st['total']:+.1f}% (max DD {st['max_dd']}%)")
+ax2.plot(bh.index, (bh - 1) * 100, color="#1f3b57", lw=1.2, ls="--", label=f"Buy & hold Alton ETFs: {(bh.iloc[-1]-1)*100:+.1f}%")
+ax2.axhline(0, color="gray", lw=.8); ax2.grid(alpha=.3); ax2.legend(loc="upper left", frameon=False, fontsize=8.5)
+ax2.set_ylabel("Return %")
+plt.tight_layout(); plt.savefig(f"{OUT}/alton_strategy_old_model.png"); print("old chart saved")
