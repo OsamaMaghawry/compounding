@@ -47,8 +47,8 @@ def alton(s, th):
     return ret, sw, expo
 
 
-def mean_reversion(trend_filter):
-    c = P.SPY
+def mean_reversion(trend_filter, tk="SPY"):
+    c = P[tk]
     d = c.diff(); up = d.clip(lower=0).ewm(alpha=1 / 2, adjust=False).mean(); dn = (-d.clip(upper=0)).ewm(alpha=1 / 2, adjust=False).mean()
     rsi2 = 100 - 100 / (1 + up / dn)
     sma5, sma200 = c.rolling(5).mean(), c.rolling(200).mean()
@@ -60,7 +60,7 @@ def mean_reversion(trend_filter):
             inpos = False
         pos.append(1.0 if inpos else 0.0)
     pos = pd.Series(pos, index=c.index)
-    return (pos.shift(1).fillna(0) * R.SPY.fillna(0)), pos, trades
+    return (pos.shift(1).fillna(0) * R[tk].fillna(0)), pos, trades
 
 
 def stats(ret, name, expo=None, switches=None):
@@ -105,3 +105,28 @@ out = pd.DataFrame(rows)
 out.to_csv("results/alton/risk_alpha_mean_reversion_2020_2026.csv", index=False)
 pd.set_option("display.width", 300); pd.set_option("display.max_columns", 40)
 print(out.to_string(index=False))
+
+
+# ---- 10% SPY + 10% QQQ mean reversion: as an ADD-ON on top of Alton, and as a 20% sleeve taken from Alton ----
+rows2 = []
+for filt, fname in ((False, "no filter"), (True, "200-day filter")):
+    ms, ps, _ = mean_reversion(filt, "SPY"); mq, pq, _ = mean_reversion(filt, "QQQ")
+    for name, (m_, h, th) in cfg.items():
+        ret, sw, expo = alton(signals(m_, h), th)
+        idx = ret.index
+        add = 0.10 * ms.reindex(idx).fillna(0) + 0.10 * mq.reindex(idx).fillna(0)
+        rows2.append(stats(ret + add, f"{name} + MR 10% SPY / 10% QQQ ADD-ON ({fname})"))
+        rows2.append(stats(0.8 * ret + add, f"{name} 80% + MR 10% SPY / 10% QQQ sleeve ({fname})"))
+        # how often the add-on fits in Alton's spare cash: Alton ETFs + SH + MR <= 100%
+        mr_w = (0.10 * ps.reindex(idx).fillna(0) + 0.10 * pq.reindex(idx).fillna(0))
+        sh_w = pd.Series([.995 * SH_M[d.month] for d in idx], index=idx) * (1 - expo / .995)
+        on = mr_w > 0
+        fits = (expo + sh_w + mr_w <= 1.0001)[on]
+        print(f"{name} | MR {fname}: MR holds something on {on.mean()*100:.0f}% of days; on those days Alton is "
+              f"in SELL / mostly cash {(expo[on] < 0.5).mean()*100:.0f}% of the time; fits in spare cash "
+              f"{fits.mean()*100:.0f}%, needs margin {100 - fits.mean()*100:.0f}% (avg margin then "
+              f"{((expo + sh_w + mr_w - 1)[on & ~(expo + sh_w + mr_w <= 1.0001)]).mean()*100:.0f}% of equity)")
+out2 = pd.DataFrame(rows2)
+pd.concat([out, out2]).to_csv("results/alton/risk_alpha_mean_reversion_2020_2026.csv", index=False)
+print(out2[["strategy", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "total_pct", "CAGR_pct", "vol_pct", "sharpe",
+            "max_dd_pct", "calmar", "beta", "alpha_pct_yr"]].to_string(index=False))
