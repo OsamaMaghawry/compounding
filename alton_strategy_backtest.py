@@ -18,7 +18,7 @@ SH_M = {1: 0, 2: 0, 3: .10, 4: .10, 5: .25, 6: .25, 7: .20, 8: .25, 9: .30, 10: 
 
 
 def px(t):
-    d = pd.DataFrame(json.load(gzip.open(f"/home/user/market-data/eodhd_cache/json/eod_{t}.US_2020-11-01_2026-12-02.json.gz")))
+    d = pd.DataFrame(json.load(gzip.open(f"/home/user/market-data/eodhd_cache/json/eod_{t}.US_{os.environ.get('DATA', '2020-11-01')}_2026-12-02.json.gz")))
     return d.set_index(pd.to_datetime(d.date)).adjusted_close
 P = pd.DataFrame({t: px(t) for t in list(W) + ["SH"]})
 R = P.pct_change()

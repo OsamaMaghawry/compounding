@@ -25,7 +25,7 @@ SFX = ("" if H == 10 else f"_h{H}") + os.environ.get("TAG", "")
 
 
 def load(t):
-    d = pd.DataFrame(json.load(gzip.open(f"/home/user/market-data/eodhd_cache/json/eod_{t}.US_2020-11-01_2026-12-02.json.gz")))
+    d = pd.DataFrame(json.load(gzip.open(f"/home/user/market-data/eodhd_cache/json/eod_{t}.US_{os.environ.get('DATA', '2020-11-01')}_2026-12-02.json.gz")))
     d.index = pd.to_datetime(d.date)
     f = d.adjusted_close / d.close                                       # yfinance auto_adjust=True equivalent
     return pd.DataFrame({f"{t}_Close": d.adjusted_close, f"{t}_High": d.high * f, f"{t}_Low": d.low * f,
@@ -73,11 +73,11 @@ for D in days:
     hist = RAW[(RAW.index <= D) & (RAW.index > D - pd.DateOffset(years=5))]        # what yfinance period="5y" gives on D
     df = features(hist)
     df.loc[df.index[-H:], "SPY_Fwd_Return"] = np.nan                               # not known on D
-    check = [c for c in df.columns if c != "SPY_Fwd_Return"]
+    check = [c for c in df.columns if c != "SPY_Fwd_Return" and not (os.environ.get("NO_IBIT_CHECK") and "IBIT" in c)]
     complete = df.dropna(subset=check)
     train = complete[complete["SPY_Fwd_Return"].notna()]
     live_sig, live_conf = predict(train, complete.iloc[[-1]])                       # NEW: today's row
-    old_sig, old_conf = predict(train, train.iloc[[-1]])                            # OLD: row ~10 trading days back
+    old_sig, old_conf = (live_sig, live_conf) if os.environ.get("SKIP_OLD") else predict(train, train.iloc[[-1]])  # OLD: row ~10 days back
     rows.append({"date": D.date().isoformat(), "spy": round(float(RAW.loc[D, "SPY_Close"]), 2),
                  "live_signal": live_sig, "live_conf": round(live_conf, 3),
                  "old_signal": old_sig, "old_conf": round(old_conf, 3), "old_features_date": train.index[-1].date().isoformat()})
