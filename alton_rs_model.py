@@ -58,6 +58,23 @@ ORDER_WAIT_MINUTES = 30             # how long to wait for orders to fill before
 MERCURY_BANK_ENABLED = False
 
 # ============================================================================
+# MODEL SIGNAL
+# ============================================================================
+SIGNAL_METHOD = "momentum"          # "momentum" = the original model: predicts from the row 10 trading days back, which in
+                                    # practice follows SPY's 10-day momentum (tested 2007-2026: best risk) |
+                                    # "live" = predicts from today's row
+
+# ============================================================================
+# MEAN REVERSION (MR) ADD-ON - its own orders (MR_...) and its own book, on top of Alton
+# ============================================================================
+MR_ENABLED = True                   # False = MR sells the shares it holds and stops
+MR_TICKERS = ["SPY", "QQQ"]
+MR_SIZE_PER_TICKER = 0.20           # 20% of account equity per ticker (SPY 20% + QQQ 20% = 40%)
+MR_RSI_ENTRY = 10                   # buy when the 2-day RSI (today's live price as today's close) is below this
+MR_EXIT_MA = 5                      # sell when the live price is above the 5-day average (from the day after the buy)
+MR_STRATEGY_ID = "MR"
+
+# ============================================================================
 # HEDGE MODE CONFIGURATION
 # ============================================================================
 HEDGE_MODE_ENABLED = False          # True = on a SELL signal Alton KEEPS its ETFs and buys inverse ETFs instead
@@ -115,7 +132,9 @@ MONEY_MARKET_LEVERAGE_REBALANCE_THRESHOLD = 0.10
 # ============================================================================
 rs_allocation_percentage = 0.10     # share of the account EQUITY given to RS (0.10 = 10%); Alton gets the rest. 0 = RS off
                                     # (setting it back to 0 sells every share RS bought, and only those)
-rs_num_stocks = 50
+rs_num_stocks = 3                   # RS holds the top 3 (sector ETFs) - was 50 stocks
+RS_UNIVERSE = "sectors"             # "sectors" = the 11 SPDR sector ETFs below | "russell" = Russell 3000 stocks (old RS)
+RS_SECTOR_ETFS = ["XLK", "XLF", "XLV", "XLE", "XLI", "XLY", "XLP", "XLU", "XLB", "XLRE", "XLC"]
 rs_rebalance_day = 3
 rs_rsi_period = 50
 rs_max_tickers_to_process = 3000
@@ -232,7 +251,10 @@ except Exception as e:
 cached_market_data = {"data": {}, "timestamp": None}
 
 valid_russell_tickers = []
-if rs_allocation_percentage > 0:
+if rs_allocation_percentage > 0 and RS_UNIVERSE == "sectors":
+    valid_russell_tickers = list(RS_SECTOR_ETFS)
+    print(f"RS universe: {len(valid_russell_tickers)} sector ETFs, top {rs_num_stocks}")
+elif rs_allocation_percentage > 0:
     try:
         russell_df = pd.read_csv("https://drive.google.com/uc?export=download&id=1P2kjzCa3mJbU0JsvVY24jE9yEqhiE9P6")
         ticker_column = 'Symbol'
@@ -2546,10 +2568,14 @@ def generate_model_signal(api=None):
 
         # Training: only days whose 10-day result is already known. Prediction: the NEWEST day (today, live).
         # (Before, dropna also removed the last 10 days, so the "current" row was ~10 trading days old.)
-        check_cols = [c for c in df.columns if c not in ("SPY_Fwd_Return", "Target")]
+        # IBIT is not a model input: its short history must not cut the 5 years of training data
+        check_cols = [c for c in df.columns if c not in ("SPY_Fwd_Return", "Target") and "IBIT" not in str(c)
+                      and "Volume" not in str(c)]          # volume columns are not inputs (IBIT's has no data before 2024)
         complete = df.dropna(subset=check_cols)
-        current_row = complete.iloc[-1:]
         df = complete[complete["SPY_Fwd_Return"].notna()].copy()
+        # "momentum" (original model): the newest row whose 10-day result is known (~10 trading days back);
+        # "live": today's row
+        current_row = df.iloc[-1:] if SIGNAL_METHOD == "momentum" else complete.iloc[-1:]
 
         if len(df) < 100 or current_row.empty:
             print(f"⚠️ Insufficient data: {len(df)} rows - defaulting to BUY")
@@ -2571,7 +2597,8 @@ def generate_model_signal(api=None):
         model.fit(X_train, y_train)
 
         X_current = current_row[available_features]
-        print(f"Signal features as of: {X_current.index[-1].date()} (training data up to {df.index[-1].date()})")
+        print(f"Signal method: {SIGNAL_METHOD} | features as of: {X_current.index[-1].date()} "
+              f"(training data {df.index[0].date()} to {df.index[-1].date()})")
         signal = model.predict(X_current)[0]
         proba = model.predict_proba(X_current)[0]
         confidence = max(proba)
@@ -2855,7 +2882,7 @@ def get_top_rs_stocks_fast():
     if not valid_russell_tickers:
         print("RS: no Russell 3000 list loaded - no scan")
         return []
-    end_date = datetime.now() - timedelta(days=1)
+    end_date = datetime.now()                         # end is not included: closes up to yesterday
     start_date = end_date - timedelta(days=rs_lookback_days + rs_rsi_period)
     start_s, end_s = start_date.strftime('%Y-%m-%d'), end_date.strftime('%Y-%m-%d')
     spy = yf.download('SPY', start=start_s, end=end_s, interval="1d", auto_adjust=True, progress=False)
@@ -2923,6 +2950,8 @@ def get_top_rs_stocks_fast():
 
 def rs_rebalance_due(book, today):
     last = book.get("last_rebalance_date")
+    if book.get("universe") != RS_UNIVERSE:
+        return True                                   # universe changed (e.g. stocks -> sector ETFs): rebalance now
     if not last:
         return True                                   # first start: build the RS portfolio now
     if last == today.strftime('%Y-%m-%d'):
@@ -2971,7 +3000,7 @@ def run_rs(api, api_key, account_equity, account_qty):
                 else:
                     new_targets[t] = per_stock / prices[t]
             targets = new_targets                                    # stocks no longer in the top get target 0
-            book.update(top_stocks=top, last_rebalance_date=today.strftime('%Y-%m-%d'))
+            book.update(top_stocks=top, last_rebalance_date=today.strftime('%Y-%m-%d'), universe=RS_UNIVERSE)
             note = (f"Weekly rebalance: top {len(top)} RS stocks, ${per_stock:,.0f} each "
                     f"(RS budget ${budget:,.0f} = {rs_allocation_percentage * 100:.0f}% of equity)")
         else:
@@ -3063,6 +3092,161 @@ def run_rs(api, api_key, account_equity, account_qty):
     print(f"RS: {len(holdings)} stocks, ${total:,.2f} | {note}")
     return html, fills, problems
 
+
+# ============================================================================
+# MEAN REVERSION (MR) - its own orders (MR_...) and its own book; Alton never counts or trades MR's shares
+# ============================================================================
+
+class MRBook:
+    def __init__(self, api_key, state_dir="strategy_state"):
+        self.file = Path(state_dir) / f"mr_book_{api_key[-8:]}.json"
+        self.file.parent.mkdir(exist_ok=True)
+
+    def load(self):
+        try:
+            with open(self.file) as f:
+                return json.load(f)
+        except Exception:
+            return {"holdings": {}, "entry_date": {}, "last_exit_date": {}}
+
+    def save(self, book):
+        book["last_updated"] = datetime.now().isoformat()
+        tmp = self.file.with_suffix(".tmp")
+        with open(tmp, "w") as f:
+            json.dump(book, f, indent=2, default=str)
+        os.replace(tmp, self.file)
+
+
+def mr_holdings(api_key):
+    """Shares MR holds (they are left out of what Alton counts as its own)."""
+    return {t: float(q) for t, q in MRBook(api_key).load().get("holdings", {}).items() if float(q) > 0}
+
+
+def without_mr(account_qty, api_key):
+    """The account's positions minus MR's shares: what Alton sees as its own."""
+    out = dict(account_qty)
+    for t, q in mr_holdings(api_key).items():
+        if t in out:
+            out[t] = max(0.0, float(out[t]) - q)
+    return out
+
+
+def mr_indicators(api, tickers):
+    """2-day RSI and 5-day average per ticker, using daily closes up to yesterday plus today's LIVE price."""
+    today = pd.Timestamp(datetime.now(timezone('America/New_York')).date())
+    live = get_prices(api, tickers)
+    data = yf.download(tickers, period="6mo", interval="1d", auto_adjust=True, progress=False, group_by='column')
+    closes = data['Close'] if isinstance(data.columns, pd.MultiIndex) else data[['Close']].rename(columns={'Close': tickers[0]})
+    out = {}
+    for t in tickers:
+        if t not in closes.columns or t not in live:
+            continue
+        c = closes[t].dropna()
+        c.index = pd.DatetimeIndex(c.index).tz_localize(None).normalize()
+        c = c[c.index < today]
+        c = pd.concat([c, pd.Series([live[t]], index=[today])])
+        d = c.diff()
+        up = d.clip(lower=0).ewm(alpha=1 / 2, adjust=False).mean()
+        dn = (-d.clip(upper=0)).ewm(alpha=1 / 2, adjust=False).mean()
+        rsi2 = float((100 - 100 / (1 + up / dn)).iloc[-1])
+        out[t] = {"price": float(live[t]), "rsi2": rsi2, "sma": float(c.tail(MR_EXIT_MA).mean())}
+    return out
+
+
+def run_mr(api, api_key, account_equity, account_qty):
+    """One day of MR. Returns (html section for the email, fills, problems)."""
+    book_mgr = MRBook(api_key)
+    book = book_mgr.load()
+    holdings = {t: float(q) for t, q in book.get("holdings", {}).items()}
+    for t in list(holdings):                                   # shares sold by hand leave the MR book
+        holdings[t] = min(holdings[t], float(account_qty.get(t, 0)))
+        if holdings[t] <= 1e-6:
+            del holdings[t]
+    entry_date, last_exit = book.get("entry_date", {}), book.get("last_exit_date", {})
+    today = datetime.now(timezone('America/New_York')).strftime('%Y-%m-%d')
+    orders, notes = [], []
+    if not MR_ENABLED:
+        for t, q in holdings.items():
+            orders.append({'ticker': t, 'qty': floor_qty(q), 'side': 'sell'})
+        notes.append("MR switched off - selling every share MR bought")
+        ind = {}
+    elif not is_market_open_now():
+        ind = {}
+        notes.append("Market not open - MR checks and trades only during market hours")
+    else:
+        ind = mr_indicators(api, MR_TICKERS)
+        for t in MR_TICKERS:
+            if t not in ind:
+                notes.append(f"{t}: no price data - no MR action")
+                continue
+            x = ind[t]
+            held = holdings.get(t, 0.0)
+            if held <= 0 and x["rsi2"] < MR_RSI_ENTRY and last_exit.get(t) != today:
+                qty = floor_qty(account_equity * MR_SIZE_PER_TICKER / x["price"])
+                if qty > 0:
+                    orders.append({'ticker': t, 'qty': qty, 'side': 'buy'})
+                notes.append(f"{t}: BUY - 2-day RSI {x['rsi2']:.1f} < {MR_RSI_ENTRY} (${account_equity * MR_SIZE_PER_TICKER:,.0f})")
+            elif held > 0 and x["price"] > x["sma"] and entry_date.get(t) != today:
+                orders.append({'ticker': t, 'qty': floor_qty(held), 'side': 'sell'})
+                notes.append(f"{t}: SELL - price ${x['price']:.2f} above the {MR_EXIT_MA}-day average ${x['sma']:.2f}")
+            elif held > 0:
+                notes.append(f"{t}: holding {held:.4f} sh - price ${x['price']:.2f} vs {MR_EXIT_MA}-day average ${x['sma']:.2f}")
+            else:
+                notes.append(f"{t}: no trade - 2-day RSI {x['rsi2']:.1f} (buys below {MR_RSI_ENTRY})")
+
+    fills, problems = [], []
+    if orders:
+        print(f"\nMR: {len(orders)} order(s)")
+        run_start = datetime.now(timezone('UTC')) - timedelta(minutes=1)
+        monitor_thread = start_monitor_thread(api)
+        for side in ('sell', 'buy'):
+            side_orders = [o for o in orders if o['side'] == side]
+            submitted = {x['ticker'] for x in execute_orders(api, side_orders, side, MR_STRATEGY_ID)}
+            problems += [f"{o['ticker']} {side} {o['qty']:.4f} shares was not placed: "
+                         f"{LAST_ORDER_ERRORS.get(o['ticker'], 'rejected by the broker')}" for o in side_orders if o['ticker'] not in submitted]
+        start_wait = datetime.now()
+        while active_orders and (datetime.now() - start_wait).total_seconds() / 60 <= ORDER_WAIT_MINUTES:
+            time.sleep(10)
+        stop_monitor_thread()
+        if monitor_thread and monitor_thread.is_alive():
+            monitor_thread.join(timeout=10)
+        cancel_open_strategy_orders(api, MR_STRATEGY_ID)
+        active_orders.clear()
+        time.sleep(2)
+        fills = collect_strategy_fills(api, run_start, MR_STRATEGY_ID)
+        for f in fills:
+            holdings[f['ticker']] = holdings.get(f['ticker'], 0.0) + (f['qty'] if f['side'] == 'buy' else -f['qty'])
+            if f['side'] == 'buy':
+                entry_date[f['ticker']] = today
+            if holdings[f['ticker']] <= 1e-6:
+                del holdings[f['ticker']]
+                last_exit[f['ticker']] = today
+        for o in orders:
+            got = sum(f['qty'] for f in fills if f['ticker'] == o['ticker'] and f['side'] == o['side'])
+            if got < o['qty'] - 0.0001 and not any(p.startswith(f"{o['ticker']} {o['side']} ") for p in problems):
+                problems.append(f"{o['ticker']} {o['side']}: {got:.4f} of {o['qty']:.4f} shares filled - checked again next run")
+        print(f"MR: {len(fills)} fill(s)")
+    book.update(holdings=holdings, entry_date=entry_date, last_exit_date=last_exit)
+    book_mgr.save(book)
+
+    prices = {t: v["price"] for t, v in ind.items()} or get_prices(api, list(holdings))
+    value = sum(q * prices.get(t, 0) for t, q in holdings.items())
+    for n in notes:
+        print(f"MR: {n}")
+    items = "".join(f'<div class="trade-item {"trade-buy" if f["side"] == "buy" else "trade-sell"}"><div class="trade-ticker">'
+                    f'{f["side"].upper()} {f["ticker"]}</div><div class="trade-details">{f["qty"]:.4f} shares @ ${f["price"]:.2f}'
+                    f'</div><div class="trade-amount">${f["total"]:,.2f}</div></div>' for f in fills)
+    held_txt = ", ".join(f"{t} {q:.4f} sh" for t, q in holdings.items()) or "nothing (in cash)"
+    html = f"""<div class="rs-box"><div class="rs-title">Mean Reversion add-on ({MR_SIZE_PER_TICKER * 100:.0f}% of equity per ticker: {', '.join(MR_TICKERS)})</div>
+        <div class="rs-percentage">${value:,.2f}</div>
+        <div style="font-size:13px;color:#666;margin-top:8px;">Holding: {held_txt}<br>{'<br>'.join(notes)}<br>
+        Orders tagged MR_ - MR only trades the shares it bought; Alton does not count them.</div></div>"""
+    if items:
+        html += f'<div class="section"><div class="section-title">MR Filled Today</div>{items}</div>'
+    if problems:
+        html += create_alert_box("MR orders not filled", "<br>".join(problems), "error")
+    return html, fills, problems
+
 # ============================================================================
 # ALTON EMAIL SECTIONS
 # ============================================================================
@@ -3117,7 +3301,7 @@ def trading_strategy(api, portfolio, transaction_log, api_key):
     signal_history = SignalHistoryManager(api_key)
     strategy_state = StrategyStateManager(api_key)
     portfolio = fetch_current_positions(api) or portfolio_template
-    account_qty = portfolio["other_stocks"]
+    account_qty = without_mr(portfolio["other_stocks"], api_key)      # MR's shares are not Alton's
 
     # ----------------------------------------------------------------
     # 1. Alton capital (account equity) and prices
@@ -3216,18 +3400,36 @@ def trading_strategy(api, portfolio, transaction_log, api_key):
     plan['last_execution_date'] = current_date
     state = strategy_state.update_state(plan)
     after = fetch_current_positions(api)
-    after_qty = after["other_stocks"] if after and after.get("other_stocks") is not None else account_qty
+    full_after_qty = after["other_stocks"] if after and after.get("other_stocks") is not None else portfolio["other_stocks"]
+    after_qty = without_mr(full_after_qty, api_key)
     capital, account_equity, account_cash = alton_capital(api, after or portfolio)
     for r in rows:
         r['qty'] = float(after_qty.get(r['ticker'], 0))
         r['value'] = r['qty'] * r['price']
 
     # ----------------------------------------------------------------
+    # 5a. MR add-on (its own orders, tagged MR_, on the shares it bought)
+    # ----------------------------------------------------------------
+    mr_html = ""
+    try:
+        mr_html, mr_fills, mr_problems = run_mr(api, api_key, account_equity, full_after_qty)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        mr_html = create_alert_box("MR error", f"MR did not run today: {e}", "error")
+    try:
+        _p = fetch_current_positions(api)
+        if _p and _p.get("other_stocks") is not None:
+            full_after_qty = _p["other_stocks"]
+    except Exception:
+        pass
+
+    # ----------------------------------------------------------------
     # 5b. RS (its own orders, tagged RS_, on the shares it bought)
     # ----------------------------------------------------------------
     rs_html = ""
     try:
-        rs_html, rs_fills, rs_problems = run_rs(api, api_key, account_equity, after_qty)
+        rs_html, rs_fills, rs_problems = run_rs(api, api_key, account_equity, full_after_qty)
     except Exception as e:
         import traceback
         traceback.print_exc()
@@ -3252,6 +3454,7 @@ def trading_strategy(api, portfolio, transaction_log, api_key):
     email_body += create_alton_book_section(rows, capital, account_cash, plan['progress_pct'], "Alton", hedge_note)
     if SH_HEDGE_ENABLED or HEDGE_MODE_ENABLED:
         email_body += create_sh_allocation_box(MONTH_NAMES[datetime.now().month], sh_allocation)
+    email_body += mr_html
     email_body += rs_html
     email_body += create_signal_history_summary(signal_history)
     email_body += create_email_footer()
@@ -3274,7 +3477,7 @@ if __name__ == "__main__":
 
             print("\n" + "="*60)
             print("ALTON RS HYBRID MODEL - EQUITY-BASED ALTON & 3-DAY CYCLES")
-            print("Code version: 2026-12-02d with RS + live model signal")
+            print("Code version: 2026-12-03 momentum signal + MR add-on (SPY/QQQ 20% each) + sector RS top 3 (10%)")
             print(f"Alton: {(1-rs_allocation_percentage)*100:.0f}% | RS: {rs_allocation_percentage*100:.0f}%")
             print(f"Cash Reserve: {ALTON_CASH_RESERVE_PCT:.1f}% | Execution Days: {execution_days}")
             print(f"Min Confidence To Switch: {MIN_CONFIDENCE_TO_SWITCH*100:.0f}%")
