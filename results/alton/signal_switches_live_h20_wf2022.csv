@@ -1,0 +1,8 @@
+date,signal,confidence,kind,spy,spy_next_switch,spy_move_pct_until_next,trading_days_held
+2021-10-01,SELL,0.77,start,406.14,432.01,6.37,22
+2021-11-02,BUY,0.65,switch,432.01,429.27,-0.63,17
+2021-11-26,SELL,0.66,switch,429.27,434.62,1.25,17
+2021-12-21,BUY,0.71,switch,434.62,407.56,-6.23,41
+2022-02-18,SELL,0.77,switch,407.56,417.84,2.52,22
+2022-03-23,BUY,0.65,switch,417.84,354.65,-15.12,61
+2022-06-21,SELL,0.68,switch,354.65,364.77,2.85,135
