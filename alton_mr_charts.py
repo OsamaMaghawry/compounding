@@ -34,7 +34,7 @@ rows.append(stats(R.SPY.fillna(0), "SPY alone"))
 out = pd.DataFrame(rows)
 out.to_csv(f"results/alton/mr_size_{START[:4]}_{END[:4]}.csv", index=False)
 pd.set_option("display.width", 300)
-print(out[["strategy", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "total_pct", "CAGR_pct", "vol_pct", "sharpe",
+print(out[["strategy"] + [str(y) for y in YEARS] + ["total_pct", "CAGR_pct", "vol_pct", "sharpe",
            "max_dd_pct", "calmar", "beta", "alpha_pct_yr", "max_exposure_pct", "days_on_margin_pct"]].to_string(index=False))
 
 
