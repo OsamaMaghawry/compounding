@@ -1,0 +1,6 @@
+threshold,hedge,total,max_dd,days_in_buy,switches
+65%,False,5.0,-7.4,52,16
+65%,True,4.7,-7.3,52,16
+50%,False,7.3,-5.1,52,52
+50%,True,7.1,-5.1,52,52
+buy & hold,False,9.7,-13.5,100,0
