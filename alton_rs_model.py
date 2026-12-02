@@ -3091,24 +3091,7 @@ def run_rs(api, api_key, account_equity, account_qty):
     fills, problems = [], []
     if orders:
         print(f"\nRS: {len(orders)} order(s) - {note}")
-        run_start = datetime.now(timezone('UTC')) - timedelta(minutes=1)
-        monitor_thread = start_monitor_thread(api)
-        for side in ('sell', 'buy'):
-            side_orders = [o for o in orders if o['side'] == side]
-            submitted = {s['ticker'] for s in execute_orders(api, side_orders, side, RS_STRATEGY_ID)}
-            problems += [f"{o['ticker']} {side} {o['qty']:.4f} shares was not placed: "
-                         f"{LAST_ORDER_ERRORS.get(o['ticker'], 'rejected by the broker')}"
-                         for o in side_orders if o['ticker'] not in submitted]
-        start_wait = datetime.now()
-        while active_orders and (datetime.now() - start_wait).total_seconds() / 60 <= ORDER_WAIT_MINUTES:
-            time.sleep(10)
-        stop_monitor_thread()
-        if monitor_thread and monitor_thread.is_alive():
-            monitor_thread.join(timeout=10)
-        cancel_open_strategy_orders(api, RS_STRATEGY_ID)
-        active_orders.clear()
-        time.sleep(2)
-        fills = collect_strategy_fills(api, run_start, RS_STRATEGY_ID)
+        fills, problems = yield orders                  # placed together with the other strategies' orders
         for f in fills:
             holdings[f['ticker']] = holdings.get(f['ticker'], 0.0) + (f['qty'] if f['side'] == 'buy' else -f['qty'])
             if holdings[f['ticker']] <= 1e-6:
@@ -3254,23 +3237,7 @@ def run_mr(api, api_key, account_equity, account_qty):
     fills, problems = [], []
     if orders:
         print(f"\nMR: {len(orders)} order(s)")
-        run_start = datetime.now(timezone('UTC')) - timedelta(minutes=1)
-        monitor_thread = start_monitor_thread(api)
-        for side in ('sell', 'buy'):
-            side_orders = [o for o in orders if o['side'] == side]
-            submitted = {x['ticker'] for x in execute_orders(api, side_orders, side, MR_STRATEGY_ID)}
-            problems += [f"{o['ticker']} {side} {o['qty']:.4f} shares was not placed: "
-                         f"{LAST_ORDER_ERRORS.get(o['ticker'], 'rejected by the broker')}" for o in side_orders if o['ticker'] not in submitted]
-        start_wait = datetime.now()
-        while active_orders and (datetime.now() - start_wait).total_seconds() / 60 <= ORDER_WAIT_MINUTES:
-            time.sleep(10)
-        stop_monitor_thread()
-        if monitor_thread and monitor_thread.is_alive():
-            monitor_thread.join(timeout=10)
-        cancel_open_strategy_orders(api, MR_STRATEGY_ID)
-        active_orders.clear()
-        time.sleep(2)
-        fills = collect_strategy_fills(api, run_start, MR_STRATEGY_ID)
+        fills, problems = yield orders                  # placed together with the other strategies' orders
         for f in fills:
             holdings[f['ticker']] = holdings.get(f['ticker'], 0.0) + (f['qty'] if f['side'] == 'buy' else -f['qty'])
             if f['side'] == 'buy':
@@ -3371,6 +3338,92 @@ def run_cash_sweep(api, api_key):
     if problems:
         html += create_alert_box("SGOV order", "<br>".join(problems), "error")
     return html
+
+
+# ============================================================================
+# ONE ORDER BATCH FOR ALL STRATEGIES - everything placed at once, monitored together
+# ============================================================================
+
+def plan_start(gen):
+    """Run a strategy up to its orders. Returns (generator or None, orders, finished result or None)."""
+    try:
+        return gen, next(gen), None
+    except StopIteration as e:
+        return None, [], e.value
+
+
+def plan_finish(gen, fills, problems):
+    try:
+        gen.send((fills, problems))
+    except StopIteration as e:
+        return e.value
+    raise RuntimeError("strategy did not finish after its fills")
+
+
+def execute_batch(api, batch):
+    """batch = {strategy_id: [orders]}. All sells are placed, then all buys, right away. When two strategies trade the
+    same ticker in opposite directions (Alpaca refuses that as a possible wash trade) the buy is sent as soon as the sell
+    on that ticker has finished. One monitor re-prices every open order until all are filled or ORDER_WAIT_MINUTES.
+    Returns ({strategy_id: fills}, {strategy_id: problems})."""
+    fills = {sid: [] for sid in batch}
+    problems = {sid: [] for sid in batch}
+    items = [(sid, o) for sid, orders in batch.items() for o in orders if o['qty'] > 0]
+    if not items:
+        return fills, problems
+    sides = {}
+    for _, o in items:
+        sides.setdefault(o['ticker'], set()).add(o['side'])
+    conflict = {t for t, sd in sides.items() if len(sd) > 1}
+    later = [(sid, o) for sid, o in items if o['ticker'] in conflict and o['side'] == 'buy']
+    now = [(sid, o) for sid, o in items if not (o['ticker'] in conflict and o['side'] == 'buy')]
+    print(f"\n{'=' * 60}\n📦 PLACING {len(items)} ORDER(S) AT ONCE "
+          f"({', '.join(f'{sid}: {len(v)}' for sid, v in batch.items() if v)})"
+          f"{f' - {len(later)} buy(s) wait for the sell on the same ticker: ' + ', '.join(sorted(conflict)) if later else ''}\n{'=' * 60}")
+    run_start = datetime.now(timezone('UTC')) - timedelta(minutes=1)
+    monitor_thread = start_monitor_thread(api)
+
+    def place(group):
+        for side in ('sell', 'buy'):
+            for sid in batch:
+                part = [o for s_, o in group if s_ == sid and o['side'] == side]
+                if not part:
+                    continue
+                placed = {x['ticker'] for x in execute_orders(api, part, side, sid)}
+                problems[sid] += [f"{o['ticker']} {side} {o['qty']:.4f} shares was not placed: "
+                                  f"{LAST_ORDER_ERRORS.get(o['ticker'], 'rejected by the broker')}" for o in part if o['ticker'] not in placed]
+
+    place(now)
+    print(f"\n📊 WAITING FOR ALL ORDERS TO FILL (up to {ORDER_WAIT_MINUTES} min)")
+    start_wait = datetime.now()
+    while True:
+        with order_lock:
+            open_tickers = {a['ticker'] for a in active_orders.values()}
+            n_open = len(active_orders)
+        ready = [(sid, o) for sid, o in later if o['ticker'] not in open_tickers]
+        if ready:
+            later = [x for x in later if x not in ready]
+            print(f"  ➡️ Placing {len(ready)} buy(s) now that the sells on {', '.join(sorted({o['ticker'] for _, o in ready}))} finished")
+            place(ready)
+            continue
+        if n_open == 0 and not later:
+            break
+        if (datetime.now() - start_wait).total_seconds() / 60 > ORDER_WAIT_MINUTES:
+            print(f"⚠️ Timeout - cancelling {n_open} unfilled order(s)")
+            break
+        time.sleep(10)
+    stop_monitor_thread()
+    if monitor_thread and monitor_thread.is_alive():
+        monitor_thread.join(timeout=10)
+    for sid, o in later:
+        problems[sid].append(f"{o['ticker']} buy {o['qty']:.4f} shares was not placed: the sell on the same ticker did not finish in time")
+    for sid in batch:
+        cancel_open_strategy_orders(api, sid)
+    active_orders.clear()
+    time.sleep(2)
+    for sid in batch:
+        fills[sid] = collect_strategy_fills(api, run_start, sid)
+    print(f"\n✅ Filled: {', '.join(f'{sid} {len(v)}' for sid, v in fills.items())}")
+    return fills, problems
 
 # ============================================================================
 # ALTON EMAIL SECTIONS
@@ -3491,33 +3544,38 @@ def trading_strategy(api, portfolio, transaction_log, api_key):
     for r in rows:
         print(f"  {r['ticker']}: {r['qty']:.4f} sh = ${r['value']:,.2f} | target ${r['target']:,.2f} | {r['action']}")
 
-    fills, rejected = [], []
+    # ----------------------------------------------------------------
+    # 4b. MR and RS work out their orders too; then ALL orders are placed at once and monitored together
+    # ----------------------------------------------------------------
+    full_qty = portfolio["other_stocks"]
+    mr_html = rs_html = ""
+    gens, finished = {}, {}
+    for sid, label, make in ((MR_STRATEGY_ID, "MR", lambda: run_mr(api, api_key, account_equity, full_qty)),
+                             (RS_STRATEGY_ID, "RS", lambda: run_rs(api, api_key, account_equity, full_qty))):
+        try:
+            g_, o_, done_ = plan_start(make())
+            gens[sid] = (g_, o_, label)
+            finished[sid] = done_
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            finished[sid] = (create_alert_box(f"{label} error", f"{label} did not run today: {e}", "error"), [], [])
+            gens[sid] = (None, [], label)
+    batch = {ALTON_STRATEGY_ID: orders, **{sid: v[1] for sid, v in gens.items()}}
+    batch_fills, batch_problems = execute_batch(api, batch)
+    for sid, (g_, o_, label) in gens.items():
+        if g_ is not None:
+            try:
+                finished[sid] = plan_finish(g_, batch_fills.get(sid, []), batch_problems.get(sid, []))
+            except Exception as e:
+                import traceback
+                traceback.print_exc()
+                finished[sid] = (create_alert_box(f"{label} error", f"{label} could not record its fills: {e}", "error"), [], [])
+    mr_html = (finished.get(MR_STRATEGY_ID) or ("", [], []))[0]
+    rs_html = (finished.get(RS_STRATEGY_ID) or ("", [], []))[0]
+
+    fills, rejected = batch_fills.get(ALTON_STRATEGY_ID, []), list(batch_problems.get(ALTON_STRATEGY_ID, []))
     if orders:
-        run_start = datetime.now(timezone('UTC')) - timedelta(minutes=1)
-        monitor_thread = start_monitor_thread(api)
-        for side in ('sell', 'buy'):
-            side_orders = [o for o in orders if o['side'] == side]
-            submitted = execute_orders(api, side_orders, side, ALTON_STRATEGY_ID)
-            submitted_tickers = {s['ticker'] for s in submitted}
-            rejected += [f"{o['ticker']} {side} {o['qty']:.4f} shares was not placed: "
-                         f"{LAST_ORDER_ERRORS.get(o['ticker'], 'rejected by the broker')}"
-                         for o in side_orders if o['ticker'] not in submitted_tickers]
-
-        print(f"\n📊 WAITING FOR ORDERS TO FILL (up to {ORDER_WAIT_MINUTES} min)")
-        start_wait = datetime.now()
-        while len(active_orders) > 0:
-            if (datetime.now() - start_wait).total_seconds() / 60 > ORDER_WAIT_MINUTES:
-                print(f"⚠️ Timeout - cancelling {len(active_orders)} unfilled orders")
-                break
-            time.sleep(10)
-        stop_monitor_thread()
-        if monitor_thread and monitor_thread.is_alive():
-            monitor_thread.join(timeout=10)
-        cancel_open_alton_orders(api)
-        active_orders.clear()
-        time.sleep(2)
-
-        fills = collect_alton_fills(api, run_start)
         filled_by_ticker = {}
         for f in fills:
             filled_by_ticker[(f['ticker'], f['side'])] = filled_by_ticker.get((f['ticker'], f['side']), 0) + f['qty']
@@ -3541,34 +3599,6 @@ def trading_strategy(api, portfolio, transaction_log, api_key):
     for r in rows:
         r['qty'] = float(after_qty.get(r['ticker'], 0))
         r['value'] = r['qty'] * r['price']
-
-    # ----------------------------------------------------------------
-    # 5a. MR add-on (its own orders, tagged MR_, on the shares it bought)
-    # ----------------------------------------------------------------
-    mr_html = ""
-    try:
-        mr_html, mr_fills, mr_problems = run_mr(api, api_key, account_equity, full_after_qty)
-    except Exception as e:
-        import traceback
-        traceback.print_exc()
-        mr_html = create_alert_box("MR error", f"MR did not run today: {e}", "error")
-    try:
-        _p = fetch_current_positions(api)
-        if _p and _p.get("other_stocks") is not None:
-            full_after_qty = _p["other_stocks"]
-    except Exception:
-        pass
-
-    # ----------------------------------------------------------------
-    # 5b. RS (its own orders, tagged RS_, on the shares it bought)
-    # ----------------------------------------------------------------
-    rs_html = ""
-    try:
-        rs_html, rs_fills, rs_problems = run_rs(api, api_key, account_equity, full_after_qty)
-    except Exception as e:
-        import traceback
-        traceback.print_exc()
-        rs_html = create_alert_box("RS error", f"RS did not run today: {e}", "error")
 
     # ----------------------------------------------------------------
     # 5c. Idle cash into T-bills (SGOV), or SGOV sold to cover margin - last, after all strategies traded
@@ -3624,7 +3654,7 @@ if __name__ == "__main__":
 
             print("\n" + "="*60)
             print("ALTON RS HYBRID MODEL - EQUITY-BASED ALTON & 3-DAY CYCLES")
-            print("Code version: 2026-12-03c COMBO 1: Alton 50 SPY/50 QQQ (momentum) + MR 25%/25% + sectors top 3 10% + cash in SGOV + extended hours")
+            print("Code version: 2026-12-03d COMBO 1 + all orders placed at once (Alton, MR, RS) + cash in SGOV + extended hours")
             print(f"Alton: {(1-rs_allocation_percentage)*100:.0f}% | RS: {rs_allocation_percentage*100:.0f}%")
             print(f"Cash Reserve: {ALTON_CASH_RESERVE_PCT:.1f}% | Execution Days: {execution_days}")
             print(f"Min Confidence To Switch: {MIN_CONFIDENCE_TO_SWITCH*100:.0f}%")
