@@ -2828,20 +2828,24 @@ def get_top_rs_stocks_fast():
     tickers = [t for t in valid_russell_tickers if t not in rs_invalid_tickers and t not in excluded
                and not any(ch in t for ch in ['.', '^', '-', '/', '$'])][:rs_max_tickers_to_process]
     print(f"\nRS SCAN: {len(tickers)} tickers, {start_s} to {end_s}, RSI period {rs_rsi_period}")
-    results, t0 = [], time.time()
-    for i in range(0, len(tickers), 200):
-        chunk = tickers[i:i + 200]
+    import logging
+    logging.getLogger('yfinance').setLevel(logging.CRITICAL)      # Yahoo's "possibly delisted" messages: counted below instead
+    results, t0, missing = [], time.time(), []
+
+    def rank_chunk(chunk, threads):
         try:
             df = yf.download(chunk, start=start_s, end=end_s, interval="1d", auto_adjust=True, progress=False,
-                             group_by='column', threads=True)
+                             group_by='column', threads=threads)
         except Exception as e:
-            print(f"  RS: chunk {i // 200 + 1} failed: {e}")
-            continue
+            print(f"  RS: download failed for {len(chunk)} tickers: {e}")
+            return list(chunk)
         if df is None or df.empty:
-            continue
+            return list(chunk)
         closes = df['Close'] if isinstance(df.columns, pd.MultiIndex) else df[['Close']].rename(columns={'Close': chunk[0]})
+        no_data = []
         for t in chunk:
-            if t not in closes.columns:
+            if t not in closes.columns or closes[t].dropna().empty:
+                no_data.append(t)
                 continue
             c = closes[t].dropna()
             if len(c) < rs_rsi_period + 20:
@@ -2857,8 +2861,20 @@ def get_top_rs_stocks_fast():
                 continue
             results.append({'ticker': t, 'rsi': float(rsi.iloc[-1]),
                             'ratio_change': float(ratio.iloc[-1] / ratio.iloc[0] - 1)})
+        return no_data
+
+    for i in range(0, len(tickers), 200):
+        missing += rank_chunk(tickers[i:i + 200], True)
         print(f"  RS scan: {min(i + 200, len(tickers))}/{len(tickers)} tickers, {len(results)} ranked, "
               f"{(time.time() - t0) / 60:.1f} min")
+    if missing:                                                 # Yahoo sometimes misses live stocks in a big batch:
+        first = len(missing)                                    # one more try, 50 at a time, one request after another
+        still = []
+        for i in range(0, len(missing), 50):
+            still += rank_chunk(missing[i:i + 50], False)
+        print(f"  RS scan: Yahoo had no prices for {first} tickers; retried - {first - len(still)} recovered, "
+              f"{len(still)} still without data (delisted or bought out, skipped): {', '.join(still[:15])}"
+              f"{' ...' if len(still) > 15 else ''}")
     if len(results) < rs_num_stocks:
         print(f"RS: only {len(results)} stocks could be ranked - no rebalance today")
         return []
@@ -3219,7 +3235,7 @@ if __name__ == "__main__":
 
             print("\n" + "="*60)
             print("ALTON RS HYBRID MODEL - EQUITY-BASED ALTON & 3-DAY CYCLES")
-            print("Code version: 2026-12-02 with RS (RS_ order IDs, own RS book)")
+            print("Code version: 2026-12-02b with RS (RS_ order IDs, own RS book, scan retry)")
             print(f"Alton: {(1-rs_allocation_percentage)*100:.0f}% | RS: {rs_allocation_percentage*100:.0f}%")
             print(f"Cash Reserve: {ALTON_CASH_RESERVE_PCT:.1f}% | Execution Days: {execution_days}")
             print(f"Min Confidence To Switch: {MIN_CONFIDENCE_TO_SWITCH*100:.0f}%")
