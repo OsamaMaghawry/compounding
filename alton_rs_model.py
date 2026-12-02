@@ -1612,13 +1612,7 @@ def monitor_orders_loop(api):
                     time.sleep(2)
                     continue
 
-                current_prices = {}
-                for order_id, order_info in active_orders.items():
-                    ticker = order_info['ticker']
-                    if ticker not in current_prices:
-                        price = fetch_real_time_price(api, ticker)
-                        if price:
-                            current_prices[ticker] = price
+                current_prices = get_prices(api, [o['ticker'] for o in active_orders.values()])   # one request for all
 
                 open_orders = api.list_orders(status='open', limit=200)
                 open_order_dict = {order.id: order for order in open_orders}
@@ -1723,7 +1717,7 @@ def monitor_orders_loop(api):
                         if order_id in active_orders:
                             del active_orders[order_id]
 
-            time.sleep(5)
+            time.sleep(5 if len(active_orders) <= 10 else 15)   # many orders (RS): check less often
 
         except Exception as e:
             print(f"[Monitor] Error in monitor loop: {e}")
@@ -1801,6 +1795,7 @@ def execute_orders(api, orders, side, strategy_id):
     print(f"{'='*60}")
 
     results = []
+    batch_prices = get_prices(api, [o['ticker'] for o in orders])   # all prices in one request
 
     for i, order in enumerate(orders, 1):
         ticker = order['ticker']
@@ -1809,7 +1804,7 @@ def execute_orders(api, orders, side, strategy_id):
         if target_qty <= 0.0001:
             continue
 
-        current_price = fetch_real_time_price(api, ticker)
+        current_price = batch_prices.get(ticker) or fetch_real_time_price(api, ticker)
         if not current_price:
             print(f"  ⚠️ {ticker}: Could not get price - skipping")
             LAST_ORDER_ERRORS[ticker] = "no live price from Alpaca, order not sent"
@@ -2598,11 +2593,24 @@ def alton_book_tickers():
     return alton_etf_tickers() + [t for t in alton_hedge_tickers() if t not in alton_etf_tickers()]
 
 def get_prices(api, tickers):
+    """Latest prices for many tickers in one Alpaca request per 100 tickers (one by one only as a fallback),
+    so 50 RS stocks never hit Alpaca's 200-requests-a-minute data limit."""
+    tickers = list(dict.fromkeys(tickers))
     prices = {}
+    for i in range(0, len(tickers), 100):
+        chunk = tickers[i:i + 100]
+        try:
+            trades = api.get_latest_trades(chunk)
+            for t, tr in (trades or {}).items():
+                if tr is not None and getattr(tr, 'price', None):
+                    prices[t] = float(tr.price)
+        except Exception:
+            pass
     for ticker in tickers:
-        price = fetch_real_time_price(api, ticker)
-        if price:
-            prices[ticker] = float(price)
+        if ticker not in prices:
+            price = fetch_real_time_price(api, ticker)
+            if price:
+                prices[ticker] = float(price)
     return prices
 
 def alton_capital(api, portfolio):
@@ -3235,7 +3243,7 @@ if __name__ == "__main__":
 
             print("\n" + "="*60)
             print("ALTON RS HYBRID MODEL - EQUITY-BASED ALTON & 3-DAY CYCLES")
-            print("Code version: 2026-12-02b with RS (RS_ order IDs, own RS book, scan retry)")
+            print("Code version: 2026-12-02c with RS (RS_ order IDs, own RS book, scan retry, batch prices)")
             print(f"Alton: {(1-rs_allocation_percentage)*100:.0f}% | RS: {rs_allocation_percentage*100:.0f}%")
             print(f"Cash Reserve: {ALTON_CASH_RESERVE_PCT:.1f}% | Execution Days: {execution_days}")
             print(f"Min Confidence To Switch: {MIN_CONFIDENCE_TO_SWITCH*100:.0f}%")
