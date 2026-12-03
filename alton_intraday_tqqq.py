@@ -6,7 +6,7 @@ V2 price more than 2 standard deviations below the day's VWAP -> exit at VWAP / 
 V3 down more than 2% from the open at 10:30 -> buy 10:30, exit +1.5% / -1.5% / 15:55"""
 import os
 YEAR = int(os.environ.get("INTRADAY_YEAR", "2025"))
-os.environ.setdefault("DATA", "PROXY2001"); os.environ["RS_START"] = f"{YEAR}-01-02"; os.environ["RS_END"] = f"{YEAR}-12-31"
+os.environ.setdefault("DATA", "PROXY2001"); os.environ.setdefault("RS_START", f"{YEAR}-01-02"); os.environ.setdefault("RS_END", f"{YEAR}-12-31")
 import numpy as np
 import pandas as pd
 exec(open("alton_boost.py").read().split("MIX = {")[0])
