@@ -1,0 +1,17 @@
+basket,rule,sleeve_added,TOTAL_2025,vs_main,max_dd,sharpe
+1x ETFs: SPY + QQQ + XLK + VGT,2 SD long,-2.06,22.8,-2.7,-12.7,1.49
+1x ETFs: SPY + QQQ + XLK + VGT,2 SD long+short,-4.71,19.6,-5.9,-12.9,1.35
+1x ETFs: SPY + QQQ + XLK + VGT,3 SD long,-0.16,25.2,-0.3,-11.8,1.67
+1x ETFs: SPY + QQQ + XLK + VGT,3 SD long+short,-1.08,24.1,-1.4,-11.6,1.64
+1x tech ETFs: QQQ + XLK + VGT,2 SD long,-1.93,23.0,-2.5,-12.7,1.49
+1x tech ETFs: QQQ + XLK + VGT,2 SD long+short,-4.68,19.6,-5.9,-13.1,1.35
+1x tech ETFs: QQQ + XLK + VGT,3 SD long,0.11,25.6,0.1,-11.7,1.69
+1x tech ETFs: QQQ + XLK + VGT,3 SD long+short,-0.76,24.5,-1.0,-11.7,1.66
+TQQQ alone,2 SD long,2.29,28.1,2.6,-13.3,1.65
+TQQQ alone,2 SD long+short,0.79,26.4,0.9,-13.2,1.62
+TQQQ alone,3 SD long,1.57,27.4,1.9,-12.0,1.78
+TQQQ alone,3 SD long+short,0.6,26.3,0.8,-12.0,1.77
+TQQQ + 1x tech ETFs: TQQQ + QQQ + XLK + VGT,2 SD long,-0.88,24.2,-1.3,-12.8,1.54
+TQQQ + 1x tech ETFs: TQQQ + QQQ + XLK + VGT,2 SD long+short,-3.32,21.3,-4.2,-13.1,1.43
+TQQQ + 1x tech ETFs: TQQQ + QQQ + XLK + VGT,3 SD long,0.47,26.0,0.5,-11.8,1.71
+TQQQ + 1x tech ETFs: TQQQ + QQQ + XLK + VGT,3 SD long+short,-0.42,25.0,-0.5,-11.7,1.69
