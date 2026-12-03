@@ -1,0 +1,13 @@
+rule,exit,trades,win_rate,avg_trade_pct,profit_factor,worst_pct,sleeve_own_return,TOTAL_2025,vs_main,max_dd,sharpe
+2 SD long,"half at 1 SD, rest at VWAP",265,65.3,0.035,1.09,-2.04,7.8,27.6,2.1,-12.1,1.7
+2 SD long,all at VWAP,265,64.2,0.046,1.08,-2.04,9.7,28.1,2.6,-13.3,1.65
+2 SD short,"half at 1 SD, rest at VWAP",222,57.7,-0.007,0.98,-2.0,-3.1,25.1,-0.4,-11.5,1.76
+2 SD short,all at VWAP,222,56.3,-0.028,0.94,-2.0,-8.3,23.9,-1.6,-12.4,1.68
+2 SD long+short,"half at 1 SD, rest at VWAP",487,61.8,0.016,1.04,-2.04,4.5,27.1,1.6,-11.2,1.75
+2 SD long+short,all at VWAP,487,60.6,0.012,1.02,-2.04,0.6,26.4,0.9,-13.2,1.62
+3 SD long,"half at 1.5 SD, rest at VWAP",34,67.6,0.068,1.2,-2.04,2.2,26.0,0.5,-12.0,1.71
+3 SD long,all at VWAP,34,73.5,0.23,1.55,-2.04,7.8,27.4,1.9,-12.0,1.78
+3 SD short,"half at 1.5 SD, rest at VWAP",13,53.8,-0.465,0.3,-2.0,-6.0,24.1,-1.4,-11.6,1.68
+3 SD short,all at VWAP,13,53.8,-0.383,0.43,-2.0,-5.0,24.4,-1.1,-11.6,1.69
+3 SD long+short,"half at 1.5 SD, rest at VWAP",47,63.8,-0.079,0.82,-2.04,-3.9,24.6,-0.9,-12.0,1.69
+3 SD long+short,all at VWAP,47,68.1,0.06,1.12,-2.04,2.5,26.3,0.8,-12.0,1.77
