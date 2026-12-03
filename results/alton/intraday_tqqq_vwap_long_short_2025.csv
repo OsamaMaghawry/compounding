@@ -1,0 +1,8 @@
+strategy,trades,longs,shorts,win_rate,avg_trade_pct,profit_factor,worst_trade_pct,sleeve_return_on_its_20pct,added_to_portfolio_pct,sleeve_max_dd_on_portfolio,TOTAL_main_plus_sleeve_pct,total_max_dd,total_sharpe
+2 SD long only,265.0,265.0,0.0,64.2,0.046,1.08,-2.04,9.7,2.29,-2.57,28.1,-13.3,1.65
+2 SD short only,222.0,0.0,222.0,56.3,-0.028,0.94,-2.0,-8.3,-1.42,-3.91,23.9,-12.4,1.68
+2 SD long + short,487.0,265.0,222.0,60.6,0.012,1.02,-2.04,0.6,0.79,-4.24,26.4,-13.2,1.62
+3 SD long only,34.0,34.0,0.0,73.5,0.23,1.55,-2.04,7.8,1.57,-1.22,27.4,-12.0,1.78
+3 SD short only,13.0,0.0,13.0,53.8,-0.383,0.43,-2.0,-5.0,-0.96,-1.68,24.4,-11.6,1.69
+3 SD long + short,47.0,34.0,13.0,68.1,0.06,1.12,-2.04,2.5,0.6,-2.35,26.3,-12.0,1.77
+"2 SD + 3 SD long+short, 10% each (20% total)",,,,,,,,,0.73,-3.29,26.4,-12.6,1.72
