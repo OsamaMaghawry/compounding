@@ -10,12 +10,12 @@ M = "/home/user/market-data/eodhd_cache/minutes"
 
 
 def load_minutes(t):
-    fs = [f"{M}/2025-01-01_2025-11-02/{t}.csv.gz"]
-    fs.append(f"{M}/2025-11-03_2025-12-31/{t}.csv.gz" if os.path.exists(f"{M}/2025-11-03_2025-12-31/{t}.csv.gz")
-              else f"{M}/2025-11-03_2026-02-25/{t}.csv.gz")
+    fs = [f"{M}/{w}/{t}.csv.gz" for w in ("2025-01-01_2025-11-02", "2025-11-03_2025-12-31", "2025-11-03_2026-02-25",
+                                         "2026-02-26_2026-06-20", "2026-06-21_2026-10-13", "2026-10-14_2026-11-27")]
+    fs = [f for f in fs if os.path.exists(f)]
     x = pd.concat([pd.read_csv(f) for f in fs]).drop_duplicates("timestamp").sort_values("timestamp")
     x["t"] = pd.to_datetime(x.timestamp, unit="s", utc=True).dt.tz_convert("America/New_York")
-    x = x[x.t.dt.year == 2025]
+    x = x[x.t.dt.year == YEAR]
     x["day"] = x.t.dt.date; x["m"] = x.t.dt.hour * 60 + x.t.dt.minute - 570
     return [(d, b.reset_index(drop=True)) for d, b in x.groupby("day")]
 

@@ -45,7 +45,7 @@ def run_day_half(b, k, sides, half=True):
 
 
 ret_main, _ = package(mix={"SPY": .5, "QQQ": .5, "IVV": 0, "VOO": 0}, mr_size=.50)
-ret_main = ret_main[(ret_main.index >= "2025-01-02") & (ret_main.index <= "2025-12-31")]
+ret_main = ret_main[(ret_main.index >= f"{YEAR}-01-02") & (ret_main.index <= f"{YEAR}-12-31")]
 base = stats(ret_main, "main")
 groups = load_minutes("TQQQ")
 rows = []
@@ -62,10 +62,10 @@ for k in (2, 3):
             rows.append(dict(rule=f"{k} SD {sname}", exit=(f"half at {k / 2:g} SD, rest at VWAP" if half else "all at VWAP"),
                              trades=len(r), win_rate=round((r > 0).mean() * 100, 1), avg_trade_pct=round(r.mean() * 100, 3),
                              profit_factor=round(r[r > 0].sum() / max(-r[r < 0].sum(), 1e-9), 2), worst_pct=round(r.min() * 100, 2),
-                             sleeve_own_return=round((np.prod(1 + r) - 1) * 100, 1), TOTAL_2025=st["total_pct"],
+                             sleeve_own_return=round((np.prod(1 + r) - 1) * 100, 1), TOTAL_year=st["total_pct"],
                              vs_main=round(st["total_pct"] - base["total_pct"], 1), max_dd=st["max_dd_pct"], sharpe=st["sharpe"]))
 out = pd.DataFrame(rows)
-out.to_csv("results/alton/intraday_tqqq_vwap_half_2025.csv", index=False)
+out.to_csv(f"results/alton/intraday_tqqq_vwap_half_{YEAR}.csv", index=False)
 pd.set_option("display.width", 260)
-print(f"MAIN alone 2025: {base['total_pct']}% | max DD {base['max_dd_pct']}% | Sharpe {base['sharpe']}")
+print(f"MAIN alone {YEAR}: {base['total_pct']}% | max DD {base['max_dd_pct']}% | Sharpe {base['sharpe']}")
 print(out.to_string(index=False))

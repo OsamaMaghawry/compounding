@@ -5,17 +5,18 @@ V1 RSI(2) on 5-min bars < 10 and below VWAP -> exit on a 5-min close above the 5
 V2 price more than 2 standard deviations below the day's VWAP -> exit at VWAP / -2% stop / 15:55
 V3 down more than 2% from the open at 10:30 -> buy 10:30, exit +1.5% / -1.5% / 15:55"""
 import os
-os.environ.setdefault("DATA", "PROXY2001"); os.environ["RS_START"] = "2025-01-02"; os.environ["RS_END"] = "2025-12-31"
+YEAR = int(os.environ.get("INTRADAY_YEAR", "2025"))
+os.environ.setdefault("DATA", "PROXY2001"); os.environ["RS_START"] = f"{YEAR}-01-02"; os.environ["RS_END"] = f"{YEAR}-12-31"
 import numpy as np
 import pandas as pd
 exec(open("alton_boost.py").read().split("MIX = {")[0])
 
 COST = 0.0002
 M = "/home/user/market-data/eodhd_cache/minutes"
-raw = pd.concat([pd.read_csv(f"{M}/{w}/TQQQ.csv.gz") for w in ("2025-01-01_2025-11-02", "2025-11-03_2026-02-25")])
+raw = pd.concat([pd.read_csv(f"{M}/{w}/TQQQ.csv.gz") for w in ("2025-01-01_2025-11-02", "2025-11-03_2026-02-25", "2026-02-26_2026-06-20", "2026-06-21_2026-10-13", "2026-10-14_2026-11-27")])
 raw = raw.drop_duplicates("timestamp").sort_values("timestamp")
 raw["t"] = pd.to_datetime(raw.timestamp, unit="s", utc=True).dt.tz_convert("America/New_York")
-raw = raw[raw.t.dt.year == 2025]
+raw = raw[raw.t.dt.year == YEAR]
 raw["day"] = raw.t.dt.date
 raw["m"] = raw.t.dt.hour * 60 + raw.t.dt.minute - 570                     # minutes after 9:30
 
