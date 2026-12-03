@@ -1,0 +1,13 @@
+entry,exit,trades,win_rate,avg_trade_pct,profit_factor,sleeve_100pct_return,main_plus_10pct_return,main_plus_10pct_dd,main_plus_10pct_sharpe
+2 SD below VWAP,RSI(14) back to 40,671,58.9,-0.021,0.86,-13.7,23.7,-11.6,1.57
+2 SD below VWAP,RSI(14) back to 50,357,65.5,-0.014,0.95,-6.2,24.8,-12.4,1.63
+2 SD below VWAP,RSI(14) back to 60,264,65.2,0.006,1.01,-0.4,25.5,-12.1,1.65
+2 SD below VWAP,price back at VWAP,265,64.2,0.046,1.08,9.7,26.8,-12.4,1.69
+3 SD below VWAP,RSI(14) back to 40,37,62.2,-0.123,0.58,-4.5,24.9,-11.5,1.66
+3 SD below VWAP,RSI(14) back to 50,35,65.7,-0.116,0.7,-4.1,24.9,-11.8,1.66
+3 SD below VWAP,RSI(14) back to 60,34,64.7,0.041,1.09,1.2,25.6,-11.8,1.7
+3 SD below VWAP,price back at VWAP,34,73.5,0.23,1.55,7.8,26.4,-11.8,1.74
+4 SD below VWAP,RSI(14) back to 40,0,,,,0.0,25.5,-11.6,1.7
+4 SD below VWAP,RSI(14) back to 50,0,,,,0.0,25.5,-11.6,1.7
+4 SD below VWAP,RSI(14) back to 60,0,,,,0.0,25.5,-11.6,1.7
+4 SD below VWAP,price back at VWAP,0,,,,0.0,25.5,-11.6,1.7
