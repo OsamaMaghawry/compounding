@@ -36,15 +36,21 @@ def zigzag(o, h, l, c, nmin=MIN):
         if d == 1:
             if h[t] >= h[ext]: ext, cnt = t, int(dn[t])
             else: cnt += int(dn[t])
-            if cnt >= nmin:
-                sw.append((ext, t, h[ext], 'H')); d = -1
-                ext = t if t == ext else ext + 1 + int(np.argmin(l[ext + 1:t + 1])); cnt = 0
         else:
             if l[t] <= l[ext]: ext, cnt = t, int(up[t])
             else: cnt += int(up[t])
-            if cnt >= nmin:
+        # confirm; a confirmation can immediately complete the next leg too, so loop.
+        # After a flip, the new leg's extreme is searched AFTER the old one, and the
+        # opposite-colour candles already printed since it are counted (not lost).
+        while cnt >= nmin and t > ext:
+            if d == 1:
+                sw.append((ext, t, h[ext], 'H')); d = -1
+                ext = ext + 1 + int(np.argmin(l[ext + 1:t + 1]))
+                cnt = int(up[ext:t + 1].sum())
+            else:
                 sw.append((ext, t, l[ext], 'L')); d = 1
-                ext = t if t == ext else ext + 1 + int(np.argmax(h[ext + 1:t + 1])); cnt = 0
+                ext = ext + 1 + int(np.argmax(h[ext + 1:t + 1]))
+                cnt = int(dn[ext:t + 1].sum())
     return sw
 
 
