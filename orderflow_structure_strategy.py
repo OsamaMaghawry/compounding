@@ -42,11 +42,13 @@ if 'nq_flow_1m_4days' not in DATA:
     sd = (df.ts + pd.Timedelta(hours=6)).dt.strftime('%Y-%m-%d')
     cnt = sd.value_counts()
     SESSIONS = sorted(d for d in cnt.index if cnt[d] >= 600 and pd.Timestamp(d).weekday() < 5)
+    if os.environ.get('ONLY'): SESSIONS = os.environ['ONLY'].split(',')
 
 
 def bars(session, tf=5):
     start = (pd.Timestamp(session) - pd.Timedelta(days=1)).strftime('%Y-%m-%d')
-    s = df[(df.ts >= f'{start} 18:00-04:00') & (df.ts < f'{session} 17:00-04:00')].sort_values('time').reset_index(drop=True)
+    t0 = pd.Timestamp(f'{start} 18:00', tz='America/New_York'); t1 = pd.Timestamp(f'{session} 17:00', tz='America/New_York')
+    s = df[(df.ts >= t0) & (df.ts < t1)].sort_values('time').reset_index(drop=True)
     s['d'] = s.buy - s.sell; s['cvd'] = s.d.cumsum(); s['cvd_o'] = s.cvd - s.d
     s['cvd_h'] = np.maximum(s.cvd_o + s.hi.fillna(s.d.clip(lower=0)), s[['cvd', 'cvd_o']].max(axis=1))
     s['cvd_l'] = np.minimum(s.cvd_o + s.lo.fillna(s.d.clip(upper=0)), s[['cvd', 'cvd_o']].min(axis=1))
