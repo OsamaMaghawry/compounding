@@ -1,0 +1,14 @@
+config             Full5_deltalead_2R_3xATR
+swing_min                                 2
+real_trades                              97
+real_pts                               -422
+real_usd_mnq                           -845
+R1_avg_usd                              -98
+R1_trades                                77
+R1_real_beats_%                        34.4
+R2_avg_usd                             -110
+R2_trades                                79
+R2_real_beats_%                        34.4
+R3_avg_usd                              514
+R3_trades                                74
+R3_real_beats_%                        23.0

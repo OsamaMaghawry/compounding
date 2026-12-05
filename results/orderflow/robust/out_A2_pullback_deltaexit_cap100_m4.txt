@@ -1,0 +1,14 @@
+config             A2_pullback_deltaexit_cap100
+swing_min                                     4
+real_trades                                  24
+real_pts                                    272
+real_usd_mnq                                543
+R1_avg_usd                                  344
+R1_trades                                    25
+R1_real_beats_%                            62.4
+R2_avg_usd                                  820
+R2_trades                                    24
+R2_real_beats_%                            29.4
+R3_avg_usd                                  927
+R3_trades                                    18
+R3_real_beats_%                            24.6

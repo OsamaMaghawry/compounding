@@ -1,0 +1,14 @@
+config             Full5_pullback_trail_cap100
+swing_min                                    2
+real_trades                                129
+real_pts                                  1580
+real_usd_mnq                              3160
+R1_avg_usd                                 402
+R1_trades                                  130
+R1_real_beats_%                           92.8
+R2_avg_usd                                1654
+R2_trades                                  113
+R2_real_beats_%                           92.0
+R3_avg_usd                                2164
+R3_trades                                   98
+R3_real_beats_%                           85.2
