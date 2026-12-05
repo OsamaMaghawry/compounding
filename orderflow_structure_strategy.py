@@ -72,11 +72,14 @@ def bars(session, tf=None):
         t0 = pd.Timestamp(f'{session} 09:30', tz='America/New_York'); t1 = pd.Timestamp(f'{session} 16:00', tz='America/New_York')
     s = df[(df.ts >= t0) & (df.ts < t1)].sort_values('time').reset_index(drop=True)
     s['d'] = s.buy - s.sell; s['cvd'] = s.d.cumsum(); s['cvd_o'] = s.cvd - s.d
+    s['vol'] = s.buy + s.sell; s['pv'] = s.vol * (s.h + s.l + s.c) / 3     # for the session VWAP
     s['cvd_h'] = np.maximum(s.cvd_o + s.hi.fillna(s.d.clip(lower=0)), s[['cvd', 'cvd_o']].max(axis=1))
     s['cvd_l'] = np.minimum(s.cvd_o + s.lo.fillna(s.d.clip(upper=0)), s[['cvd', 'cvd_o']].min(axis=1))
     s['g'] = s.time // (60 * tf)
     b = s.groupby('g').agg(ts=('ts', 'first'), o=('o', 'first'), h=('h', 'max'), l=('l', 'min'), c=('c', 'last'),
-                           co=('cvd_o', 'first'), ch=('cvd_h', 'max'), cl=('cvd_l', 'min'), cc=('cvd', 'last')).reset_index(drop=True)
+                           co=('cvd_o', 'first'), ch=('cvd_h', 'max'), cl=('cvd_l', 'min'), cc=('cvd', 'last'),
+                           vol=('vol', 'sum'), pv=('pv', 'sum')).reset_index(drop=True)
+    b['vwap'] = b.pv.cumsum() / b.vol.cumsum().replace(0, np.nan)          # from the first bar of the window
     pc = b.c.shift().fillna(b.o)
     b['atr'] = pd.concat([b.h - b.l, (b.h - pc).abs(), (b.l - pc).abs()], axis=1).max(axis=1).rolling(14, min_periods=5).mean()
     b['hm'] = b.ts.dt.hour * 60 + b.ts.dt.minute

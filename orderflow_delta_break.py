@@ -20,6 +20,10 @@ import numpy as np, pandas as pd
 TICK, COST = 0.25, 0.75
 CAP = float(os.environ.get('MAX_RISK_PTS', '50'))     # 0 = no cap (stop at price's last swing, however far)
 PRICE_VETO = os.environ.get('DSB_PRICE', '1') == '1'  # 0 = delta only
+# DSB_PFILT: price filter on entries.  veto  = price trend must not point the other way (same as DSB_PRICE=1)
+#   agree = price trend must point the SAME way as delta (entry also when price comes into line while delta trends)
+#   vwap  = buy only above the session VWAP, sell only below it
+PFILT = os.environ.get('DSB_PFILT', 'veto' if PRICE_VETO else '')
 TPR = float(os.environ.get('DSB_TP', '0'))             # >0: take profit at TPR x risk, then re-enter on the next delta break
 FIXED = float(os.environ.get('DSB_FIXED', '0'))        # >0: fixed stop of this many points instead of the price swing
 # DSB_STOP=atr: stop at price's last swing only if price already follows (price trend == trade side) and the
@@ -50,6 +54,7 @@ def simulate_dsb(b, st, flat_hm=None, last_hm=None):
     o, h, l, c, cc = b.o.values, b.h.values, b.l.values, b.c.values, b.cc.values
     hm, n = b.hm.values, len(b)
     ptr, dtr, dH, dL = st['ptr'], st['dtr'], st['dH'], st['dL']
+    vw = b.vwap.values if 'vwap' in b else c
     trades, pos = [], None
 
     def close(t, px, why):
@@ -65,9 +70,14 @@ def simulate_dsb(b, st, flat_hm=None, last_hm=None):
 
     def signal(t):
         for d in (1, -1):
-            if dtr[t] != d or (PRICE_VETO and ptr[t] == -d): continue
+            if dtr[t] != d: continue
+            if PFILT == 'veto' and ptr[t] == -d: continue
+            if PFILT == 'agree' and ptr[t] != d: continue
+            if PFILT == 'vwap' and not ((c[t] - vw[t]) * d > 0): continue
             if dtr[t - 1] != d: return d, 'delta trend turned'
-            if PRICE_VETO and ptr[t - 1] == -d: return d, 'price stopped disagreeing'
+            if PFILT == 'veto' and ptr[t - 1] == -d: return d, 'price stopped disagreeing'
+            if PFILT == 'agree' and ptr[t - 1] != d: return d, 'price trend joined delta'
+            if PFILT == 'vwap' and not ((c[t - 1] - vw[t - 1]) * d > 0): return d, 'price crossed VWAP with delta'
             if REENTRY2 and stopinfo['d'] == d and stopinfo['t'] > tstart[0] and t > stopinfo['t'] + 1 \
                     and (cc[t] - stopinfo['x']) * d > 0 and stopinfo['xbar'] < t - 1:
                 return d, 'trend continues after stop (re-entry)'
