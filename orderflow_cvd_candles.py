@@ -18,8 +18,9 @@ s['g'] = s.time // (60 * TF)
 b = s.groupby('g').agg(ts=('ts', 'first'), o=('o', 'first'), h=('h', 'max'), l=('l', 'min'), c=('c', 'last'),
                        co=('cvd_o', 'first'), ch=('cvd_h', 'max'), cl=('cvd_l', 'min'), cc=('cvd', 'last')).reset_index(drop=True)
 b.to_csv(f'results/orderflow/oct1_session_{TF}m_bars.csv', index=False)
-P = structure(b.h.values, b.l.values, b.c.values)
-C = structure(b.ch.values, b.cl.values, b.cc.values)
+P = structure(b.h.values, b.l.values, b.c.values, b.o.values)
+C = structure(b.ch.values, b.cl.values, b.cc.values, b.co.values)
+print('Price swings:', [(str(b.ts[q[0]].strftime('%H:%M')), lb) for q, lb in zip(P[0], P[1])])
 
 fig, ax = plt.subplots(2, 1, figsize=(18, 10), sharex=True, gridspec_kw=dict(height_ratios=[1, 1]))
 x = np.arange(len(b))

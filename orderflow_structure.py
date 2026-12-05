@@ -1,6 +1,6 @@
 """Market structure by 3-bar zigzag (the owner's definition), on price and on CVD.
 
-Swing rule (min leg = 3 bars):
+Swing rule (min leg = 3 bars; bar direction = candle colour), see zigzag():
   - up bar   = high above the previous bar's high (CVD: close above previous close)
   - down bar = low below the previous bar's low   (CVD: close below previous close)
   - inside bars are ignored; they don't count and don't break a count.
@@ -20,32 +20,38 @@ import numpy as np, pandas as pd
 MIN = 3   # bars in a row needed to confirm a swing
 
 
-def zigzag(h, l, nmin=MIN):
-    """3-bar zigzag (owner's rule). In an up leg the swing high is the highest high so
-    far; it is fixed once nmin bars have made a lower low (each below the bar before)
-    without a new high being made. Bounces in between do not reset the count.
-    Mirror for down legs. Returns list of (idx_of_extreme, confirm_idx, price, 'H'/'L')."""
-    up = np.r_[False, h[1:] > h[:-1]]; dn = np.r_[False, l[1:] < l[:-1]]
+def zigzag(o, h, l, c, nmin=MIN):
+    """Owner's 3-bar zigzag, same rule for price and delta candles.
+    up bar = green candle (close > open), down bar = red candle (close < open).
+    In an up leg the swing high is the highest high so far. Once nmin red candles have
+    printed since (and including) the bar that made that high, without a new high,
+    the high is a SWING HIGH and the leg turns down. Mirror for down legs.
+    e.g. 4 green bars up -> 3 red bars down = swing high; green bars breaking it = HH.
+    Returns list of (idx_of_extreme, confirm_idx, price, 'H'/'L')."""
+    up = c > o; dn = c < o
     sw, d, ext, cnt = [], 0, 0, 0
     for t in range(1, len(h)):
         if d == 0:
-            d = 1 if up[t] else -1 if dn[t] else 0; ext = t; continue
+            d = 1 if up[t] else -1 if dn[t] else 0; ext = t; cnt = 0; continue
         if d == 1:
-            if h[t] >= h[ext]: ext, cnt = t, 0; continue
-            cnt += dn[t]
+            if h[t] >= h[ext]: ext, cnt = t, int(dn[t])
+            else: cnt += int(dn[t])
             if cnt >= nmin:
-                sw.append((ext, t, h[ext], 'H')); d = -1; ext = ext + 1 + int(np.argmin(l[ext + 1:t + 1])); cnt = 0
+                sw.append((ext, t, h[ext], 'H')); d = -1
+                ext = t if t == ext else ext + 1 + int(np.argmin(l[ext + 1:t + 1])); cnt = 0
         else:
-            if l[t] <= l[ext]: ext, cnt = t, 0; continue
-            cnt += up[t]
+            if l[t] <= l[ext]: ext, cnt = t, int(up[t])
+            else: cnt += int(up[t])
             if cnt >= nmin:
-                sw.append((ext, t, l[ext], 'L')); d = 1; ext = ext + 1 + int(np.argmax(h[ext + 1:t + 1])); cnt = 0
+                sw.append((ext, t, l[ext], 'L')); d = 1
+                ext = t if t == ext else ext + 1 + int(np.argmax(h[ext + 1:t + 1])); cnt = 0
     return sw
 
 
-def structure(h, l, c):
+def structure(h, l, c, o=None):
     """Labels each swing HH/LH/HL/LL and returns per-bar trend (+1/-1/0)."""
-    sw = zigzag(h, l)
+    if o is None: o = np.r_[c[0], c[:-1]]       # no open given: use previous close
+    sw = zigzag(o, h, l, c)
     lab, lastH, lastL = [], None, None
     for s in sw:
         if s[3] == 'H':
