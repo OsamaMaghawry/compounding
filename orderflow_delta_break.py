@@ -18,7 +18,10 @@ import os, sys
 import numpy as np, pandas as pd
 
 TICK, COST = 0.25, 0.75
-CAP = float(os.environ.get('MAX_RISK_PTS', '50'))
+CAP = float(os.environ.get('MAX_RISK_PTS', '50'))     # 0 = no cap (stop at price's last swing, however far)
+PRICE_VETO = os.environ.get('DSB_PRICE', '1') == '1'  # 0 = delta only
+TPR = float(os.environ.get('DSB_TP', '0'))             # >0: take profit at TPR x risk, then re-enter on the next delta break
+FIXED = float(os.environ.get('DSB_FIXED', '0'))        # >0: fixed stop of this many points instead of the price swing
 MINR = 4.0
 
 
@@ -38,9 +41,9 @@ def simulate_dsb(b, st, flat_hm=15 * 60 + 55, last_hm=15 * 60 + 30):
 
     def signal(t):
         for d in (1, -1):
-            if dtr[t] != d or ptr[t] == -d: continue
+            if dtr[t] != d or (PRICE_VETO and ptr[t] == -d): continue
             if dtr[t - 1] != d: return d, 'delta trend turned'
-            if ptr[t - 1] == -d: return d, 'price stopped disagreeing'
+            if PRICE_VETO and ptr[t - 1] == -d: return d, 'price stopped disagreeing'
             lv = dH[t - 1] if d == 1 else dL[t - 1]
             if not np.isnan(lv) and (cc[t] - lv) * d > 0 and (cc[t - 1] - lv) * d <= 0:
                 return d, 'delta broke its last swing'
@@ -51,6 +54,8 @@ def simulate_dsb(b, st, flat_hm=15 * 60 + 55, last_hm=15 * 60 + 30):
             d = pos['d']
             if (d == 1 and l[t] <= pos['stop']) or (d == -1 and h[t] >= pos['stop']):
                 close(t, pos['stop'] if (o[t] - pos['stop']) * d > 0 else o[t], 'stop')
+            elif pos.get('tgt') and ((d == 1 and h[t] >= pos['tgt']) or (d == -1 and l[t] <= pos['tgt'])):
+                close(t, pos['tgt'], 'target')
             elif dtr[t] == -d:
                 close(t, c[t], 'delta broke structure')
             elif hm[t] >= flat_hm or t == n - 1:
@@ -60,9 +65,12 @@ def simulate_dsb(b, st, flat_hm=15 * 60 + 55, last_hm=15 * 60 + 30):
             if d:
                 e = o[t + 1]
                 sl = st['pL'][t] - TICK if d == 1 else st['pH'][t] + TICK
-                risk = (e - sl) * d if not np.isnan(sl) else CAP
-                risk = min(max(risk, MINR), CAP)
-                pos = dict(i=t + 1, d=d, e=e, stop=e - d * risk, risk=risk, reason=why)
+                risk = (e - sl) * d if not np.isnan(sl) else (CAP or 50)
+                risk = max(risk, MINR)
+                if CAP: risk = min(risk, CAP)
+                if FIXED: risk = FIXED
+                pos = dict(i=t + 1, d=d, e=e, stop=e - d * risk, risk=risk, reason=why,
+                           tgt=e + d * TPR * risk if TPR else None)
                 # the entry bar itself is checked on the next loop pass (t+1)
     return trades
 

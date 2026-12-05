@@ -76,11 +76,16 @@ def zigzag_traced(o, h, l, c, nmin=MIN):
     return sw, marks
 
 
-def structure(h, l, c, o=None):
-    """Labels each swing HH/LH/HL/LL and returns per-bar trend (+1/-1/0)."""
+def structure(h, l, c, o=None, anchor_open=None):
+    """Labels each swing HH/LH/HL/LL and returns per-bar trend (+1/-1/0).
+    anchor_open (default env STRUCT_ANCHOR=open): the session's opening candle counts as the first
+    swing high AND low, so the first swing after it is already a LH/HH (HL/LL) compared with the open.
+    E.g. delta opens with high +124, swings to a low, bounces to a high below +124 = lower high."""
+    if anchor_open is None: anchor_open = os.environ.get('STRUCT_ANCHOR') == 'open'
     if o is None: o = np.r_[c[0], c[:-1]]       # no open given: use previous close
     sw = zigzag(o, h, l, c)
     lab, lastH, lastL = [], None, None
+    if anchor_open and len(h): lastH, lastL = h[0], l[0]
     for s in sw:
         if s[3] == 'H':
             lab.append('HH' if lastH is not None and s[2] > lastH else 'LH' if lastH is not None else 'H'); lastH = s[2]
@@ -88,6 +93,7 @@ def structure(h, l, c, o=None):
             lab.append('HL' if lastL is not None and s[2] > lastL else 'LL' if lastL is not None else 'L'); lastL = s[2]
     trend = np.zeros(len(c), int); st = 0
     H = L = None; prevH = prevL = None; j = 0
+    if anchor_open and len(h): H, L = h[0], l[0]
     for t in range(len(c)):
         while j < len(sw) and sw[j][1] <= t:
             if sw[j][3] == 'H': prevH, H = H, sw[j][2]
