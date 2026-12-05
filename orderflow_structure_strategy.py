@@ -44,6 +44,13 @@ RTH_TRADES = os.environ.get('RTH_TRADES') == '1'
 # MAX_RISK_PTS: skip a trade if entry-to-stop is more than this many NQ points
 # (25 pts = $50 per MNQ / $500 per NQ; 50 pts = $100 / $1,000).  Unset = old 3 x ATR(14) rule.
 MAXR = float(os.environ.get('MAX_RISK_PTS', '0'))
+# STRUCT_EXIT: extra exit when the structure turns against an open trade (closes at that bar's close)
+#   E1 = delta trend turns against the trade      E2 = price confirms a swing against it (LH for a buy, HL for a sell)
+#   E3 = price trend turns against the trade      combine with '+', e.g. 'E1+E3'.  Empty = no extra exit.
+STRUCT_EXIT = set(filter(None, os.environ.get('STRUCT_EXIT', '').split('+')))
+# ENTRY_N1=1: also enter the moment price and delta come to agree, if the latest swing in BOTH already points
+#   that way (a LH confirmed in price and in delta within the last 30 minutes for a sell; HL for a buy).
+ENTRY_N1 = os.environ.get('ENTRY_N1') == '1'
 FLAT, LAST_ENTRY = (15 * 60 + 55, 15 * 60 + 30) if (MARKET_HOURS or RTH_TRADES) else (16 * 60 + 55, 16 * 60 + 30)
 # compare in minutes since 18:00 so evening bars (18:00-23:59) are not mistaken for 'after 16:30'
 SFLAT, SLAST = (FLAT - 18 * 60) % 1440, (LAST_ENTRY - 18 * 60) % 1440
@@ -104,6 +111,12 @@ def signals(b, st, setup):
         if setup == 'PULLBACK':
             if ptr[t] == 1 and dtr[t] == 1 and (st['pnewHL'][t] or st['dnewHL'][t]): sig[t] = 1
             if ptr[t] == -1 and dtr[t] == -1 and (st['pnewLH'][t] or st['dnewLH'][t]): sig[t] = -1
+            if ENTRY_N1 and sig[t] == 0:
+                for d, k in ((1, 'newHL'), (-1, 'newLH')):
+                    agree_now = ptr[t] == d and dtr[t] == d
+                    agree_before = ptr[t - 1] == d and dtr[t - 1] == d
+                    w = slice(max(0, t - 30 // TF), t + 1)
+                    if agree_now and not agree_before and st['p' + k][w].any() and st['d' + k][w].any(): sig[t] = d
         elif setup == 'DELTA_LEAD':
             for d in (1, -1):
                 if ptr[t] == d and ptr[t - 1] != d and dtr[t] == d:
@@ -140,7 +153,12 @@ def simulate(b, st, sig, tp, rth_only=False):
                         if tp in ('1R+TRAIL', 'ATR', 'SWING', 'DYNAMIC'): pos['trail'] = True
                 if pos['q'] > 1e-9:
                     dflip = st['dtr'][t] == -d
-                    if (tp == 'DELTA' and dflip) or (tp == 'DYNAMIC' and dflip and any(pos['hit'])):
+                    sx = ('E1' in STRUCT_EXIT and dflip) or ('E3' in STRUCT_EXIT and st['ptr'][t] == -d) or \
+                         ('E2' in STRUCT_EXIT and st['pnewLH' if d == 1 else 'pnewHL'][t])
+                    if sx:
+                        pos['fills'].append((t, pos['q'], c[t], 'close'))
+                        pos['pnl'] += pos['q'] * d * (c[t] - pos['e']); pos['q'] = 0; pos['why'] = 'structure exit'
+                    elif (tp == 'DELTA' and dflip) or (tp == 'DYNAMIC' and dflip and any(pos['hit'])):
                         pos['fills'].append((t, pos['q'], c[t], 'close'))
                         pos['pnl'] += pos['q'] * d * (c[t] - pos['e']); pos['q'] = 0; pos['why'] = 'delta flip'
                     elif sm[t] >= SFLAT or t == n - 1:
