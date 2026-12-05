@@ -28,7 +28,7 @@ def lbase_ok(P, s):
     return i - k >= 3 and l[seg].min() >= low and h[seg].max() - l[seg].min() <= .8 * w[i]
 
 
-def run3(PP, OPEN=False, KLONG=False, LBASE=False, RELVOL=False):
+def run3(PP, OPEN=False, KLONG=False, LBASE=False, RELVOL=False, FILTER=None):
     rows = []
     for ses, P in PP.items():
         sc = SCALE.get(ses, 1.0) if RELVOL else 1.0
@@ -38,7 +38,7 @@ def run3(PP, OPEN=False, KLONG=False, LBASE=False, RELVOL=False):
         if KLONG: base = [x for x in base if not (x['setup'] == 'KNIFE' and x['side'] == -1)]
         if LBASE: base = [x for x in base if not (x['setup'] == 'PUSHFAIL' and x['side'] == 1) or lbase_ok(P, x)]
         opn = lambda x: OPEN and 570 <= hm[x['i']] < 600
-        base = [x for x in base if not opn(x)]
+        base = [x for x in base if not opn(x) and (FILTER is None or FILTER(ses, x))]
         for book in (True, False):
             busy, nloss = -1, 0
             queue = sorted([x for x in base if P['ny'][x['i']] == book], key=lambda x: x['i']); pend = []
@@ -61,7 +61,7 @@ def run3(PP, OPEN=False, KLONG=False, LBASE=False, RELVOL=False):
                     if why == 'weakening': f = weak_reverse(P, u, s['side'], s['i']) or flip_setup(P, u, s['i'], s['side'])
                     elif why == 'stop': f = reverse_setup(P, u, s['side'])
                     else: f = flip_setup(P, u, s['i'], s['side'])
-                    if f and P['ny'][f['i']] == book and not opn(f): pend.append(f)
+                    if f and P['ny'][f['i']] == book and not opn(f) and (FILTER is None or FILTER(ses, f)): pend.append(f)
     return pd.DataFrame(rows)
 
 
