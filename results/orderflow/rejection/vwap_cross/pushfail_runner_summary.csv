@@ -1,0 +1,15 @@
+model,trades,win,avg_R,usd,nq_usd,max_dd,Oct 5-15,Oct 16-30,Nov,Dec 1-4,pushfail trades,pushfail $
+PUSH-FAIL + reverse | NY,71,56%,0.413,5943,59435,700,614,987,3791,552,71,5943
+PUSH-FAIL + reverse | overnight,32,53%,0.175,1166,11658,435,113,648,200,206,32,1166
+PUSH-FAIL + reverse + half runner | NY,70,56%,0.41,5794,57940,879,314,533,4343,604,70,5794
+PUSH-FAIL + reverse + half runner | overnight,32,53%,0.203,1455,14547,454,113,461,676,206,32,1455
+"PUSH-FAIL + reverse + half runner, orig stop | NY",70,56%,0.41,5794,57940,879,314,533,4343,604,70,5794
+"PUSH-FAIL + reverse + half runner, orig stop | overnight",32,53%,0.227,1612,16124,439,113,604,690,206,32,1612
+PUSH-FAIL + reverse + runner on flow break | NY,71,56%,0.43,6176,61757,700,614,925,4085,552,71,6176
+PUSH-FAIL + reverse + runner on flow break | overnight,32,53%,0.2,1359,13585,435,113,648,393,206,32,1359
+KNIFE set + PUSH-FAIL + reverse | NY,104,56%,0.481,10344,103441,961,164,850,6919,2411,68,5267
+KNIFE set + PUSH-FAIL + reverse | overnight,36,53%,0.103,713,7126,503,113,648,-253,206,32,1166
+KNIFE set + PUSH-FAIL + reverse + half runner | NY,102,55%,0.481,10123,101230,1132,-135,286,7509,2463,67,5156
+KNIFE set + PUSH-FAIL + reverse + half runner | overnight,36,53%,0.128,1002,10015,503,113,461,222,206,32,1455
+KNIFE set + PUSH-FAIL + reverse + runner on flow break | NY,103,55%,0.492,10466,104663,961,164,678,7213,2411,68,5499
+KNIFE set + PUSH-FAIL + reverse + runner on flow break | overnight,36,53%,0.125,905,9054,503,113,648,-61,206,32,1359

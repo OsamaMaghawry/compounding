@@ -28,7 +28,7 @@ for dr, col, lab in ((1, '#00a040', 'big aggressive BUYER (>= 20 lots)'), (-1, '
     m = g.dir.values == dr
     ax[0].scatter(gx[m], g.px.values[m], s=g['size'].values[m] * 5, color=col, alpha=.28, edgecolor=col, lw=.6, zorder=4, label=lab)
 rows = []
-NAME = {'KNIFE': 'falling knife', 'FLIP': 'VWAP rejection after the knife', 'REVERSE': 'stop-and-reverse (support broke)', 'WEAK-REVERSE': 'reverse on weakness'}
+NAME = {'KNIFE': 'falling knife', 'FLIP': 'VWAP rejection after the knife', 'REVERSE': 'stop-and-reverse (support broke)', 'WEAK-REVERSE': 'reverse on weakness', 'PUSHFAIL': 'failed push + weakness'}
 WHY = {'target': 'target', 'stop': 'stop', 'weakening': 'exit: weakness (delta/bubbles)', 'session end': 'session end', 'breakeven': 'breakeven'}
 for k, r in enumerate(T.itertuples(), 1):
     d = int(r.side); ie, ix = pos(r.entry), pos(r.exit); xp = r.e + d * (r.pts + .75)

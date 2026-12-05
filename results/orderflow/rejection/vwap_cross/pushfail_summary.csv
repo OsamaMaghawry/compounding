@@ -1,0 +1,13 @@
+model,trades,win,avg_R,usd,nq_usd,max_dd,Oct 5-15,Oct 16-30,Nov,Dec 1-4,pushfail trades,pushfail $
+PUSH-FAIL alone | NY,65,55%,0.347,5004,50045,1399,614,-284,4122,552,65,5004
+PUSH-FAIL alone | overnight,30,57%,0.229,1468,14682,435,113,755,394,206,30,1468
+PUSH-FAIL alone + reverse on opposite | NY,71,56%,0.413,5943,59435,700,614,987,3791,552,71,5943
+PUSH-FAIL alone + reverse on opposite | overnight,32,53%,0.175,1166,11658,435,113,648,200,206,32,1166
+PUSH-FAIL alone + stretch + reverse | NY,124,44%,0.079,2077,20773,2727,1094,-476,1616,-157,124,2077
+PUSH-FAIL alone + stretch + reverse | overnight,59,44%,-0.1,-1450,-14499,2543,598,-410,-1819,180,59,-1450
+KNIFE set + PUSH-FAIL | NY,96,55%,0.463,9575,95746,1690,164,-420,7420,2411,62,4328
+KNIFE set + PUSH-FAIL | overnight,34,56%,0.147,1015,10150,503,113,755,-59,206,30,1468
+KNIFE set + PUSH-FAIL + reverse on opposite | NY,104,56%,0.481,10344,103441,961,164,850,6919,2411,68,5267
+KNIFE set + PUSH-FAIL + reverse on opposite | overnight,36,53%,0.103,713,7126,503,113,648,-253,206,32,1166
+KNIFE set + PUSH-FAIL + stretch + reverse | NY,148,46%,0.19,5693,56928,2727,442,-1457,5006,1702,119,1231
+KNIFE set + PUSH-FAIL + stretch + reverse | overnight,61,44%,-0.112,-1671,-16711,2765,598,-410,-2040,180,59,-1450
