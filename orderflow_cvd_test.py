@@ -27,6 +27,15 @@ DAYS_B = ['2026-09-30', '2026-10-01']
 
 df = pd.read_csv('results/orderflow/nq_flow_1m_4days.csv')
 df['ts'] = pd.to_datetime(df.time, unit='s', utc=True).dt.tz_convert('America/New_York')
+import os
+TF = int(os.environ.get('TF', '1'))      # bar size in minutes (1 or 5)
+if TF > 1:
+    df['g'] = df.time // (60 * TF) * (60 * TF)
+    df = df.groupby(['day', 'g'], as_index=False).agg(o=('o', 'first'), h=('h', 'max'), l=('l', 'min'),
+                                                      c=('c', 'last'), v=('v', 'sum'), buy=('buy', 'sum'),
+                                                      sell=('sell', 'sum')).rename(columns={'g': 'time'})
+    df['ts'] = pd.to_datetime(df.time, unit='s', utc=True).dt.tz_convert('America/New_York')
+OUT = 'results/orderflow/' + ('' if TF == 1 else f'tf{TF}m_')
 df['delta'] = df.buy - df.sell
 df['hm'] = df.ts.dt.hour * 60 + df.ts.dt.minute
 
@@ -77,7 +86,7 @@ def signals(s, strat, k, n_ema, seed=0):
         return sig
     if strat == 'RAND':
         rng = np.random.default_rng(seed)
-        idx = rng.choice(len(s) - 1, size=max(1, len(s) // 60), replace=False)
+        idx = rng.choice(len(s) - 1, size=max(1, len(s) * TF // 60), replace=False)
         sig[idx] = rng.choice([-1, 1], size=len(idx))
         return sig
     cb, cs = pivots(cvd, cvd, k)
@@ -199,11 +208,11 @@ if __name__ == '__main__' and len(sys.argv) == 1:
                                  n=np.nan, pts=round(np.mean(pts), 1), win=np.nan, avg=np.nan,
                                  pf=np.nan, avgR=round(np.percentile(pts, 90), 1)))
     R = pd.DataFrame(rows)
-    R.to_csv('results/orderflow/cvd_grid.csv', index=False)
+    R.to_csv(OUT + 'cvd_grid.csv', index=False)
     W = R.pivot_table(index=['mode', 'strat', 'k', 'n_ema', 'stop', 'm_run'], columns='part',
                       values=['n', 'pts', 'pf', 'win']).reset_index()
     W.columns = ['_'.join(c).strip('_') for c in W.columns]
-    W.to_csv('results/orderflow/cvd_grid_wide.csv', index=False)
+    W.to_csv(OUT + 'cvd_grid_wide.csv', index=False)
     pd.set_option('display.width', 220); pd.set_option('display.max_rows', 300)
     print(W.sort_values('pts_A', ascending=False).head(25).to_string(index=False))
     print('\nBest per strategy (chosen on days A, shown on days B):')
@@ -236,7 +245,7 @@ def check_ema(src='cvd'):
 
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'ema':
     E = pd.concat([check_ema('cvd'), check_ema('price')])
-    E.to_csv('results/orderflow/ema_cross_by_day.csv', index=False)
+    E.to_csv(OUT + 'ema_cross_by_day.csv', index=False)
     P = E.pivot_table(index=['src', 'stop', 'n_ema', 'm_run'], columns='day', values='pts')
     P['total'] = P.sum(axis=1)
     print(P.round(1).to_string())
