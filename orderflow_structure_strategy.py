@@ -29,11 +29,19 @@ import numpy as np, pandas as pd
 from orderflow_structure import structure
 
 TICK, COST = 0.25, 0.75
+import os
+DATA = os.environ.get('DATA', 'results/orderflow/nq_flow_1m_4days.csv')
 SESSIONS = ['2026-09-28', '2026-09-29', '2026-09-30', '2026-10-01']
 TPS = ['2R', 'TRAIL', '1R+TRAIL', 'ATR', 'SWING', 'DELTA', 'DYNAMIC']
 
-df = pd.read_csv('results/orderflow/nq_flow_1m_4days.csv')
+df = pd.read_csv(DATA)
 df['ts'] = pd.to_datetime(df.time, unit='s', utc=True).dt.tz_convert('America/New_York')
+OUT = os.environ.get('OUT', 'results/orderflow/structure_strategy')
+if 'nq_flow_1m_4days' not in DATA:
+    # every Globex session in the file: session date = ET date of trading after 18:00 the day before
+    sd = (df.ts + pd.Timedelta(hours=6)).dt.strftime('%Y-%m-%d')
+    cnt = sd.value_counts()
+    SESSIONS = sorted(d for d in cnt.index if cnt[d] >= 600 and pd.Timestamp(d).weekday() < 5)
 
 
 def bars(session, tf=5):
@@ -170,12 +178,13 @@ if __name__ == '__main__':
                     tr = simulate(B[s], S[s], signals(B[s], S[s], setup), tp, rth_only=(hours == 'RTH'))
                     for x in tr: x.update(session=s, hours=hours, setup=setup, tp=tp)
                     byday[s[5:]] = round(sum(x['pnl'] for x in tr), 1)
+                    if len(SESSIONS) > 6: byday = {}
                     T += tr
                 allT += T
                 rows.append(dict(hours=hours, setup=setup, tp=tp, **summary(T), **byday))
     R = pd.DataFrame(rows)
-    R.to_csv('results/orderflow/structure_strategy_summary.csv', index=False)
-    pd.DataFrame(allT).to_csv('results/orderflow/structure_strategy_trades.csv', index=False)
+    R.to_csv(OUT + '_summary.csv', index=False)
+    pd.DataFrame(allT).to_csv(OUT + '_trades.csv', index=False)
     pd.set_option('display.width', 220)
     print(R.to_string(index=False))
     # baseline: price structure alone (no delta), same PULLBACK logic
@@ -189,4 +198,4 @@ if __name__ == '__main__':
                 T += simulate(B[s], st, signals(B[s], st, 'PULLBACK'), tp, rth_only=(hours == 'RTH'))
             rows.append(dict(hours=hours, tp=tp, **summary(T)))
     P = pd.DataFrame(rows); print(P.to_string(index=False))
-    P.to_csv('results/orderflow/structure_strategy_price_only.csv', index=False)
+    P.to_csv(OUT + '_price_only.csv', index=False)
