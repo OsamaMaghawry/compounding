@@ -1,8 +1,9 @@
 """$10,000 account trading QQQ or TQQQ on the NQ order-flow signals ($100-per-MNQ risk cap = 50 NQ pts).
 Each trade uses the full account (no margin); P&L compounds trade to trade. Per-trade % comes from
 orderflow_copy_to_etf.py (ETF prices minute by minute, costs: 1/1.5 bp per side in regular hours, 4/6 bp outside).
-Modes: ALL = every signal (needs a $25k+ margin account because of the pattern-day-trader rule);
-       1/DAY = only the first trade each day (fits a $10k cash account: settled cash once a day).
+Modes: ALL = every signal (a margin account: the $25k pattern-day-trader rule was removed by FINRA,
+             effective June 4, 2026; brokers have until Oct 2027 to switch over);
+       1/DAY = only the first trade each day (a cash account: settled cash once a day).
 Shorts: a short signal is taken as a short sale of the ETF (needs margin); 'long only' skips shorts."""
 import pandas as pd, numpy as np
 R = 'results/orderflow/riskcap'; CAP = 50; START = 10_000
