@@ -1,11 +1,9 @@
 """Market structure by 3-bar zigzag (the owner's definition), on price and on CVD.
 
 Swing rule (min leg = 3 bars; bar direction = candle colour), see zigzag():
-  - up bar   = high above the previous bar's high (CVD: close above previous close)
-  - down bar = low below the previous bar's low   (CVD: close below previous close)
-  - inside bars are ignored; they don't count and don't break a count.
-  - In an up leg, the leg's high is the highest high so far. Once 3 down bars have
-    printed since that high (without a new high), the high is a SWING HIGH and the
+  - up bar = green candle (close > open), down bar = red candle (close < open); dojis count for neither.
+  - In an up leg, the leg's high is the highest high so far. Once 3 red candles have
+    printed since (and including) that high's bar, without a new high (bounces don't reset the count), the high is a SWING HIGH and the
     leg turns down. Mirror for swing lows.
   e.g. 4 bars up -> 3 bars down (swing high fixed) -> up bars break above it = higher high.
 Trend:
@@ -14,10 +12,10 @@ Trend:
        stays UP while price holds above the last higher low; ends on a break below it.
   DOWN mirror. Otherwise NONE.
 """
-import sys
+import os, sys
 import numpy as np, pandas as pd
 
-MIN = 3   # bars in a row needed to confirm a swing
+MIN = int(os.environ.get('SWING_MIN', '3'))   # opposite-colour candles needed to confirm a swing
 
 
 def zigzag(o, h, l, c, nmin=MIN):

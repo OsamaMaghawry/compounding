@@ -1,0 +1,14 @@
+config             A2_pullback_2R_cap100
+swing_min                              3
+real_trades                           44
+real_pts                             699
+real_usd_mnq                        1398
+R1_avg_usd                            34
+R1_trades                             39
+R1_real_beats_%                     98.8
+R2_avg_usd                           370
+R2_trades                             35
+R2_real_beats_%                     97.0
+R3_avg_usd                           595
+R3_trades                             30
+R3_real_beats_%                     97.2
