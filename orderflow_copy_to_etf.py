@@ -31,6 +31,7 @@ ETF = {}
 for sym in ('QQQ', 'TQQQ'):
     x = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f'/home/user/market-data/intraday_1m/{sym}_1m_*.csv.gz'))])
     ETF[sym] = x.drop_duplicates('Timestamp').set_index('Timestamp').sort_index()
+TF = int(os.environ.get('TF', '5'))       # NQ candle size the trades were made on
 COST = {('RTH', 'QQQ'): 1e-4, ('RTH', 'TQQQ'): 1.5e-4, ('EXT', 'QQQ'): 4e-4, ('EXT', 'TQQQ'): 6e-4}
 
 
@@ -41,8 +42,10 @@ def et_minutes(ts):
 def copy_trade(row, sym, mode):
     e_ts = pd.Timestamp(row.entry); d = row.side
     lo, hi = (570, 955) if mode == 'RTH' else (240, 1195)
+    side_cost = lambda ts: COST[('RTH' if 570 <= et_minutes(ts) < 960 else 'EXT', sym)] if mode == 'FULL' else COST[(mode, sym)]
     if not (lo <= et_minutes(e_ts) <= hi): return None
     close_min = 959 if mode == 'RTH' else 1199
+    cost = side_cost(e_ts); last_exit = e_ts
     px = ETF[sym]; t0 = int(e_ts.timestamp())
     if t0 not in px.index: return None
     entry = px.loc[t0, 'Open']
@@ -52,10 +55,10 @@ def copy_trade(row, sym, mode):
         _, bts, q, fpx, kind = f.split('|'); q = float(q); fpx = float(fpx)
         bt = int(pd.Timestamp(bts).timestamp())
         if kind == 'close':
-            m = bt + 4 * 60
+            m = bt + (TF - 1) * 60
         else:
             m = None
-            for k in range(5):
+            for k in range(TF):
                 tt = bt + k * 60
                 if tt in nq.index and nq.loc[tt, 'l'] <= fpx <= nq.loc[tt, 'h']: m = tt; break
                 if tt in nq.index and ((d == 1 and kind == 'stop' and nq.loc[tt, 'l'] <= fpx) or
@@ -65,14 +68,16 @@ def copy_trade(row, sym, mode):
         sub = px.loc[:m]
         if sub.empty: return None
         xp = sub.Close.iloc[-1]
+        last_exit = pd.Timestamp(sub.index[-1], unit='s', tz='UTC').tz_convert('America/New_York')
         pnl += q * d * (xp / entry - 1)
         nq_pct += q * d * (fpx / row.e - 1)
-    pnl -= 2 * COST[(mode, sym)]
+    pnl -= cost + side_cost(last_exit)
     return pnl, nq_pct
 
 
 rows, trades = [], []
-for mode in (('RTH',) if PFX else ('RTH', 'EXT')):
+MODES = tuple(os.environ['MODES'].split(',')) if os.environ.get('MODES') else (('RTH',) if PFX else ('RTH', 'EXT'))
+for mode in MODES:
     for (setup, tp), g in TR.groupby(['setup', 'tp']):
         res = {'QQQ': [], 'TQQQ': []}; nqp = []
         for _, r in g.iterrows():

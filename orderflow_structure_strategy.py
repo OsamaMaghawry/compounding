@@ -42,6 +42,8 @@ TF = int(os.environ.get('TF', '5'))          # candle size in minutes
 # RTH_TRADES: structure and delta run from the 18:00 open (no reset), but trades only 9:30-15:30, flat 15:55
 RTH_TRADES = os.environ.get('RTH_TRADES') == '1'
 FLAT, LAST_ENTRY = (15 * 60 + 55, 15 * 60 + 30) if (MARKET_HOURS or RTH_TRADES) else (16 * 60 + 55, 16 * 60 + 30)
+# compare in minutes since 18:00 so evening bars (18:00-23:59) are not mistaken for 'after 16:30'
+SFLAT, SLAST = (FLAT - 18 * 60) % 1440, (LAST_ENTRY - 18 * 60) % 1440
 if 'nq_flow_1m_4days' not in DATA:
     # every Globex session in the file: session date = ET date of trading after 18:00 the day before
     sd = (df.ts + pd.Timedelta(hours=6)).dt.strftime('%Y-%m-%d')
@@ -66,6 +68,7 @@ def bars(session, tf=None):
     pc = b.c.shift().fillna(b.o)
     b['atr'] = pd.concat([b.h - b.l, (b.h - pc).abs(), (b.l - pc).abs()], axis=1).max(axis=1).rolling(14, min_periods=5).mean()
     b['hm'] = b.ts.dt.hour * 60 + b.ts.dt.minute
+    b['sm'] = (b.hm - 18 * 60) % 1440      # minutes since the 18:00 Globex open (evening bars sort first)
     return b
 
 
@@ -110,7 +113,7 @@ def signals(b, st, setup):
 
 def simulate(b, st, sig, tp, rth_only=False):
     o, h, l, c = b.o.values, b.h.values, b.l.values, b.c.values
-    atr, hm, n = b.atr.values, b.hm.values, len(b)
+    atr, hm, sm, n = b.atr.values, b.hm.values, b.sm.values, len(b)
     trades, pos = [], None
     for t in range(1, n):
         if pos:
@@ -137,7 +140,7 @@ def simulate(b, st, sig, tp, rth_only=False):
                     if (tp == 'DELTA' and dflip) or (tp == 'DYNAMIC' and dflip and any(pos['hit'])):
                         pos['fills'].append((t, pos['q'], c[t], 'close'))
                         pos['pnl'] += pos['q'] * d * (c[t] - pos['e']); pos['q'] = 0; pos['why'] = 'delta flip'
-                    elif hm[t] >= FLAT or t == n - 1:
+                    elif sm[t] >= SFLAT or t == n - 1:
                         pos['fills'].append((t, pos['q'], c[t], 'close'))
                         pos['pnl'] += pos['q'] * d * (c[t] - pos['e']); pos['q'] = 0; pos['why'] = 'session end'
             if pos['q'] <= 1e-9:
@@ -151,7 +154,7 @@ def simulate(b, st, sig, tp, rth_only=False):
             continue
         # new entry at this bar's open from the previous bar's signal
         d = sig[t - 1]
-        if d == 0 or np.isnan(atr[t - 1]) or hm[t] >= LAST_ENTRY: continue
+        if d == 0 or np.isnan(atr[t - 1]) or sm[t] >= SLAST: continue
         if rth_only and not (570 <= hm[t] <= 15 * 60 + 30): continue
         sl = st['pL'][t - 1] if d == 1 else st['pH'][t - 1]
         if np.isnan(sl): continue
