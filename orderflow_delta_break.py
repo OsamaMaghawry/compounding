@@ -67,10 +67,13 @@ def _hm(v, dflt):
 
 def simulate_dsb(b, st, flat_hm=None, last_hm=None):
     # DSB_LAST=10:30 -> no new trades after 10:30;  DSB_FLAT=10:30 -> everything closed at 10:30
-    flat_hm = flat_hm or _hm(os.environ.get('DSB_FLAT'), 15 * 60 + 55)
-    last_hm = last_hm or _hm(os.environ.get('DSB_LAST'), 15 * 60 + 30)
+    full = os.environ.get('MARKET_HOURS') != '1'      # full Globex session 18:00 -> 17:00: times compared as minutes since 18:00
+    flat_hm = flat_hm or _hm(os.environ.get('DSB_FLAT'), (16 if full else 15) * 60 + 55)
+    last_hm = last_hm or _hm(os.environ.get('DSB_LAST'), 16 * 60 + 45 if full else 15 * 60 + 30)
     o, h, l, c, cc = b.o.values, b.h.values, b.l.values, b.c.values, b.cc.values
     hm, n = b.hm.values, len(b)
+    if full:
+        hm = b.sm.values; flat_hm = (flat_hm - 18 * 60) % 1440; last_hm = (last_hm - 18 * 60) % 1440
     ptr, dtr, dH, dL = st['ptr'], st['dtr'], st['dH'], st['dL']
     vw = b.vwap.values if 'vwap' in b else c
     trades, pos = [], None
@@ -113,7 +116,10 @@ def simulate_dsb(b, st, flat_hm=None, last_hm=None):
     ma = pd.Series(cc).rolling(MA_N).mean().values if MA_N else None
     arm = None
     xt = np.nan; tstart = [0]; prevx = [np.nan]
+    reset_at = _hm(os.environ.get('DSB_DAYRESET'), None)          # e.g. 9:30: loss counter starts again for the NY session
+    if reset_at is not None and full: reset_at = (reset_at - 18 * 60) % 1440
     for t in range(1, n):
+        if reset_at is not None and hm[t - 1] < reset_at <= hm[t]: day.update(nloss=0, pnl=0.0)
         # extreme delta CLOSE since the current delta trend began (for DSB_REENTRY); prevx = extreme before bar t
         if dtr[t] != dtr[t - 1]: xt = np.nan; tstart[0] = t
         prevx[0] = xt

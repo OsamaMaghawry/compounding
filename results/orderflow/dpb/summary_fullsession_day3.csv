@@ -1,0 +1,7 @@
+version,trades,win,usd_34days,from_ny_trades,from_overnight,overnight_trades,worst_day,max_dd,unseen_oct12_15
+"NY only, no day stop",368,32%,869,869,0,0,-628,1277,-787
+"NY only, stop after 3 losses",150,35%,1885,1885,0,0,-304,1239,-374
+"Full session, no day stop",1344,31%,1710,131,1578,951,-1469,3096,-881
+"Full session, stop after 3 losses (counted from 18:00)",147,29%,703,0,703,147,-180,1017,217
+"Full session, 3 losses overnight + 3 more from 9:30",294,30%,2444,1748,696,148,-433,1746,-311
+"Full session, 2 losses overnight + 2 more from 9:30",200,31%,2632,2766,-134,93,-351,1395,-449
