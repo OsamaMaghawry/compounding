@@ -1,15 +1,20 @@
 """REJ: failure / rejection at a price level, confirmed by the delta trend.
 
 Levels (price), all known at the bar's close (no look-ahead):
-  vwap : session VWAP (from 9:30, same as the bars' vwap)
+  vwap : VWAP from the 18:00 Globex open, not reset at 9:30 (REJ_VWAP=session for the 9:30 VWAP)
   ma   : cluster of moving averages on continuous 2-min closes (EMA 9/21/50/100/200, SMA 50/200):
          the tightest group of >= MA_N of them inside MA_W points; level = their average
   vp   : volume profile of the PREVIOUS market-hours session (POC, VAH, VAL; 70% value area, 1-pt bins)
          and of tonight's overnight session 18:00-9:30 (POC)
   hl   : previous session high / low, overnight high / low
-ZONE: the number of levels within REJ_ZONE points of the tested level (itself included); REJ_CONF=2 trades only
+ZONE: the number of DIFFERENT level families (vwap, ma, profile, highs/lows, round, gex) within REJ_ZONE points of the tested level (itself included); REJ_CONF=2 trades only
       zones where at least 2 different levels stack up (e.g. VWAP + MA cluster), 3 = three or more.
-  gex  : not available: no historical options open interest (only today's snapshot), see the notes
+  gex  : QQQ gamma from DeltaMint (call wall, put wall, flip) converted to NQ; only Nov 24 - Dec 4 exist
+  dev  : developing profile of today's session (POC / VAH / VAL from 10:00)
+  or   : opening range 9:30-10:00 high/low, initial balance 9:30-10:30 high/low
+  band : VWAP +-1 and +-2 standard deviations
+  round: round 100s above / below price;  pc: previous session close
+  ma200: 200 SMA and 200 EMA on 2-min, 200 SMA on 5-min (continuous data)
 
 Rejection, SELL at resistance (mirror for BUY at support):
   test   : a 2-min bar that opened below the level (or the previous close was below it), reached it
@@ -20,10 +25,12 @@ Rejection, SELL at resistance (mirror for BUY at support):
            REJ_DELTA=div   -> at the test, delta's high stayed below its last swing high while price
                               reached the level (absorption), then delta trend not up
   entry  : next bar's open.  stop: 1 tick above the highest high since the test, min 4 / max 50 pts
-EXIT (REJ_EXIT): flip = delta trend turns UP (against);  2R / 3R = fixed target or the flip, whichever first;
+EXIT (REJ_EXIT): flip = delta trend turns UP (against);  1R / 1.5R / 2R / 3R (any number + R) = fixed target or the flip, whichever first;
                  trend0 = delta trend no longer down.   Always: stop, flat 15:55.
 KIND: each trade is tagged 'reversal' (price trend at the test pointed INTO the level, so the rejection turns it)
       or 'continuation'; REJ_KIND=reversal / continuation trades only that kind.
+REJ_PART=1: half off at 1R, stop to breakeven +1 pt, the rest runs to the delta flip / target.
+REJ_DELTA=any: delta trend OR divergence.
 Day stop: DSB_DAYSTOP losses (default 3).  Last entry 15:45.
 """
 import os
@@ -48,6 +55,9 @@ MA_ATR = float(os.environ.get('MA_ATR', '0'))         # >0: MA cluster width = t
 MA_N, MA_W = int(os.environ.get('MA_N', '3')), float(os.environ.get('MA_W', '10'))
 DAY_N = int(os.environ.get('DSB_DAYSTOP', '3'))
 FLAT, LAST = 15 * 60 + 55, 15 * 60 + 45
+VWAP_FROM = os.environ.get('REJ_VWAP', 'globex')     # globex: VWAP from 18:00 (continuous); session: reset at 9:30
+PART_R = float(os.environ.get('REJ_PART', '0'))       # >0: take half off at this many R, move the stop to breakeven (+BE_OFF)
+BE_OFF = float(os.environ.get('REJ_BE_OFF', '1'))
 
 # continuous 2-min closes over all data, for the moving averages (they need history before 9:30)
 _d = S.df.sort_values('time')
@@ -55,14 +65,19 @@ _c2 = _d.groupby(_d.time // 120).c.last()
 _mas = pd.DataFrame({f'e{n}': _c2.ewm(span=n, adjust=False).mean() for n in (9, 21, 50, 100, 200)})
 _mas['s50'], _mas['s200'] = _c2.rolling(50).mean(), _c2.rolling(200).mean()
 _mas.index = _mas.index * 120                         # bar start time (epoch s)
+# 200 MAs as their own levels: SMA/EMA 200 on 2-min, SMA 200 on 5-min (value of the last COMPLETED bar)
+_c5 = _d.groupby(_d.time // 300).c.last()
+_s5 = _c5.rolling(200).mean(); _s5.index = _s5.index * 300 + 300     # known from the 5-min bar's end
+_m200 = pd.DataFrame({'sma200': _mas.s200, 'ema200': _mas.e200})
 
 
-def ma_cluster(row):
+def ma_cluster(row, w=None):
+    w = MA_W if w is None or np.isnan(w) else w
     v = np.sort(row[~np.isnan(row)])
     best = None
     for i in range(len(v) - MA_N + 1):
         j = i + MA_N - 1
-        if v[j] - v[i] <= MA_W and (best is None or v[j] - v[i] < best[1] - best[0]):
+        if v[j] - v[i] <= w and (best is None or v[j] - v[i] < best[1] - best[0]):
             best = (v[i], v[j], v[i:j + 1].mean())
     return np.nan if best is None else best[2]
 
@@ -100,24 +115,117 @@ def day_levels(ses):
     return out
 
 
+_gex = None
+
+
+def gex_levels(ses):
+    """QQQ gamma (DeltaMint, computed ~7:00 ET from the open interest of 2-5 days before): call wall, put wall,
+    zero-gamma flip, converted to NQ with the NQ/QQQ ratio of the previous session's last hour"""
+    global _gex
+    if _gex is None:
+        import glob
+        g = pd.read_csv('results/orderflow/gex/qqq_gex_daily.csv').set_index('day')
+        q = pd.concat([pd.read_csv(f) for f in sorted(glob.glob('/home/user/market-data/intraday_1m/QQQ_1m_*.csv.gz'))])
+        q = q.drop_duplicates('Timestamp').set_index('Timestamp').Close
+        _gex = (g, q)
+    g, q = _gex
+    if ses not in g.index: return {}
+    m = S.df.set_index('time').c.to_frame().join(q.rename('qc'), how='inner')
+    m['ts'] = pd.to_datetime(m.index, unit='s', utc=True).tz_convert('America/New_York')
+    m = m[(m.ts < pd.Timestamp(ses, tz='America/New_York')) & (m.ts.dt.hour == 15)]
+    if not len(m): return {}
+    ratio = (m.c / m.qc).iloc[-60:].median(); r = g.loc[ses]
+    return {'gex_cw': r.call_wall * ratio, 'gex_pw': r.put_wall * ratio, 'gex_flip': r.flip * ratio}
+
+
+def intraday_levels(ses, b):
+    """levels that build up during the session; each value known at the PREVIOUS bar's close"""
+    n = len(b); out = {}
+    t0 = b.ts.iloc[0]; hm = b.hm.values
+    s1 = S.df[(S.df.ts >= t0) & (S.df.ts < t0 + pd.Timedelta(hours=6, minutes=30))]
+    if 'dev' in LEVELS:                                # developing profile of today's session
+        for k in ('poc', 'vah', 'val'): out['d' + k] = np.full(n, np.nan)
+        for t in range(15, n):                         # from 10:00 (15 x 2-min bars)
+            p = profile(s1[s1.ts < b.ts.iloc[t]])
+            for k in ('poc', 'vah', 'val'): out['d' + k][t] = p[k]
+    if 'or' in LEVELS:                                 # opening range 9:30-10:00 and initial balance 9:30-10:30
+        for nm, end in (('or', 600), ('ib', 630)):
+            w = b[hm < end]
+            out[nm + 'h'] = np.where(hm >= end, w.h.max(), np.nan); out[nm + 'l'] = np.where(hm >= end, w.l.min(), np.nan)
+    if 'band' in LEVELS:                               # VWAP +-1 / 2 standard deviations (volume weighted)
+        if 'vwsd' in b:
+            sd = b.vwsd.values
+        else:
+            tp = (b.h + b.l + b.c) / 3
+            var = (b.vol * tp ** 2).cumsum() / b.vol.cumsum().replace(0, np.nan) - b.vwap ** 2
+            sd = np.sqrt(var.clip(lower=0)).values
+        for m_ in (1, 2):
+            out[f'vw+{m_}'] = np.r_[np.nan, (b.vwap.values + m_ * sd)[:-1]]
+            out[f'vw-{m_}'] = np.r_[np.nan, (b.vwap.values - m_ * sd)[:-1]]
+    if 'round' in LEVELS:                              # round 100s just above and below the previous close
+        pc = np.r_[b.o.values[0], b.c.values[:-1]]
+        out['r100up'] = np.ceil(pc / 100) * 100; out['r100dn'] = np.floor(pc / 100) * 100
+    if 'pc' in LEVELS:                                 # previous session close (16:00)
+        p = S.df[(S.df.ts < t0) & (S.df.ts.dt.hour * 60 + S.df.ts.dt.minute < 960) & (S.df.ts.dt.hour * 60 + S.df.ts.dt.minute >= 570)]
+        if len(p) and (t0 - p.ts.iloc[-1]).days <= 4: out['pclose'] = np.full(n, p.c.iloc[-1])
+    if 'gex' in LEVELS:
+        for k, v in gex_levels(ses).items(): out[k] = np.full(n, float(v))
+    if 'ma200' in LEVELS:
+        tt = np.array([int(x.timestamp()) for x in b.ts])
+        m = _m200.reindex(tt - 120)
+        out['sma200_2m'], out['ema200_2m'] = m.sma200.values, m.ema200.values
+        out['sma200_5m'] = _s5.reindex(_s5.index.union(tt)).ffill().reindex(tt).values
+    return out
+
+
+def add_globex_vwap(ses, b):
+    """continuous VWAP from the 18:00 Globex open of this session (1-min data), with its volume-weighted variance;
+    value at each 2-min bar = as of that bar's close"""
+    t0 = pd.Timestamp(ses, tz='America/New_York') - pd.Timedelta(hours=6)
+    x = S.df[(S.df.ts >= t0) & (S.df.ts < b.ts.iloc[-1] + pd.Timedelta(minutes=S.TF))].sort_values('time')
+    v = (x.buy + x.sell).values; tp = ((x.h + x.l + x.c) / 3).values
+    cv = np.cumsum(v); vw = np.cumsum(v * tp) / np.where(cv > 0, cv, np.nan)
+    var = np.cumsum(v * tp ** 2) / np.where(cv > 0, cv, np.nan) - vw ** 2
+    end = np.array([int(t.timestamp()) for t in b.ts]) + 60 * S.TF - 60        # last 1-min bar inside each 2-min bar
+    j = np.searchsorted(x.time.values, end, side='right') - 1
+    b = b.copy(); b['vwap'] = np.where(j >= 0, vw[np.clip(j, 0, None)], np.nan)
+    b['vwsd'] = np.where(j >= 0, np.sqrt(np.clip(var[np.clip(j, 0, None)], 0, None)), np.nan)
+    return b
+
+
+def family(name):
+    """levels of one kind count once in a zone (VWAP and its bands are one element)"""
+    if name.startswith('vw'): return 'vwap'
+    if name == 'ma': return 'ma'
+    if '200' in name: return 'ma200'
+    if name.startswith('gex'): return 'gex'
+    if name.startswith('r100'): return 'round'
+    if name in ('ppoc', 'pvah', 'pval', 'onpoc', 'dpoc', 'dvah', 'dval'): return 'profile'
+    return 'highs/lows'                                # pdh pdl onh onl orh orl ibh ibl pclose
+
+
 def simulate(ses):
     b = S.bars(ses); st = S.state(b)
     if len(b) < 30: return [], b
     o, h, l, c, cc, ch, cl = (b[k].values for k in ('o', 'h', 'l', 'c', 'cc', 'ch', 'cl'))
     hm, n, dtr, dH, dL = b.hm.values, len(b), st['dtr'], st['dH'], st['dL']
     lv = {}                                            # level name -> array over bars
+    if VWAP_FROM == 'globex': b = add_globex_vwap(ses, b)          # VWAP + bands from the 18:00 open, not reset at 9:30
     if 'vwap' in LEVELS: lv['vwap'] = np.r_[np.nan, b.vwap.values[:-1]]      # VWAP known at the previous close
     if 'ma' in LEVELS:
         m = _mas.reindex(np.array([int(x.timestamp()) for x in b.ts]) - 120)                  # MAs of the previous 2-min bar
-        lv['ma'] = np.array([ma_cluster(r) for r in m.values])
+        aw = np.r_[np.nan, b.atr.values[:-1]] * MA_ATR if MA_ATR else np.full(n, np.nan)
+        lv['ma'] = np.array([ma_cluster(r, w) for r, w in zip(m.values, aw)])
     for k, v in day_levels(ses).items(): lv[k] = np.full(n, float(v))
+    lv.update(intraday_levels(ses, b))
     names = list(lv); L = np.array([lv[k] for k in names]) if names else np.zeros((0, n))
+    fam = [family(k) for k in names]
     tests = []                                         # active tests: dict(d, lvl, name, t, ext, div)
     trades, pos, nloss = [], None, 0
 
     def close(t, px, why):
         nonlocal pos, nloss
-        pnl = pos['d'] * (px - pos['e']) - COST; nloss += pnl < 0
+        pnl = pos['real'] + pos['q'] * pos['d'] * (px - pos['e']) - COST; nloss += pnl < 0
         trades.append(dict(session=ses, entry=b.ts[pos['i']], exit=b.ts[t], side=pos['d'], e=pos['e'], risk=pos['risk'],
                            pnl=pnl, R=pnl / pos['risk'], why=why, bars=t - pos['i'], level=pos['level'],
                            lvl=pos['lvl'], kind=pos['kind'], zone=pos['zone'], reason=pos['reason']))
@@ -128,6 +236,9 @@ def simulate(ses):
             d = pos['d']
             if (d == 1 and l[t] <= pos['stop']) or (d == -1 and h[t] >= pos['stop']):
                 close(t, pos['stop'] if (o[t] - pos['stop']) * d > 0 else o[t], 'stop'); continue
+            if pos['part'] is not None and pos['q'] == 1 and (h[t] >= pos['part'] if d == 1 else l[t] <= pos['part']):
+                pos['real'] = 0.5 * d * (pos['part'] - pos['e']); pos['q'] = 0.5          # half off, rest at breakeven
+                pos['stop'] = pos['e'] + d * BE_OFF
             if pos['tgt'] is not None and (h[t] >= pos['tgt'] if d == 1 else l[t] <= pos['tgt']):
                 close(t, pos['tgt'] if (pos['tgt'] - o[t]) * d > 0 else o[t], 'target'); continue
             if (EXIT == 'trend0' and dtr[t] != d) or (EXIT != 'trend0' and dtr[t] == -d):
@@ -147,7 +258,7 @@ def simulate(ses):
             elif (o[t] > v or prev > v) and l[t] <= v + TOL and c[t] > v:        # support held -> buy side
                 d, ext, dv = 1, l[t], not np.isnan(dL[t]) and cl[t] > dL[t]
             else: continue
-            near = int(np.sum(np.abs(L[:, t] - v) <= ZONE_W))                   # how many levels make this zone
+            near = len({fam[j] for j in np.nonzero(np.abs(L[:, t] - v) <= ZONE_W)[0]})   # how many DIFFERENT families make this zone
             tests = [x for x in tests if x['name'] != name] + [dict(d=d, lvl=v, name=name, t=t, ext=ext, div=dv,
                                                                     dtr0=dtr[t], near=near, ptr0=st['ptr'][t])]
         if pos or nloss >= DAY_N or t + 1 >= n or hm[t + 1] > LAST: continue
@@ -160,13 +271,15 @@ def simulate(ses):
             if DELTA == 'trend': ok = dtr[t] == d
             elif DELTA == 'turn': ok = dtr[t] == d and x['dtr0'] != d
             elif DELTA == 'div': ok = x['div'] and dtr[t] != -d and (c[t] - c[x['t']]) * d > 0
+            elif DELTA == 'any': ok = dtr[t] == d or (x['div'] and dtr[t] != -d and (c[t] - c[x['t']]) * d > 0)
             else: ok = False
             if not ok: continue
             e = o[t + 1]; stop = x['ext'] - d * TICK; risk = (e - stop) * d
             if risk > CAP or risk <= 0: continue
             risk = max(risk, MINR)
-            R = {'2R': 2, '3R': 3}.get(EXIT)
+            R = float(EXIT[:-1]) if EXIT.endswith('R') else None
             pos = dict(i=t + 1, d=d, e=e, stop=e - d * risk, risk=risk, tgt=e + d * R * risk if R else None,
+                       part=e + d * PART_R * risk if PART_R else None, q=1, real=0.0,
                        level=x['name'], lvl=x['lvl'], kind=kind, zone=x['near'], reason=f"{x['name']} {'held' if d == 1 else 'rejected'} "
                        f"{(t - x['t']) * S.TF} min before, {x['near']} level(s) there")
             tests = [y for y in tests if y is not x]

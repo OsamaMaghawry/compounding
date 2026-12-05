@@ -1,0 +1,8 @@
+session,entry,exit,side,e,risk,pnl,R,why,bars,level,lvl,kind,zone,reason
+2026-10-12,2026-10-12 11:48:00-04:00,2026-10-12 12:22:00-04:00,1,30947.75,11.0,-11.75,-1.0681818181818181,stop,17,vwap,30940.494197679654,continuation,1,"vwap held 0 min before, 1 level(s) there"
+2026-10-12,2026-10-12 12:32:00-04:00,2026-10-12 12:32:00-04:00,-1,30939.0,4.0,-4.75,-1.1875,stop,0,vwap,30942.175516586678,continuation,1,"vwap rejected 0 min before, 1 level(s) there"
+2026-10-12,2026-10-12 12:36:00-04:00,2026-10-12 12:40:00-04:00,-1,30938.25,5.0,-5.75,-1.15,stop,2,vwap,30942.116679022478,continuation,1,"vwap rejected 0 min before, 1 level(s) there"
+2026-10-13,2026-10-13 10:52:00-04:00,2026-10-13 11:24:00-04:00,-1,30724.25,18.75,39.0,2.08,delta trend against,16,vwap,30738.901338293927,continuation,1,"vwap rejected 0 min before, 1 level(s) there"
+2026-10-13,2026-10-13 12:14:00-04:00,2026-10-13 13:02:00-04:00,1,30733.75,9.0,-9.75,-1.0833333333333333,stop,24,vwap,30722.553795943466,continuation,1,"vwap held 4 min before, 1 level(s) there"
+2026-10-13,2026-10-13 13:22:00-04:00,2026-10-13 13:36:00-04:00,-1,30723.0,8.75,-9.5,-1.0857142857142856,stop,7,vwap,30729.267737181195,continuation,1,"vwap rejected 0 min before, 1 level(s) there"
+2026-10-15,2026-10-15 10:38:00-04:00,2026-10-15 12:24:00-04:00,1,29800.5,35.25,125.25,3.5531914893617023,delta trend against,53,vwap,29768.176101896166,continuation,1,"vwap held 0 min before, 1 level(s) there"

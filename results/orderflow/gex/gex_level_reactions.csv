@@ -1,0 +1,28 @@
+day,level,qqq,nq,dist_from_open,in_range,touches,reactions
+2026-11-24,call_wall,680.0,28015,1653,False,0,
+2026-11-24,put_wall,650.0,26779,418,False,0,
+2026-11-24,flip,666.07,27441,1080,False,0,
+2026-11-25,call_wall,680.0,28010,2601,False,0,
+2026-11-25,put_wall,640.0,26363,953,False,0,
+2026-11-25,flip,659.64,27172,1762,False,0,
+2026-11-26,call_wall,680.0,28002,1762,False,0,
+2026-11-26,put_wall,640.0,26355,115,False,0,
+2026-11-26,flip,649.05,26728,488,False,0,
+2026-11-27,call_wall,680.0,28002,1423,False,0,
+2026-11-27,put_wall,635.0,26149,-430,False,0,
+2026-11-27,flip,643.84,26513,-66,True,4,09:30 sup away 76 thru 287 PASSED; 10:36 res away 31 thru 104 PASSED; 10:52 sup away 69 thru 9 HELD; 11:11 sup away 125 thru 9 HELD
+2026-11-30,call_wall,680.0,28002,1006,False,0,
+2026-11-30,put_wall,650.0,26767,-229,False,0,
+2026-11-30,flip,651.1,26812,-184,False,0,
+2026-12-01,call_wall,680.0,27988,770,False,0,
+2026-12-01,put_wall,640.0,26341,-876,False,0,
+2026-12-01,flip,653.87,26912,-305,False,0,
+2026-12-02,call_wall,680.0,27983,601,False,0,
+2026-12-02,put_wall,680.0,27983,601,False,0,
+2026-12-02,flip,667.66,27475,93,True,5,09:48 res away 135 thru 78 PASSED; 12:32 res away 18 thru 66 PASSED; 13:01 sup away 54 thru 17 PASSED; 14:39 sup away 61 thru -1 HELD; 15:54 sup away 16 thru 68 PASSED
+2026-12-03,call_wall,680.0,27981,679,False,0,
+2026-12-03,put_wall,660.0,27158,-144,False,0,
+2026-12-03,flip,670.28,27581,279,True,5,10:31 res away 127 thru 94 PASSED; 10:54 res away 37 thru 188 PASSED; 13:40 sup away 57 thru 19 PASSED; 14:28 sup away 33 thru 38 PASSED; 15:49 sup away 86 thru 7 HELD
+2026-12-04,call_wall,715.0,29418,2242,False,0,
+2026-12-04,put_wall,660.0,27155,-21,True,2,09:30 sup away 151 thru 167 PASSED; 11:56 res away 118 thru 17 PASSED
+2026-12-04,flip,673.61,27715,539,False,0,
