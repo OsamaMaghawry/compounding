@@ -1,0 +1,6 @@
+strategy,CAGR,vol,excess_sharpe,max_dd,y2008,y2022
+COMBO 1 now: Alton 90% + sectors top 3 10% + MR 50%,12.58,13.2,0.862,-17.8,-0.0,-5.6
+Alton 90% + THEME v2 top 2 10% + MR 50%,12.29,12.7,0.87,-17.4,-1.5,-1.9
+Alton 90% + THEME v1 top 2 10% + MR 50%,12.19,12.9,0.854,-17.2,-2.5,-2.6
+Alton 90% + Momentum top 2 10% + MR 50%,13.11,13.6,0.872,-16.6,-0.6,2.6
+Alton 90% + SPY 10% + MR 50%,12.79,13.4,0.865,-17.7,-1.4,-5.2

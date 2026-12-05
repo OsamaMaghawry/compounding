@@ -1,0 +1,54 @@
+industry,in,out,why,industry_pct,market_pct
+Drugs,1990-12-31,1992-04-30,EXIT (theme broken),39,35
+Beer,1990-12-31,1993-04-30,EXIT (theme broken),54,49
+Txtls,1992-04-30,1993-07-30,EXIT (theme broken),5,14
+Guns,1993-07-30,1994-09-30,EXIT (theme broken),5,6
+Steel,1994-09-30,1995-04-28,EXIT (theme broken),-9,11
+Chips,1993-04-30,1996-01-31,EXIT (theme broken),101,53
+MedEq,1996-01-31,1996-08-30,EXIT (theme broken),-8,5
+Softw,1995-04-28,1997-03-31,EXIT (theme broken),46,48
+Beer,1996-08-30,1997-08-29,EXIT (theme broken),18,37
+Soda,1997-03-31,1998-07-31,EXIT (theme broken),61,48
+Fin,1997-08-29,1998-08-31,EXIT (crash),9,3
+Drugs,1998-10-30,1999-05-28,EXIT (theme broken),5,21
+Rtail,1998-07-31,1999-08-31,EXIT (theme broken),16,18
+Hardw,1999-05-28,2000-05-31,EXIT (crash),70,11
+Chips,1999-08-31,2000-09-29,EXIT (crash),30,15
+Hardw,2000-05-31,2000-11-30,EXIT (crash),-15,-8
+Steel,2000-09-29,2000-11-30,EXIT (crash),-26,-12
+Whlsl,2000-12-29,2001-11-30,EXIT (crash),-27,-13
+Hlth,2001-01-31,2002-10-31,EXIT (crash),0,-32
+Guns,2001-11-30,2002-11-29,EXIT (crash),12,-14
+Soda,2002-11-29,2003-06-30,EXIT (theme broken),-21,6
+Gold,2003-01-31,2004-04-30,EXIT (crash),33,34
+MedEq,2003-06-30,2005-10-31,EXIT (theme broken),33,32
+Coal,2005-10-31,2006-07-31,EXIT (crash),11,7
+Steel,2006-07-31,2008-08-29,EXIT (crash),31,7
+Coal,2008-08-29,2008-09-30,EXIT (crash),-38,-9
+Smoke,2004-04-30,2008-11-28,EXIT (crash),68,-10
+Guns,2008-09-30,2008-11-28,EXIT (crash),-28,-24
+Rtail,2009-05-29,2010-06-30,EXIT (theme broken),13,16
+Meals,2009-05-29,2012-08-31,EXIT (theme broken),95,64
+Soda,2010-07-30,2012-12-31,EXIT (theme broken),61,36
+Hardw,2012-08-31,2013-03-28,EXIT (theme broken),-18,14
+Hlth,2013-03-28,2015-10-30,EXIT (theme broken),37,38
+Txtls,2012-12-31,2016-03-31,EXIT (theme broken),134,52
+Meals,2015-10-30,2016-10-31,EXIT (theme broken),-2,5
+Gold,2016-10-31,2017-05-31,EXIT (theme broken),-9,15
+Smoke,2016-03-31,2017-09-29,EXIT (theme broken),17,28
+Chips,2017-05-31,2018-11-30,EXIT (theme broken),19,18
+Aero,2017-09-29,2019-05-31,EXIT (theme broken),20,13
+LabEq,2019-05-31,2020-02-28,EXIT (theme broken),7,9
+Gold,2020-05-29,2021-02-26,EXIT (theme broken),0,33
+Rtail,2018-11-30,2022-01-31,EXIT (theme broken),74,72
+Autos,2021-02-26,2022-02-28,EXIT (crash),21,11
+Fin,2022-01-31,2022-08-31,EXIT (theme broken),-14,-12
+Coal,2022-02-28,2023-04-28,EXIT (theme broken),38,-5
+Oil,2022-08-31,2023-05-31,EXIT (theme broken),-4,6
+Meals,2023-04-28,2023-10-31,EXIT (theme broken),-8,1
+Cnstr,2023-05-31,2024-12-31,EXIT (theme broken),63,44
+BldMt,2023-12-29,2025-02-28,EXIT (theme broken),17,26
+Fin,2025-02-28,2026-02-27,EXIT (theme broken),10,18
+Gold,2026-02-27,2026-06-30,EXIT (crash),-30,9
+Chips,2024-12-31,open,,77,32
+Mach,2026-06-30,open,,-21,2
