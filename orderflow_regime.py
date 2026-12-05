@@ -8,15 +8,15 @@ ALTON regime for a session = Alton's direction known BEFORE it opens: the last d
 VIX = previous trading day's VIX close.  Calm market = VIX under 17 or under 20 (both shown, not tuned):
   VIXLONG : calm -> longs only        VIXOFF : calm -> no trading        VIXREG : calm -> only with Alton"""
 import os
-os.environ['FLOW_DATA'] = 'results/orderflow/nq_flow_1m_ext.csv.gz'
+os.environ.setdefault('FLOW_DATA', 'results/orderflow/nq_flow_1m_ext.csv.gz')
 SEP = ['2026-09-08', '2026-09-09', '2026-09-10', '2026-09-11', '2026-09-18', '2026-09-21', '2026-09-22', '2026-09-23', '2026-09-24',
        '2026-09-25', '2026-09-28', '2026-09-29', '2026-09-30', '2026-10-01']
 exec(open('orderflow_v2.py').read().rsplit("if __name__", 1)[0])
-DAYS = SEP + [d for d in DAYS if d > '2026-10-01']
+if not os.environ.get('OOS_DAYS'): DAYS = SEP + [d for d in DAYS if d > '2026-10-01']
 
 a = pd.read_csv('results/orderflow/rejection/alton_regime_2026.csv')
 a['dir'] = np.where(a.conf >= .65, np.where(a.sig == 'BUY', 1, -1), np.nan); a['dir'] = a.dir.ffill()
-REG = {s: int(a[a.d < s].dir.iloc[-1]) for s in DAYS}
+REG = {s: int(a[a.d < s].dir.dropna().iloc[-1]) if a[a.d < s].dir.notna().any() else 0 for s in DAYS}
 v = pd.read_csv('results/orderflow/rejection/vix_2026.csv')
 VIX = {s: float(v[v.date < s].close.iloc[-1]) for s in DAYS}
 

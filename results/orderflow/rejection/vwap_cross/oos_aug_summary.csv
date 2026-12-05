@@ -1,0 +1,10 @@
+model,book,trades,win,usd,nq_usd,avg_R,max_dd,worst_day,best_day,green_days
+frozen model,NY,28,39%,16,155,-0.04,817,-463,866,5/13
+frozen model,overnight,5,40%,198,1982,0.23,492,-261,356,2/4
+frozen model,both,33,39%,214,2138,0.0,817,-463,866,6/13
+recommended (old exits),NY,26,35%,-359,-3594,-0.13,969,-535,866,5/13
+recommended (old exits),overnight,0,-,0,0,0.0,0,0,0,0/0
+recommended (old exits),both,26,35%,-359,-3594,-0.13,969,-535,866,5/13
+FINAL (new exits),NY,25,24%,-1285,-12851,-0.32,1316,-535,523,4/13
+FINAL (new exits),overnight,0,-,0,0,0.0,0,0,0,0/0
+FINAL (new exits),both,25,24%,-1285,-12851,-0.32,1316,-535,523,4/13
