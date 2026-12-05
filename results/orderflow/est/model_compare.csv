@@ -1,0 +1,9 @@
+window,source,trades,same_trades_as_real,usd,win,day_pnl_corr_with_real
+2h,real,49,49,3296,0.43,1.0
+2h,sign,58,7,874,0.36,0.57
+2h,clv,51,7,760,0.31,0.22
+2h,tick,56,7,725,0.38,0.09
+all,real,165,165,3296,0.33,1.0
+all,sign,189,48,476,0.31,0.67
+all,clv,175,43,-1496,0.26,0.26
+all,tick,197,52,-842,0.31,0.4
