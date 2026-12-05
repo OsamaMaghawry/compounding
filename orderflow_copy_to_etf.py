@@ -21,7 +21,10 @@ SRC = ('structure_strategy', 'nov3d_structure_strategy', 'nov5_9_structure_strat
       tuple(f'{PFX}{p}_structure_strategy' for p in ('sep', 'nov3d', 'nov5_9'))
 if os.environ.get('BATCHES'):
     SRC = tuple(f'{PFX}{p}_structure_strategy' for p in os.environ['BATCHES'].split(','))
-TR = pd.concat([pd.read_csv(f'results/orderflow/{f}_trades.csv') for f in SRC], ignore_index=True)
+def _read(f):
+    try: return pd.read_csv(f'results/orderflow/{f}_trades.csv')
+    except pd.errors.EmptyDataError: return None        # no trades in that batch
+TR = pd.concat([x for x in map(_read, SRC) if x is not None], ignore_index=True)
 TR = TR[TR.hours == os.environ.get('HOURS', 'GLOBEX')]          # the RTH filter is applied below on the ETF side
 import glob
 nq = pd.concat([pd.read_csv(f) for f in ['results/orderflow/nq_flow_1m_4days.csv'] +

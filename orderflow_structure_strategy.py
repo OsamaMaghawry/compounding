@@ -41,6 +41,9 @@ MARKET_HOURS = os.environ.get('MARKET_HOURS') == '1'
 TF = int(os.environ.get('TF', '5'))          # candle size in minutes
 # RTH_TRADES: structure and delta run from the 18:00 open (no reset), but trades only 9:30-15:30, flat 15:55
 RTH_TRADES = os.environ.get('RTH_TRADES') == '1'
+# MAX_RISK_PTS: skip a trade if entry-to-stop is more than this many NQ points
+# (25 pts = $50 per MNQ / $500 per NQ; 50 pts = $100 / $1,000).  Unset = old 3 x ATR(14) rule.
+MAXR = float(os.environ.get('MAX_RISK_PTS', '0'))
 FLAT, LAST_ENTRY = (15 * 60 + 55, 15 * 60 + 30) if (MARKET_HOURS or RTH_TRADES) else (16 * 60 + 55, 16 * 60 + 30)
 # compare in minutes since 18:00 so evening bars (18:00-23:59) are not mistaken for 'after 16:30'
 SFLAT, SLAST = (FLAT - 18 * 60) % 1440, (LAST_ENTRY - 18 * 60) % 1440
@@ -160,7 +163,7 @@ def simulate(b, st, sig, tp, rth_only=False):
         if np.isnan(sl): continue
         stop = sl - TICK if d == 1 else sl + TICK
         e = o[t]; risk = (e - stop) * d
-        if risk < 2 or risk > 3 * atr[t - 1]: continue
+        if risk < 2 or (risk > MAXR if MAXR else risk > 3 * atr[t - 1]): continue
         a = atr[t - 1]
         if tp == '2R': tg = [(e + d * 2 * risk, 1.0)]
         elif tp in ('1R+TRAIL', 'DYNAMIC'): tg = [(e + d * risk, 0.5)]

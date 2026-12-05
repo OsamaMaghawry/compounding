@@ -1,0 +1,46 @@
+ hours      setup       tp  trades    pts  win  avgR   pf  maxDD  11-18  11-19  11-20  11-23  11-24
+GLOBEX   PULLBACK       2R      14 -104.0 0.29 -0.79 0.54 -199.8  -48.8  -67.2      0  -68.0   80.0
+GLOBEX   PULLBACK    TRAIL      13 -139.2 0.23 -0.81 0.38 -209.2  -58.2  -67.2      0  -32.5   18.8
+GLOBEX   PULLBACK 1R+TRAIL      14  -61.1 0.57 -0.57 0.59 -115.0    5.6  -31.2      0  -54.4   18.9
+GLOBEX   PULLBACK      ATR      14  -40.7 0.50 -0.54 0.73 -121.9    8.2  -38.2      0  -46.3   35.6
+GLOBEX   PULLBACK    SWING      14  -65.1 0.43 -0.51 0.64 -149.1  -13.2  -39.9      0  -35.9   23.9
+GLOBEX   PULLBACK    DELTA      12  -28.2 0.25 -0.16 0.86 -151.0   12.8  -67.2      0   -3.2   29.5
+GLOBEX   PULLBACK  DYNAMIC      14  -46.5 0.57 -0.45 0.69 -115.0    5.6  -31.2      0  -39.8   18.9
+GLOBEX DELTA_LEAD       2R       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+GLOBEX DELTA_LEAD    TRAIL       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+GLOBEX DELTA_LEAD 1R+TRAIL       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+GLOBEX DELTA_LEAD      ATR       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+GLOBEX DELTA_LEAD    SWING       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+GLOBEX DELTA_LEAD    DELTA       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+GLOBEX DELTA_LEAD  DYNAMIC       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+   RTH   PULLBACK       2R       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+   RTH   PULLBACK    TRAIL       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+   RTH   PULLBACK 1R+TRAIL       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+   RTH   PULLBACK      ATR       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+   RTH   PULLBACK    SWING       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+   RTH   PULLBACK    DELTA       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+   RTH   PULLBACK  DYNAMIC       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+   RTH DELTA_LEAD       2R       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+   RTH DELTA_LEAD    TRAIL       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+   RTH DELTA_LEAD 1R+TRAIL       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+   RTH DELTA_LEAD      ATR       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+   RTH DELTA_LEAD    SWING       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+   RTH DELTA_LEAD    DELTA       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+   RTH DELTA_LEAD  DYNAMIC       0    0.0  NaN   NaN  NaN    0.0    0.0    0.0      0    0.0    0.0
+
+Price-only baseline (PULLBACK without the delta condition):
+ hours       tp  trades    pts  win  avgR   pf  maxDD
+GLOBEX       2R      18 -106.5 0.28 -0.57 0.61 -186.5
+GLOBEX    TRAIL      16 -206.8 0.19 -1.00 0.20 -225.5
+GLOBEX 1R+TRAIL      17  -72.9 0.59 -0.52 0.55  -94.9
+GLOBEX      ATR      18  -99.1 0.50 -0.76 0.56 -145.5
+GLOBEX    SWING      18 -124.5 0.44 -0.77 0.51 -154.1
+GLOBEX    DELTA      16 -232.5 0.19 -1.06 0.15 -232.8
+GLOBEX  DYNAMIC      17  -72.9 0.59 -0.52 0.55  -94.9
+   RTH       2R       0    0.0  NaN   NaN  NaN    0.0
+   RTH    TRAIL       0    0.0  NaN   NaN  NaN    0.0
+   RTH 1R+TRAIL       0    0.0  NaN   NaN  NaN    0.0
+   RTH      ATR       0    0.0  NaN   NaN  NaN    0.0
+   RTH    SWING       0    0.0  NaN   NaN  NaN    0.0
+   RTH    DELTA       0    0.0  NaN   NaN  NaN    0.0
+   RTH  DYNAMIC       0    0.0  NaN   NaN  NaN    0.0

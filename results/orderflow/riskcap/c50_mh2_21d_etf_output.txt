@@ -1,0 +1,17 @@
+hours      setup       tp  trades  NQ_pct  QQQ_pct  TQQQ_pct  QQQ_win  TQQQ_win
+  RTH DELTA_LEAD 1R+TRAIL      10    0.22    -0.01      0.28     0.60      0.60
+  RTH DELTA_LEAD       2R       8    0.82     0.80      2.60     0.62      0.62
+  RTH DELTA_LEAD      ATR      10    0.01    -0.24     -0.39     0.60      0.60
+  RTH DELTA_LEAD    DELTA      10    0.97     0.75      2.59     0.40      0.40
+  RTH DELTA_LEAD  DYNAMIC      10    0.23    -0.01      0.30     0.60      0.60
+  RTH DELTA_LEAD    SWING      10    0.22    -0.01      0.28     0.60      0.60
+  RTH DELTA_LEAD    TRAIL      10   -0.02    -0.14     -0.07     0.30      0.30
+  RTH   PULLBACK 1R+TRAIL      42    0.86     0.40      2.58     0.60      0.60
+  RTH   PULLBACK       2R      44    2.54     1.78      6.88     0.52      0.52
+  RTH   PULLBACK      ATR      45    0.64    -0.21      0.78     0.56      0.58
+  RTH   PULLBACK    DELTA      37    1.64     0.62      3.10     0.35      0.41
+  RTH   PULLBACK  DYNAMIC      44    0.50     0.03      1.52     0.59      0.59
+  RTH   PULLBACK    SWING      42    1.05     0.33      2.28     0.55      0.55
+  RTH   PULLBACK    TRAIL      36    0.69    -0.01      1.32     0.31      0.31
+
+correlation of per-trade % (NQ vs QQQ): 0.985  TQQQ/QQQ ratio: 2.95

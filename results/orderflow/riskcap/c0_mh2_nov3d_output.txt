@@ -1,0 +1,46 @@
+ hours      setup       tp  trades    pts  win  avgR   pf  maxDD  11-02  11-03  11-04
+GLOBEX   PULLBACK       2R      12   -6.5 0.50  0.43 0.99 -314.8  278.5   29.8 -314.8
+GLOBEX   PULLBACK    TRAIL       8   11.5 0.38  0.85 1.03 -324.8  336.2   -6.2 -318.5
+GLOBEX   PULLBACK 1R+TRAIL      10 -176.1 0.50  0.24 0.59 -385.2  209.1  -38.2 -347.0
+GLOBEX   PULLBACK      ATR      10 -233.3 0.50  0.09 0.46 -369.5  136.2  -35.8 -333.7
+GLOBEX   PULLBACK    SWING      10 -179.4 0.50  0.23 0.59 -388.5  209.1  -38.2 -350.2
+GLOBEX   PULLBACK    DELTA       8  198.0 0.38  0.67 1.62 -270.0  468.0  -27.0 -243.0
+GLOBEX   PULLBACK  DYNAMIC      11 -179.2 0.55  0.04 0.59 -385.2  206.0  -38.2 -347.0
+GLOBEX DELTA_LEAD       2R       4   65.8 0.50  0.49 1.51  -68.8   80.2    0.0  -14.5
+GLOBEX DELTA_LEAD    TRAIL       4    8.0 0.50  0.19 1.07  -59.0   61.8    0.0  -53.8
+GLOBEX DELTA_LEAD 1R+TRAIL       4  -17.2 0.50  0.07 0.86  -68.8   50.8    0.0  -68.0
+GLOBEX DELTA_LEAD      ATR       4  -11.2 0.75 -0.04 0.81  -59.0   11.5    0.0  -22.7
+GLOBEX DELTA_LEAD    SWING       4  -17.2 0.50  0.07 0.86  -68.8   50.8    0.0  -68.0
+GLOBEX DELTA_LEAD    DELTA       4  288.8 0.50  1.88 4.04  -59.0  325.5    0.0  -36.8
+GLOBEX DELTA_LEAD  DYNAMIC       4  -19.8 0.50  0.06 0.85  -70.5   50.8    0.0  -70.5
+   RTH   PULLBACK       2R      12   -6.5 0.50  0.43 0.99 -314.8  278.5   29.8 -314.8
+   RTH   PULLBACK    TRAIL       8   11.5 0.38  0.85 1.03 -324.8  336.2   -6.2 -318.5
+   RTH   PULLBACK 1R+TRAIL      10 -176.1 0.50  0.24 0.59 -385.2  209.1  -38.2 -347.0
+   RTH   PULLBACK      ATR      10 -233.3 0.50  0.09 0.46 -369.5  136.2  -35.8 -333.7
+   RTH   PULLBACK    SWING      10 -179.4 0.50  0.23 0.59 -388.5  209.1  -38.2 -350.2
+   RTH   PULLBACK    DELTA       8  198.0 0.38  0.67 1.62 -270.0  468.0  -27.0 -243.0
+   RTH   PULLBACK  DYNAMIC      11 -179.2 0.55  0.04 0.59 -385.2  206.0  -38.2 -347.0
+   RTH DELTA_LEAD       2R       4   65.8 0.50  0.49 1.51  -68.8   80.2    0.0  -14.5
+   RTH DELTA_LEAD    TRAIL       4    8.0 0.50  0.19 1.07  -59.0   61.8    0.0  -53.8
+   RTH DELTA_LEAD 1R+TRAIL       4  -17.2 0.50  0.07 0.86  -68.8   50.8    0.0  -68.0
+   RTH DELTA_LEAD      ATR       4  -11.2 0.75 -0.04 0.81  -59.0   11.5    0.0  -22.7
+   RTH DELTA_LEAD    SWING       4  -17.2 0.50  0.07 0.86  -68.8   50.8    0.0  -68.0
+   RTH DELTA_LEAD    DELTA       4  288.8 0.50  1.88 4.04  -59.0  325.5    0.0  -36.8
+   RTH DELTA_LEAD  DYNAMIC       4  -19.8 0.50  0.06 0.85  -70.5   50.8    0.0  -70.5
+
+Price-only baseline (PULLBACK without the delta condition):
+ hours       tp  trades    pts  win  avgR   pf  maxDD
+GLOBEX       2R      16 -251.2 0.38  0.05 0.66 -556.5
+GLOBEX    TRAIL      14 -255.0 0.29  0.17 0.61 -510.0
+GLOBEX 1R+TRAIL      15 -518.6 0.33 -0.19 0.32 -655.1
+GLOBEX      ATR      17 -198.2 0.53 -0.08 0.58 -296.8
+GLOBEX    SWING      15 -511.9 0.33 -0.17 0.33 -645.1
+GLOBEX    DELTA      14 -233.2 0.29  0.21 0.65 -495.0
+GLOBEX  DYNAMIC      15 -518.6 0.33 -0.19 0.32 -655.1
+   RTH       2R      16 -251.2 0.38  0.05 0.66 -556.5
+   RTH    TRAIL      14 -255.0 0.29  0.17 0.61 -510.0
+   RTH 1R+TRAIL      15 -518.6 0.33 -0.19 0.32 -655.1
+   RTH      ATR      17 -198.2 0.53 -0.08 0.58 -296.8
+   RTH    SWING      15 -511.9 0.33 -0.17 0.33 -645.1
+   RTH    DELTA      14 -233.2 0.29  0.21 0.65 -495.0
+   RTH  DYNAMIC      15 -518.6 0.33 -0.19 0.32 -655.1
