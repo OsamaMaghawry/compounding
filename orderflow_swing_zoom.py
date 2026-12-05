@@ -7,30 +7,7 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 plt.rcParams['text.parse_math'] = False
 os.environ.setdefault('ONLY', sys.argv[1])
 import orderflow_structure_strategy as S
-from orderflow_structure import zigzag, structure, MIN
-
-def zigzag_traced(o, h, l, c, nmin=MIN):
-    up = c > o; dn = c < o; sw, d, ext, cnt = [], 0, 0, 0; marks = []        # marks: (bar, number, leg)
-    counted = []
-    for t in range(1, len(h)):
-        if d == 0:
-            d = 1 if up[t] else -1 if dn[t] else 0; ext = t; cnt = 0; counted = []; continue
-        if d == 1:
-            if h[t] >= h[ext]: ext, cnt, counted = t, int(dn[t]), ([t] if dn[t] else [])
-            elif dn[t]: cnt += 1; counted.append(t)
-        else:
-            if l[t] <= l[ext]: ext, cnt, counted = t, int(up[t]), ([t] if up[t] else [])
-            elif up[t]: cnt += 1; counted.append(t)
-        while cnt >= nmin and t > ext:
-            marks += [(k, n + 1, d) for n, k in enumerate(counted[:nmin])]
-            if d == 1:
-                sw.append((ext, t, h[ext], 'H')); d = -1
-                ext = ext + 1 + int(np.argmin(l[ext + 1:t + 1])); counted = [k for k in range(ext, t + 1) if up[k]]
-            else:
-                sw.append((ext, t, l[ext], 'L')); d = 1
-                ext = ext + 1 + int(np.argmax(h[ext + 1:t + 1])); counted = [k for k in range(ext, t + 1) if dn[k]]
-            cnt = len(counted)
-    return sw, marks
+from orderflow_structure import zigzag, structure, MIN, zigzag_traced
 
 ses, t0, t1 = sys.argv[1:4]; series = sys.argv[4] if len(sys.argv) > 4 else 'price'
 b = S.bars(ses)

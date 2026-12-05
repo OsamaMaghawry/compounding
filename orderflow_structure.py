@@ -52,6 +52,30 @@ def zigzag(o, h, l, c, nmin=MIN):
     return sw
 
 
+def zigzag_traced(o, h, l, c, nmin=MIN):
+    up = c > o; dn = c < o; sw, d, ext, cnt = [], 0, 0, 0; marks = []        # marks: (bar, number, leg)
+    counted = []
+    for t in range(1, len(h)):
+        if d == 0:
+            d = 1 if up[t] else -1 if dn[t] else 0; ext = t; cnt = 0; counted = []; continue
+        if d == 1:
+            if h[t] >= h[ext]: ext, cnt, counted = t, int(dn[t]), ([t] if dn[t] else [])
+            elif dn[t]: cnt += 1; counted.append(t)
+        else:
+            if l[t] <= l[ext]: ext, cnt, counted = t, int(up[t]), ([t] if up[t] else [])
+            elif up[t]: cnt += 1; counted.append(t)
+        while cnt >= nmin and t > ext:
+            marks += [(k, n + 1, d) for n, k in enumerate(counted[:nmin])]
+            if d == 1:
+                sw.append((ext, t, h[ext], 'H')); d = -1
+                ext = ext + 1 + int(np.argmin(l[ext + 1:t + 1])); counted = [k for k in range(ext, t + 1) if up[k]]
+            else:
+                sw.append((ext, t, l[ext], 'L')); d = 1
+                ext = ext + 1 + int(np.argmax(h[ext + 1:t + 1])); counted = [k for k in range(ext, t + 1) if dn[k]]
+            cnt = len(counted)
+    return sw, marks
+
+
 def structure(h, l, c, o=None):
     """Labels each swing HH/LH/HL/LL and returns per-bar trend (+1/-1/0)."""
     if o is None: o = np.r_[c[0], c[:-1]]       # no open given: use previous close

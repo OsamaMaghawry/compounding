@@ -1,0 +1,234 @@
+<title>Swing Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a review sheet a trader marks up
+   IDEA a chart-checking desk: the program's marks on the chart, the reviewer's verdicts beside it
+   PICTURE the 2-min price + delta chart of one session, every swing numbered, trend shaded
+   COLOUR white ground, near-black ink, deep teal accent, green/red candles, amber for "check this"
+   TYPE Libre Caslon Text title + Inter
+   LAYOUT title and day tabs across the top; chart wide (scrolls sideways); detail + flags panel at right, below on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6eaeb);--mute:light-dark(#5b6168,#9aa4a8);--rule:light-dark(#e3e6e8,#243034);--panel:light-dark(#f6f8f8,#121c1f);--acc:light-dark(#0b5d63,#4fb3ba);--up:light-dark(#1a8f6b,#36b48b);--dn:light-dark(#cf3f3f,#e46a6a);--upf:light-dark(rgba(26,143,107,.09),rgba(54,180,139,.12));--dnf:light-dark(rgba(207,63,63,.08),rgba(228,106,106,.11));--chk:light-dark(#c77700,#f0a531);--zz:light-dark(#1f5fbf,#79a6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:20px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(30px,4vw,44px)/1.05 'Libre Caslon Text',Georgia,serif;letter-spacing:-.02em;margin:0 0 6px}
+.lede{color:var(--mute);max-width:78ch;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tabs button{font:500 14px Inter,sans-serif;padding:8px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer;min-height:40px}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs .n{font-size:12px;opacity:.8;margin-left:4px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.chartwrap{border:1px solid var(--rule);border-radius:10px;overflow-x:auto;background:var(--bg)}
+.chartwrap svg{display:block}
+svg text{font:11px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.hit{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:13px;margin:10px 2px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+aside{position:sticky;top:12px;display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px}
+.card h2{font:600 15px Inter,sans-serif;margin:0 0 8px}
+.why{margin:0 0 10px}
+.opts{display:grid;gap:6px;margin:8px 0}
+.opts label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+textarea{width:100%;font:15px Inter,sans-serif;padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:64px}
+.btn{font:600 14px Inter,sans-serif;padding:9px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer;min-height:40px}
+.btn.ghost{background:transparent;color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.list{display:grid;gap:6px;max-height:320px;overflow:auto}
+.item{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;padding:8px;border-radius:8px;background:var(--bg);border:1px solid var(--rule);font-size:13px;cursor:pointer}
+.item b{font-weight:600}
+.item .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:16px;line-height:1;padding:2px 4px}
+.tag{display:inline-block;font-size:12px;padding:1px 6px;border-radius:5px;background:color-mix(in srgb,var(--chk) 18%,transparent);color:var(--ink)}
+.ok{background:color-mix(in srgb,var(--up) 18%,transparent)}
+.muted{color:var(--mute);font-size:13px}
+.status{font-size:13px;color:var(--mute);min-height:1.4em}
+</style>
+
+<div class="band">
+  <h1>Swing review</h1>
+  <p class="lede">The program's swings and trends on 8 different sessions (2-min candles, 9:30–16:00, delta from 9:30, 3-candle swings). Click any numbered swing, any trend change (▼ marks on top), or any candle where a swing is missing, and tell me if it is right or wrong. Amber rings are spots the program itself is unsure about.</p>
+  <div class="tabs" id="tabs"></div>
+</div>
+<div class="band" style="padding-top:0">
+  <div class="grid">
+    <div>
+      <div class="chartwrap" id="wrap"><p class="muted" style="padding:16px" id="loading">Loading the sessions…</p></div>
+      <div class="legend">
+        <span><i style="background:var(--upf);border:1px solid var(--up)"></i>trend up</span>
+        <span><i style="background:var(--dnf);border:1px solid var(--dn)"></i>trend down</span>
+        <span><i style="background:none;border:2px solid var(--zz)"></i>swing line, numbered</span>
+        <span><i style="background:none;border:2px solid var(--chk);border-radius:50%"></i>check this</span>
+        <span>1-2-3 under/over candles = the candles that confirmed the selected swing</span>
+      </div>
+    </div>
+    <aside>
+      <div class="card" id="detail"><h2>Pick something on the chart</h2><p class="why muted">Click a swing number, a ▼ trend-change mark, or a candle.</p></div>
+      <div class="card"><h2>Spots the program flags for checking</h2><div class="list" id="auto"></div></div>
+      <div class="card"><h2>Your verdicts <span class="muted" id="count"></span></h2><div class="list" id="flags"><p class="muted">None yet on this day.</p></div><p class="status" id="dbstatus"></p></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hhmm = m => `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+const fmt = (v, s) => s === 'price' ? Number(v).toLocaleString('en-US', {maximumFractionDigits: 2}) : Math.round(v).toLocaleString('en-US');
+let DAYS = [], cur = 0, sel = null, FLAGS = {}, db = null;
+const BW = 8, LM = 8, RM = 60, PH = 430, DH = 230, TOP = 26, GAP = 34;
+
+const OPTS = {
+  swing: ['Correct', 'Not a real swing', 'Wrong label (HH/HL/LH/LL)', 'Should be confirmed earlier', 'Should be confirmed later', 'Other'],
+  flip: ['Correct', 'Trend should NOT change here', 'Changed too early', 'Changed too late', 'Other'],
+  bar: ['Missing swing HIGH here', 'Missing swing LOW here', 'Trend should change here', 'Other']
+};
+
+function panelSvg(d, s, y0, H) {
+  const S = d.series[s], n = d.hm.length;
+  const lo = Math.min(...S.l), hi = Math.max(...S.h), pad = (hi - lo) * 0.08;
+  const Y = v => y0 + (hi + pad - v) / (hi - lo + 2 * pad) * H, X = i => LM + i * BW + BW / 2;
+  let g = '';
+  for (let i = 0; i < n; i++) {                                 // trend shading
+    const t = S.trend[i]; if (!t) continue;
+    g += `<rect x="${X(i) - BW / 2}" y="${y0}" width="${BW}" height="${H}" fill="var(${t > 0 ? '--upf' : '--dnf'})"/>`;
+  }
+  for (let k = 0; k < 5; k++) {                                  // grid + axis
+    const v = lo + (hi - lo) * k / 4, y = Y(v);
+    g += `<line x1="${LM}" x2="${LM + n * BW}" y1="${y}" y2="${y}" stroke="var(--rule)"/><text x="${LM + n * BW + 6}" y="${y + 4}" style="fill:var(--mute)">${fmt(v, s)}</text>`;
+  }
+  for (let i = 0; i < n; i++) {                                  // candles
+    const up = S.c[i] >= S.o[i], col = up ? 'var(--up)' : 'var(--dn)';
+    const yt = Y(Math.max(S.o[i], S.c[i])), yb = Y(Math.min(S.o[i], S.c[i]));
+    g += `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(S.h[i])}" y2="${Y(S.l[i])}" stroke="${col}"/><rect x="${X(i) - 2.8}" y="${yt}" width="5.6" height="${Math.max(1, yb - yt)}" fill="${col}"/>`;
+  }
+  const sw = S.swings;
+  g += `<polyline fill="none" stroke="var(--zz)" stroke-width="1.4" opacity=".8" points="${sw.map(w => `${X(w.i)},${Y(w.px)}`).join(' ')}"/>`;
+  if (sel && sel.day === d.day && sel.s === s && sel.type === 'swing') {   // the confirming candles of the selected swing
+    const w = sw[sel.ref - 1];
+    w.counted.forEach((i, k) => { const yy = w.k === 'H' ? Y(S.l[i]) + 13 : Y(S.h[i]) - 6;
+      g += `<text x="${X(i)}" y="${yy}" text-anchor="middle" style="font-weight:700;fill:${w.k === 'H' ? 'var(--dn)' : 'var(--up)'}">${k + 1}</text>`; });
+    g += `<line x1="${X(w.conf)}" x2="${X(w.conf)}" y1="${y0}" y2="${y0 + H}" stroke="var(--acc)" stroke-dasharray="4 3"/>`;
+  }
+  for (const w of sw) {                                          // swing labels (clickable)
+    const yy = Y(w.px) + (w.k === 'H' ? -14 : 18), col = w.lab[0] === 'H' && w.lab.length > 1 ? 'var(--up)' : w.lab.length > 1 ? 'var(--dn)' : 'var(--mute)';
+    const on = sel && sel.day === d.day && sel.s === s && sel.type === 'swing' && sel.ref === w.n;
+    const f = FLAGS[fid(d.day, s, 'swing', w.n)];
+    g += `<g class="hit" data-sel="swing|${s}|${w.n}">${w.checks.length ? `<circle cx="${X(w.i)}" cy="${yy - 4}" r="13" fill="none" stroke="var(--chk)" stroke-width="2"/>` : ''}<circle cx="${X(w.i)}" cy="${yy - 4}" r="12" fill="${on ? 'var(--acc)' : 'transparent'}" opacity="${on ? .18 : 1}"/><text x="${X(w.i)}" y="${yy}" text-anchor="middle" style="font-weight:700;fill:${col}">${esc(w.lab)}</text><text x="${X(w.i)}" y="${yy + (w.k === 'H' ? -11 : 11)}" text-anchor="middle" style="font-size:9px;fill:var(--mute)">#${w.n}${f ? (f.verdict === 'Correct' ? ' ✓' : ' ✗') : ''}</text></g>`;
+  }
+  for (const f of S.flips) {                                     // trend changes (clickable)
+    const col = f.to > 0 ? 'var(--up)' : 'var(--dn)', fl = FLAGS[fid(d.day, s, 'flip', f.i)];
+    g += `<g class="hit" data-sel="flip|${s}|${f.i}"><line x1="${X(f.i)}" x2="${X(f.i)}" y1="${y0}" y2="${y0 + H}" stroke="${col}" stroke-dasharray="2 3" opacity=".6"/><path d="M${X(f.i) - 7},${y0 - 14} h14 l-7,11 z" fill="${col}"/>${f.checks.length ? `<circle cx="${X(f.i)}" cy="${y0 - 10}" r="10" fill="none" stroke="var(--chk)" stroke-width="2"/>` : ''}${fl ? `<text x="${X(f.i) + 10}" y="${y0 - 5}" style="font-size:10px">${fl.verdict === 'Correct' ? '✓' : '✗'}</text>` : ''}</g>`;
+  }
+  for (let i = 0; i < n; i++) g += `<rect class="hit" data-sel="bar|${s}|${i}" x="${X(i) - BW / 2}" y="${y0}" width="${BW}" height="${H}" fill="transparent"/>`;
+  g += `<text x="${LM + 4}" y="${y0 + 14}" style="font-weight:600">${s === 'price' ? 'NQ price' : 'Cumulative delta (buyers − sellers, from 9:30)'}</text>`;
+  return g;
+}
+
+function draw() {
+  const d = DAYS[cur]; if (!d) return; const n = d.hm.length, W = LM + n * BW + RM;
+  const yD = TOP + PH + GAP, H = yD + DH + 30;
+  let g = panelSvg(d, 'delta', yD, DH);
+  // bar rects of delta are drawn first so price labels stay on top
+  g = panelSvg(d, 'price', TOP, PH) + g;
+  for (let i = 0; i < n; i++) if (d.hm[i] % 30 === 0) g += `<text x="${LM + i * BW + BW / 2}" y="${H - 8}" text-anchor="middle" style="fill:var(--mute)">${hhmm(d.hm[i])}</text>`;
+  $('wrap').innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Price and delta candles with swings for ${d.day}">${g}</svg>`;
+}
+
+const fid = (day, s, type, ref) => `${day}_${s}_${type}_${ref}`;
+
+function describe(d, s, type, ref) {
+  const S = d.series[s], t = i => hhmm(d.hm[i]);
+  if (type === 'swing') {
+    const w = S.swings[ref - 1], col = w.k === 'H' ? 'red' : 'green';
+    const prev = S.swings.slice(0, ref - 1).reverse().find(x => x.k === w.k);
+    const cmp = prev ? ` The previous swing ${w.k === 'H' ? 'high' : 'low'} (#${prev.n}) was ${fmt(prev.px, s)}, so this one is ${w.lab}.` : '';
+    return { title: `${s === 'price' ? 'Price' : 'Delta'} swing #${w.n}: ${w.lab} at ${t(w.i)} (${fmt(w.px, s)})`,
+      why: `The ${w.k === 'H' ? 'highest high' : 'lowest low'} of the leg was at ${t(w.i)}. Then ${col} candles printed at ${w.counted.map(t).join(', ')} with no new ${w.k === 'H' ? 'high' : 'low'}, so on the 3rd one (${t(w.conf)}) it became a confirmed swing ${w.k === 'H' ? 'high' : 'low'}.${cmp}`,
+      checks: w.checks, time: t(w.i) };
+  }
+  if (type === 'flip') {
+    const f = S.flips.find(x => x.i === ref);
+    return { title: `${s === 'price' ? 'Price' : 'Delta'} trend turns ${f.to > 0 ? 'UP' : 'DOWN'} at ${t(f.i)}`,
+      why: `This candle went ${f.why} (${fmt(f.level, s)}) by ${fmt(f.by, s)}${s === 'price' ? ' points' : ''}.`, checks: f.checks, time: t(f.i) };
+  }
+  return { title: `${s === 'price' ? 'Price' : 'Delta'} candle at ${t(ref)}`,
+    why: `O ${fmt(S.o[ref], s)}  H ${fmt(S.h[ref], s)}  L ${fmt(S.l[ref], s)}  C ${fmt(S.c[ref], s)}. Trend here: ${S.trend[ref] > 0 ? 'up' : S.trend[ref] < 0 ? 'down' : 'none'}. Use this to mark a swing or trend change the program missed.`, checks: [], time: t(ref) };
+}
+
+function showDetail() {
+  const d = DAYS[cur], box = $('detail');
+  if (!sel) { box.innerHTML = '<h2>Pick something on the chart</h2><p class="why muted">Click a swing number, a ▼ trend-change mark, or a candle.</p>'; return; }
+  const x = describe(d, sel.s, sel.type, sel.ref), id = fid(d.day, sel.s, sel.type, sel.ref), have = FLAGS[id];
+  box.innerHTML = `<h2></h2><p class="why"></p><div class="checks"></div>
+    <div class="opts">${OPTS[sel.type].map((o, k) => `<label><input type="radio" name="v" value="${k}" ${have && have.verdict === o ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</div>
+    <textarea id="note" placeholder="What should it be? (optional)"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="save">Save verdict</button>${have ? '<button class="btn ghost" id="del">Remove</button>' : ''}<span class="status" id="saved"></span></div>`;
+  box.querySelector('h2').textContent = x.title; box.querySelector('.why').textContent = x.why;
+  box.querySelector('.checks').innerHTML = x.checks.map(c => `<span class="tag">check: ${esc(c)}</span> `).join('');
+  if (have) $('note').value = have.note || '';
+  $('save').onclick = async () => {
+    const r = box.querySelector('input[name=v]:checked'); if (!r) { $('saved').textContent = 'Pick one option first.'; return; }
+    if (!db) { $('saved').textContent = 'Saving is not available in this view.'; return; }
+    const body = { day: d.day, series: sel.s, type: sel.type, ref: sel.ref, time: x.time, what: x.title, verdict: OPTS[sel.type][+r.value], note: $('note').value.trim(), at: Date.now() };
+    $('saved').textContent = 'Saving…';
+    try { await db.collection('flags').doc(id).set(body); $('saved').textContent = 'Saved.'; } catch (e) { $('saved').textContent = 'Could not save (' + (e && e.code || 'error') + ').'; }
+  };
+  if (have) $('del').onclick = async () => { try { await db.collection('flags').doc(id).delete(); } catch (e) {} };
+}
+
+function lists() {
+  const d = DAYS[cur], auto = [];
+  for (const s of ['price', 'delta']) {
+    const S = d.series[s];
+    S.swings.filter(w => w.checks.length).forEach(w => auto.push({ s, type: 'swing', ref: w.n, txt: `${s} swing #${w.n} ${w.lab} at ${hhmm(d.hm[w.i])}`, c: w.checks.join(', ') }));
+    S.flips.filter(f => f.checks.length).forEach(f => auto.push({ s, type: 'flip', ref: f.i, txt: `${s} trend ${f.to > 0 ? 'up' : 'down'} at ${hhmm(d.hm[f.i])}`, c: f.checks.join(', ') }));
+  }
+  $('auto').innerHTML = auto.length ? auto.map((a, k) => `<div class="item" data-k="${k}"><span><b>${esc(a.txt)}</b><br><span class="muted">${esc(a.c)}</span></span></div>`).join('') : '<p class="muted">Nothing flagged on this day.</p>';
+  $('auto').querySelectorAll('.item').forEach(el => el.onclick = () => pick(auto[+el.dataset.k]));
+  const mine = Object.values(FLAGS).filter(f => f.day === d.day).sort((a, b) => a.time.localeCompare(b.time, undefined, { numeric: true }));
+  $('count').textContent = `(${Object.keys(FLAGS).length} in all)`;
+  $('flags').innerHTML = mine.length ? '' : '<p class="muted">None yet on this day.</p>';
+  for (const f of mine) {
+    const el = document.createElement('div'); el.className = 'item';
+    const sp = document.createElement('span'); const b = document.createElement('b'); b.textContent = f.what || f.time; sp.append(b, document.createElement('br'));
+    const v = document.createElement('span'); v.className = 'tag' + (f.verdict === 'Correct' ? ' ok' : ''); v.textContent = f.verdict; sp.append(v);
+    if (f.note) { const nt = document.createElement('div'); nt.className = 'muted'; nt.textContent = f.note; sp.append(nt); }
+    el.append(sp); el.onclick = () => pick({ s: f.series, type: f.type, ref: f.ref }); $('flags').append(el);
+  }
+}
+
+function pick(p) { sel = { day: DAYS[cur].day, ...p }; draw(); showDetail(); const n = $('wrap'); const d = DAYS[cur];
+  const i = p.type === 'swing' ? d.series[p.s].swings[p.ref - 1].i : p.ref; const x = LM + i * BW; if (x < n.scrollLeft || x > n.scrollLeft + n.clientWidth - 40) n.scrollLeft = x - n.clientWidth / 2; }
+
+function tabs() {
+  $('tabs').innerHTML = DAYS.map((d, k) => { const nf = Object.values(FLAGS).filter(f => f.day === d.day).length;
+    const lab = new Date(d.day + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    return `<button aria-pressed="${k === cur}" data-k="${k}">${lab}${nf ? `<span class="n">· ${nf}</span>` : ''}</button>`; }).join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { cur = +b.dataset.k; sel = null; try { localStorage.setItem('sr_day', cur); } catch (e) {} render(); });
+}
+
+function render() { tabs(); draw(); showDetail(); lists(); }
+
+$('wrap').addEventListener('click', e => { const g = e.target.closest('[data-sel]'); if (!g) return;
+  const [type, s, ref] = g.dataset.sel.split('|'); pick({ type, s, ref: +ref }); });
+
+fetch('days.json').then(r => r.json()).then(js => { DAYS = js; try { const k = +localStorage.getItem('sr_day'); if (k >= 0 && k < DAYS.length) cur = k; } catch (e) {} render(); })
+  .catch(() => { $('loading').textContent = 'Could not load the session data.'; });
+
+(async () => {
+  try { db = await window.claude?.use?.('db'); } catch (e) { db = null; }
+  if (!db) { $('dbstatus').textContent = 'Saving verdicts is not available in this view.'; return; }
+  const timer = setTimeout(() => { $('dbstatus').textContent = 'Saved verdicts can’t be reached yet.'; }, 10000);
+  db.collection('flags').onSnapshot(snap => {
+    if (!snap.metadata.fromCache) { clearTimeout(timer); $('dbstatus').textContent = ''; }
+    FLAGS = {}; snap.docs.forEach(x => { const v = x.data(); if (v) FLAGS[x.id] = v; });
+    if (DAYS.length) { tabs(); draw(); lists(); if (sel) showDetail(); }
+  }, e => { clearTimeout(timer); $('dbstatus').textContent = 'Saved verdicts are unavailable (' + (e && e.code || 'error') + ').'; });
+})();
+}
+</script>
