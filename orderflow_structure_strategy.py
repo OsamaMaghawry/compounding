@@ -38,6 +38,7 @@ df = pd.read_csv(DATA)
 df['ts'] = pd.to_datetime(df.time, unit='s', utc=True).dt.tz_convert('America/New_York')
 OUT = os.environ.get('OUT', 'results/orderflow/structure_strategy')
 MARKET_HOURS = os.environ.get('MARKET_HOURS') == '1'
+TF = int(os.environ.get('TF', '5'))          # candle size in minutes
 FLAT, LAST_ENTRY = (15 * 60 + 55, 15 * 60 + 30) if MARKET_HOURS else (16 * 60 + 55, 16 * 60 + 30)
 if 'nq_flow_1m_4days' not in DATA:
     # every Globex session in the file: session date = ET date of trading after 18:00 the day before
@@ -47,7 +48,8 @@ if 'nq_flow_1m_4days' not in DATA:
     if os.environ.get('ONLY'): SESSIONS = os.environ['ONLY'].split(',')
 
 
-def bars(session, tf=5):
+def bars(session, tf=None):
+    tf = tf or TF
     start = (pd.Timestamp(session) - pd.Timedelta(days=1)).strftime('%Y-%m-%d')
     t0 = pd.Timestamp(f'{start} 18:00', tz='America/New_York'); t1 = pd.Timestamp(f'{session} 17:00', tz='America/New_York')
     if MARKET_HOURS:   # market hours only: structure, delta (reset 9:30) and trades all inside 9:30-16:00
@@ -97,7 +99,7 @@ def signals(b, st, setup):
         elif setup == 'DELTA_LEAD':
             for d in (1, -1):
                 if ptr[t] == d and ptr[t - 1] != d and dtr[t] == d:
-                    w = dtr[max(0, t - 12):t + 1]
+                    w = dtr[max(0, t - 60 // TF):t + 1]   # delta flipped within the last hour
                     flipped = np.any((w[1:] == d) & (w[:-1] != d))
                     # delta must have turned first (or on the same bar), within the last hour
                     if flipped: sig[t] = d

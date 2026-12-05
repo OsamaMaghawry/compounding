@@ -18,7 +18,7 @@ import numpy as np, pandas as pd
 import os
 PFX = os.environ.get('PFX', '')            # 'mh_' = market-hours-only strategy runs
 SRC = ('structure_strategy', 'nov3d_structure_strategy', 'nov5_9_structure_strategy') if not PFX else \
-      ('mh_sep_structure_strategy', 'mh_nov3d_structure_strategy', 'mh_nov5_9_structure_strategy')
+      tuple(f'{PFX}{p}_structure_strategy' for p in ('sep', 'nov3d', 'nov5_9'))
 TR = pd.concat([pd.read_csv(f'results/orderflow/{f}_trades.csv') for f in SRC], ignore_index=True)
 TR = TR[TR.hours == 'GLOBEX']          # the RTH filter is applied below on the ETF side
 nq = pd.concat([pd.read_csv(f) for f in ('results/orderflow/nq_flow_1m_4days.csv',
