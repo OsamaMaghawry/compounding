@@ -1,0 +1,68 @@
+  mode strat  k  n_ema  stop  m_run   n_A   n_B  pf_A  pf_B  pts_A  pts_B  win_A  win_B
+   RTH   EMA  2     20   atr     20  95.0 104.0  1.43  1.17  237.0  130.3   0.56   0.51
+GLOBEX PRICE  5     20   atr     10  79.0  84.0  1.58  0.73  230.6 -170.6   0.59   0.46
+   RTH   EMA  2     20 swing     20  95.0 104.0  1.38  1.32  219.8  224.8   0.57   0.52
+   RTH   EMA  2     20   atr     10  95.0 104.0  1.39  1.16  212.4  126.7   0.56   0.51
+GLOBEX PRICE  5     20 swing     10  78.0  83.0  1.51  0.80  211.7 -136.1   0.62   0.52
+GLOBEX PRICE  5     20   atr     20  78.0  83.0  1.51  0.78  202.5 -134.7   0.59   0.47
+   RTH PRICE  5     20 swing     10  20.0  25.0  4.73  0.43  196.9 -180.9   0.75   0.44
+   RTH   EMA  2     20 swing     10  95.0 104.0  1.34  1.32  195.2  221.2   0.57   0.52
+GLOBEX PRICE  5     20 swing     20  77.0  82.0  1.45  0.85  189.0  -95.9   0.61   0.52
+   RTH PRICE  5     20   atr     10  21.0  25.0  3.12  0.66  179.4  -73.9   0.71   0.48
+   RTH PRICE  5     20 swing     20  19.0  25.0  4.17  0.44  167.4 -176.8   0.74   0.44
+   RTH PRICE  5     20   atr     20  20.0  25.0  2.71  0.72  144.4  -61.5   0.70   0.48
+GLOBEX  BOTH  5     20   atr     20  53.0  62.0  1.43  0.86  126.8  -62.0   0.58   0.55
+GLOBEX  BOTH  5     20   atr     10  54.0  62.0  1.35  0.82  115.0  -78.7   0.57   0.55
+   RTH  BOTH  5     20   atr     20  14.0  19.0  1.62  0.41   61.1 -135.9   0.64   0.37
+   RTH  BOTH  5     20   atr     10  15.0  19.0  1.37  0.38   47.5 -141.3   0.60   0.37
+   RTH CVD-P  5     20   atr     10  16.0  19.0  1.48  1.48   45.0   87.1   0.62   0.53
+   RTH CVD-P  5     20 swing     10  16.0  19.0  1.44  1.59   43.8  101.7   0.69   0.58
+   RTH CVD-P  5     20   atr     20  16.0  19.0  1.46  1.30   43.2   54.2   0.62   0.53
+   RTH CVD-P  5     20 swing     20  16.0  19.0  1.42  1.40   42.0   68.8   0.69   0.58
+GLOBEX  BOTH  5     20 swing     20  52.0  62.0  1.10  0.94   37.6  -27.3   0.60   0.58
+   RTH   EMA  2     10 swing     10 137.0 156.0  1.03  1.00   29.3   -1.5   0.50   0.47
+   RTH   EMA  2     10 swing     20 137.0 156.0  1.02  0.99   25.9  -16.9   0.50   0.47
+   RTH   EMA  2     10   atr     10 137.0 156.0  1.02  0.95   21.9  -68.4   0.49   0.47
+   RTH  BOTH  5     20 swing     20  13.0  19.0  1.16  0.37   20.6 -172.5   0.62   0.42
+
+Best per strategy (chosen on days A, shown on days B):
+  mode strat  k  n_ema  stop  m_run   n_A   n_B  pf_A  pf_B  pts_A  pts_B  win_A  win_B
+GLOBEX  BOTH  5     20   atr     20  53.0  62.0  1.43  0.86  126.8  -62.0   0.58   0.55
+GLOBEX   CVD  5     20   atr     10  86.0  83.0  0.82  1.22 -106.0  116.6   0.48   0.60
+GLOBEX CVD+P  5     20   atr     10  30.0  34.0  0.95  0.92  -10.3  -18.3   0.57   0.59
+GLOBEX CVD-P  5     20 swing     20  56.0  50.0  0.87  1.16  -56.1   59.6   0.50   0.60
+GLOBEX   EMA  2     50   atr     10 162.0 201.0  0.85  0.89 -156.8 -146.6   0.49   0.49
+GLOBEX PRICE  5     20   atr     10  79.0  84.0  1.58  0.73  230.6 -170.6   0.59   0.46
+   RTH  BOTH  5     20   atr     20  14.0  19.0  1.62  0.41   61.1 -135.9   0.64   0.37
+   RTH   CVD  5     20   atr     10  26.0  28.0  1.10  1.07   18.9   21.8   0.58   0.50
+   RTH CVD+P  2     20 swing     10  18.0  24.0  0.91  0.80  -12.4  -56.7   0.44   0.50
+   RTH CVD-P  5     20   atr     10  16.0  19.0  1.48  1.48   45.0   87.1   0.62   0.53
+   RTH   EMA  2     20   atr     20  95.0 104.0  1.43  1.17  237.0  130.3   0.56   0.51
+   RTH PRICE  5     20 swing     10  20.0  25.0  4.73  0.43  196.9 -180.9   0.75   0.44
+
+Random entries (mean pts over 200 seeds; 90th pct in pf_ column=avgR):
+  mode  stop part   pts  avgR
+   RTH swing    A -23.8  67.9
+   RTH swing    B -14.3  74.8
+   RTH   atr    A -14.7  64.5
+   RTH   atr    B  -7.0  79.1
+GLOBEX swing    A -62.8  80.1
+GLOBEX swing    B -17.0 123.4
+GLOBEX   atr    A -59.0  64.5
+GLOBEX   atr    B -29.3  92.8
+
+Median pts over all parameter sets:
+               pts_A   pts_B    n_A    n_B
+mode   strat                              
+GLOBEX BOTH  -224.15  -70.35   92.0  105.5
+       CVD   -335.20 -273.90  141.5  147.5
+       CVD+P -153.55  -50.10   56.5   58.0
+       CVD-P -201.45 -220.10   89.0   90.0
+       EMA   -520.30 -118.75  351.0  302.0
+       PRICE -142.80 -135.40  128.0  129.5
+RTH    BOTH   -51.40 -145.20   25.0   30.0
+       CVD    -99.85 -158.70   43.5   42.5
+       CVD+P  -54.40  -55.30   17.0   14.0
+       CVD-P  -52.00 -171.70   28.5   30.0
+       EMA     23.90    6.40   95.0  104.0
+       PRICE   -3.85  -86.70   33.5   37.5
