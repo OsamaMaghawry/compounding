@@ -1,0 +1,29 @@
+period,strategy,CAGR,vol,excess_sharpe,max_dd,win_vs_bench,egx_beats_pct_of_random
+2008-2026,"EGX rules (10 stocks, 5% stop)",5.7,27.4,0.28,-59.6,43.0,
+2008-2026,"EGX rules, no stop",7.0,38.8,0.33,-70.7,46.0,
+2008-2026,Expected return only (no corr filter),10.4,28.2,0.43,-52.8,45.0,
+2008-2026,LOWEST expected return 10 (placebo),9.0,34.2,0.35,-63.9,42.0,
+2008-2026,Equal-weight universe,11.3,19.2,0.58,-52.4,49.0,
+2008-2026,SPY,11.2,16.2,0.65,-48.3,0.0,
+2008-2026,Random 10 (median of 500),4.6,15.95,0.27,-33.6,42.0,67.0
+2008-2016,"EGX rules (10 stocks, 5% stop)",1.1,20.2,0.14,-36.7,44.0,
+2008-2016,"EGX rules, no stop",2.4,30.5,0.22,-63.6,44.0,
+2008-2016,Expected return only (no corr filter),7.3,21.6,0.42,-33.6,47.0,
+2008-2016,LOWEST expected return 10 (placebo),0.7,20.7,0.12,-40.7,46.0,
+2008-2016,Equal-weight universe,8.2,21.4,0.47,-52.4,53.0,
+2008-2016,SPY,7.3,18.0,0.47,-48.3,0.0,
+2008-2016,Random 10 (median of 500),2.8,16.3,0.24,-32.05,45.0,24.0
+2017-2026,"EGX rules (10 stocks, 5% stop)",10.0,32.7,0.37,-59.6,42.0,
+2017-2026,"EGX rules, no stop",11.3,45.1,0.4,-70.7,47.0,
+2017-2026,Expected return only (no corr filter),13.3,33.1,0.45,-52.8,43.0,
+2017-2026,LOWEST expected return 10 (placebo),17.3,42.9,0.48,-63.9,38.0,
+2017-2026,Equal-weight universe,14.1,17.1,0.72,-23.9,45.0,
+2017-2026,SPY,14.8,14.4,0.86,-20.1,0.0,
+2017-2026,Random 10 (median of 500),6.1,15.6,0.295,-28.1,39.0,87.0
+2020-2026,"EGX rules (10 stocks, 5% stop)",6.6,37.2,0.26,-59.6,38.0,
+2020-2026,"EGX rules, no stop",6.7,52.5,0.32,-70.7,49.0,
+2020-2026,Expected return only (no corr filter),10.8,37.6,0.37,-52.8,40.0,
+2020-2026,LOWEST expected return 10 (placebo),23.8,50.5,0.56,-63.9,39.0,
+2020-2026,Equal-weight universe,14.4,19.3,0.65,-23.9,45.0,
+2020-2026,SPY,14.8,16.0,0.77,-20.1,0.0,
+2020-2026,Random 10 (median of 500),4.5,16.9,0.17,-28.0,38.0,70.0
