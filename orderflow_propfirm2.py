@@ -26,16 +26,17 @@ DAYS21 = ('2026-09-28 2026-09-29 2026-09-30 2026-10-01 2026-11-02 2026-11-03 202
 
 #            start   DD     DLL    max micros  position cap  lock   trail   consistency
 PLANS = {
-    'IQ Instant 50K':       dict(start=50_000, dd=3_000, dll=None, maxm=50, pcap=250, lock=0, cons=0.30),
-    'IQ Instant 100K':      dict(start=100_000, dd=6_000, dll=None, maxm=100, pcap=500, lock=0, cons=0.30),   # (?)
-    'IQ Instant DLL 50K':   dict(start=50_000, dd=2_000, dll=1_000, maxm=50, pcap=250, lock=0, cons=0.30),
-    'IQ Instant DLL 100K':  dict(start=100_000, dd=3_000, dll=1_500, maxm=100, pcap=500, lock=0, cons=0.30),  # (?)
+    # IQ Capital official pricing page (screenshot from user, 2026-12-05). Drawdown type not shown: EOD and intraday both tested.
+    'IQ 50K pos-loss mode':  dict(start=50_000, dd=2_000, dll=None, maxm=50, pcap=250, lock=0, cons=0.30),
+    'IQ 50K DLL mode':       dict(start=50_000, dd=2_000, dll=1_000, maxm=50, pcap=None, lock=0, cons=0.30),
+    'IQ 100K pos-loss mode': dict(start=100_000, dd=3_000, dll=None, maxm=100, pcap=500, lock=0, cons=0.30),
+    'IQ 100K DLL mode':      dict(start=100_000, dd=3_000, dll=1_500, maxm=100, pcap=None, lock=0, cons=0.30),
     'Tradeify Lightning 50K':  dict(start=50_000, dd=2_000, dll=1_250, maxm=40, pcap=None, lock=100, cons=0.20),
     'Tradeify Lightning 100K': dict(start=100_000, dd=3_500, dll=2_250, maxm=80, pcap=None, lock=100, cons=0.20),
     'Tradeify Lightning 150K': dict(start=150_000, dd=5_250, dll=3_000, maxm=120, pcap=None, lock=100, cons=0.20),
 }
 FIXED = [2, 3, 5, 8, 10, 15, 20]
-RISKB = [150, 250, 400, 500]          # $ risked per trade (risk-based sizing)
+RISKB = [150, 200, 250, 300, 400, 500]          # $ risked per trade (risk-based sizing)
 
 
 def load_trades():
