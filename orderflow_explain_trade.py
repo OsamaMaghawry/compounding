@@ -27,7 +27,7 @@ dist = (L[:, t_sig] - e) * d; ok = np.isfinite(dist) & (dist >= .5 * atr); nxt =
 NICE = {'vwap': 'VWAP', 'ma': 'MA cluster', 'ma200': '200 MA', 'pvah': "yesterday's value-area high", 'pval': "yesterday's value-area low",
         'ppoc': "yesterday's POC", 'dpoc': "today's POC (developing)", 'dvah': "today's value-area high", 'dval': "today's value-area low",
         'pclose': "yesterday's close", 'onh': 'overnight high', 'onl': 'overnight low', 'onpoc': 'overnight POC', 'r100up': 'round 100',
-        'r100dn': 'round 100', 'pdh': "yesterday's high", 'pdl': "yesterday's low"}
+        'r100dn': 'round 100', 'ibh': 'initial-balance high', 'ibl': 'initial-balance low', 'orh': 'opening-range high', 'orl': 'opening-range low', 'pdh': "yesterday's high", 'pdl': "yesterday's low"}
 nice = lambda k: NICE.get(k, k.replace('vw+', 'VWAP band +').replace('vw-', 'VWAP band -'))
 # window: 70 min before the entry to 70 min after the exit, 2-min bars (the model's bars)
 i_x = int(np.searchsorted(b.ts.values, exit_t.floor('2min').to_datetime64()))
@@ -73,7 +73,9 @@ if len(aft):
     more = (aft.l.min() - xp) * -1 if d == -1 else aft.h.max() - xp
     k = int((aft.l.values.argmin() if d == -1 else aft.h.values.argmax())) + i_x + 1; px = aft.l.min() if d == -1 else aft.h.max()
     if more > .5 * atr:
-        ax[0].annotate(f'after our exit price went another {more:.0f} pts in the trade direction\n(not captured: the rule closes the whole position at the next level)',
+        msg = (f'after our exit price went another {more:.0f} pts in the trade direction\n(not captured: the rule closes the whole position at the next level)' if tr.why == 'target' else
+               f'after the stop, price turned and moved {more - abs(xp - e):.0f} pts our way past the entry:\nthe level and the delta were right, the stop was hit first')
+        ax[0].annotate(msg,
                        (k, px), xytext=(.62, .2 if d == -1 else .8), textcoords='axes fraction', fontsize=9.5, color='#444', arrowprops=dict(arrowstyle='->', color='#888'))
     else:
         rev = (aft.h.max() - xp) if d == -1 else (xp - aft.l.min())
@@ -99,7 +101,7 @@ ax[0].set_title(f"One trade explained  |  NQ {ses} ({when})  |  {side} {tr.entry
 zone_txt = ', '.join(sorted({nice(n) for n, _ in zone}))
 txt = (f"WHY WE ENTERED\n"
        f"1. Price reached a ZONE where {sg.zone:.0f} different kinds of level sit within {R.ZONE_W:.0f} pts of each other: {zone_txt}.\n"
-       f"   The 2-min bar at {b.ts[t_test]:%H:%M} traded into the zone (high {ext:.2f}) but closed back {'below' if d == -1 else 'above'} it: the level held = rejection.\n"
+       f"   The 2-min bar at {b.ts[t_test]:%H:%M} traded into the zone ({'high' if d == -1 else 'low'} {ext:.2f}) but closed back {'below' if d == -1 else 'above'} it: the level held = rejection.\n"
        f"2. The cumulative delta trend (swing highs/lows of buy-minus-sell volume) was {'DOWN: lower highs and lower lows' if d == -1 else 'UP: higher highs and higher lows'} -> order flow agrees.\n"
        f"3. Filter: {'NY fade rule - the day had moved against this direction and the trade points back toward VWAP' if book == 'NY' else 'overnight rule - trade in the VWAP-side direction after a pull-back'}.\n"
        f"   -> {side} at the open of the next bar, {e:.2f}.  Size: $250 risk / ({1.5 * atr:.1f} pts stop x $2) = {tr.mnq} MNQ.\n"
