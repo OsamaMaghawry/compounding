@@ -22,6 +22,14 @@ CAP = float(os.environ.get('MAX_RISK_PTS', '50'))     # 0 = no cap (stop at pric
 PRICE_VETO = os.environ.get('DSB_PRICE', '1') == '1'  # 0 = delta only
 TPR = float(os.environ.get('DSB_TP', '0'))             # >0: take profit at TPR x risk, then re-enter on the next delta break
 FIXED = float(os.environ.get('DSB_FIXED', '0'))        # >0: fixed stop of this many points instead of the price swing
+# DSB_STOP=atr: stop at price's last swing only if price already follows (price trend == trade side) and the
+#   swing gives 4..CAP pts of risk; otherwise (delta early, price not following) stop = DSB_ATRK x ATR(14).
+#   Then, when price confirms a NEW swing in the trade's direction (a swing low for a buy), the stop moves
+#   1 tick beyond it (never further than CAP from entry). DSB_TRAIL=all: keep moving to every new swing
+#   (only ever tightening); DSB_TRAIL=once: only the first swing after an ATR stop.
+STOPMODE = os.environ.get('DSB_STOP', 'swing')
+ATRK = float(os.environ.get('DSB_ATRK', '1.5'))
+TRAIL = os.environ.get('DSB_TRAIL', 'once')
 MINR = 4.0
 
 
@@ -49,9 +57,17 @@ def simulate_dsb(b, st, flat_hm=15 * 60 + 55, last_hm=15 * 60 + 30):
                 return d, 'delta broke its last swing'
         return 0, ''
 
+    atr = b.atr.values
     for t in range(1, n):
         if pos:
             d = pos['d']
+            if STOPMODE == 'atr' and t > pos['i']:
+                sw = st['pL'][t - 1] if d == 1 else st['pH'][t - 1]
+                if not np.isnan(sw) and sw != pos['sw0'] and (pos['atr_stop'] or TRAIL == 'all'):
+                    ns = sw - TICK if d == 1 else sw + TICK
+                    ns = ns if (pos['e'] - ns) * d <= CAP else pos['e'] - d * CAP
+                    if (ns - o[t]) * d < 0 and (TRAIL == 'once' or (ns - pos['stop']) * d > 0):
+                        pos['stop'] = ns; pos['atr_stop'] = False; pos['sw0'] = sw
             if (d == 1 and l[t] <= pos['stop']) or (d == -1 and h[t] >= pos['stop']):
                 close(t, pos['stop'] if (o[t] - pos['stop']) * d > 0 else o[t], 'stop')
             elif pos.get('tgt') and ((d == 1 and h[t] >= pos['tgt']) or (d == -1 and l[t] <= pos['tgt'])):
@@ -69,7 +85,14 @@ def simulate_dsb(b, st, flat_hm=15 * 60 + 55, last_hm=15 * 60 + 30):
                 risk = max(risk, MINR)
                 if CAP: risk = min(risk, CAP)
                 if FIXED: risk = FIXED
-                pos = dict(i=t + 1, d=d, e=e, stop=e - d * risk, risk=risk, reason=why,
+                atr_stop = False
+                if STOPMODE == 'atr':
+                    swing_ok = ptr[t] == d and not np.isnan(sl) and MINR <= (e - sl) * d <= CAP
+                    if not swing_ok:
+                        a = atr[t] if not np.isnan(atr[t]) else 20.0
+                        risk = min(max(ATRK * a, MINR), CAP); atr_stop = True; why += ' (ATR stop)'
+                pos = dict(i=t + 1, d=d, e=e, stop=e - d * risk, risk=risk, reason=why, atr_stop=atr_stop,
+                           sw0=st['pL'][t] if d == 1 else st['pH'][t],
                            tgt=e + d * TPR * risk if TPR else None)
                 # the entry bar itself is checked on the next loop pass (t+1)
     return trades
