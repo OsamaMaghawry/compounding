@@ -137,6 +137,33 @@ def _trend_confirm(sw, h, l, c, anchor_open):
     return trend
 
 
+def _trend_labels(sw, lab, h, l, c):
+    """Owner's label rule (STRUCT_MODE=labels):
+      UP   when the last swing high is a HH and the last swing low is a HL (both labels agree), or
+           a HL exists and price CLOSES above the last swing high (break, before the HH is confirmed).
+      DOWN when the last swing high is a LH and the last swing low is a LL, or
+           a LH exists and price CLOSES below the last swing low.
+      Mixed labels (HH + LL, LH + HL) = no trend. A close beyond the last swing against the trend ends it
+      (no trend) until a new swing is confirmed and the labels say otherwise."""
+    n = len(c); trend = np.zeros(n, int); st = 0
+    Hl = Ll = None; H = L = None; Hbar = Lbar = -1; j = 0; broken = 0
+    for t in range(n):
+        while j < len(sw) and sw[j][1] <= t:
+            i, conf, px, k = sw[j]
+            if k == 'H': H, Hl, Hbar = px, lab[j], i
+            else: L, Ll, Lbar = px, lab[j], i
+            j += 1; broken = 0
+        lo, hi = (c[t], c[t]) if BRK_CLOSE else (l[t], h[t])
+        if st == 1 and L is not None and lo < L: broken = 1
+        if st == -1 and H is not None and hi > H: broken = -1
+        up = (Hl == 'HH' and Ll == 'HL') or (Ll == 'HL' and H is not None and hi > H and t > Lbar)
+        dn = (Hl == 'LH' and Ll == 'LL') or (Hl == 'LH' and L is not None and lo < L and t > Hbar)
+        cand = 1 if up and not dn else -1 if dn and not up else 0
+        st = 0 if cand == broken and cand != 0 else cand
+        trend[t] = st
+    return trend
+
+
 def structure(h, l, c, o=None, anchor_open=None):
     """Labels each swing HH/LH/HL/LL and returns per-bar trend (+1/-1/0).
     anchor_open (default env STRUCT_ANCHOR=open): the session's opening candle counts as the first
@@ -157,6 +184,8 @@ def structure(h, l, c, o=None, anchor_open=None):
         else:
             lab.append('HL' if lastL is not None and s[2] > lastL else 'LL' if lastL is not None else 'L'); lastL = s[2]
     trend = np.zeros(len(c), int); st = 0
+    if os.environ.get('STRUCT_MODE') == 'labels':
+        return sw, lab, _trend_labels(sw, lab, h, l, c)
     if os.environ.get('STRUCT_MODE') == 'confirm':
         return sw, lab, _trend_confirm(sw, h, l, c, anchor_open)
     H = L = None; prevH = prevL = None; j = 0

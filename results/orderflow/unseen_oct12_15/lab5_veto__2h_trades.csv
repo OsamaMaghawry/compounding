@@ -1,0 +1,8 @@
+entry,exit,side,e,risk,pnl,R,why,bars,reason,fills,session
+2026-10-12 10:00:00-04:00,2026-10-12 10:00:00-04:00,1,30960.75,50.0,-14.75,-0.295,delta broke structure,0,delta trend turned (ATR stop),0|2026-10-12T10:00:00-04:00|1.0000|30946.75|delta broke structure,2026-10-12
+2026-10-12 10:10:00-04:00,2026-10-12 10:20:00-04:00,1,30880.5,50.0,-4.0,-0.08,delta broke structure,2,delta trend turned (ATR stop),0|2026-10-12T10:20:00-04:00|1.0000|30877.25|delta broke structure,2026-10-12
+2026-10-12 10:35:00-04:00,2026-10-12 10:45:00-04:00,-1,30888.0,45.25,-10.75,-0.23756906077348067,delta broke structure,2,delta trend turned,0|2026-10-12T10:45:00-04:00|1.0000|30898.0|delta broke structure,2026-10-12
+2026-10-13 10:35:00-04:00,2026-10-13 10:35:00-04:00,1,30740.75,50.0,18.5,0.37,delta broke structure,0,delta trend turned (ATR stop),0|2026-10-13T10:35:00-04:00|1.0000|30760.0|delta broke structure,2026-10-13
+2026-10-13 10:55:00-04:00,2026-10-13 11:10:00-04:00,-1,30697.0,50.0,-26.0,-0.52,delta broke structure,3,price stopped disagreeing (ATR stop),0|2026-10-13T11:10:00-04:00|1.0000|30722.25|delta broke structure,2026-10-13
+2026-10-14 10:35:00-04:00,2026-10-14 10:55:00-04:00,-1,30510.0,28.5,20.75,0.7280701754385965,delta broke structure,4,delta trend turned,0|2026-10-14T10:55:00-04:00|1.0000|30488.5|delta broke structure,2026-10-14
+2026-10-15 11:05:00-04:00,2026-10-15 11:05:00-04:00,1,29999.75,50.0,-50.75,-1.015,stop,0,delta trend turned (ATR stop),0|2026-10-15T11:05:00-04:00|1.0000|29949.75|stop,2026-10-15
