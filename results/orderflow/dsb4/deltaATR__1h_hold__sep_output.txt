@@ -1,0 +1,5 @@
+            count   sum
+session                
+2026-09-28      1  98.5
+2026-10-01      1  39.0
+TOTAL 2 trades 137.5 pts 275.0 $/MNQ

@@ -1,0 +1,3 @@
+entry,exit,side,e,risk,pnl,R,why,bars,reason,fills,session
+2026-09-28 10:06:00-04:00,2026-09-28 11:06:00-04:00,-1,30579.75,39.535714285714285,98.5,2.4914182475158086,delta broke structure,30,delta trend turned (ATR stop),0|2026-09-28T11:06:00-04:00|1.0000|30480.5|delta broke structure,2026-09-28
+2026-10-01 09:44:00-04:00,2026-10-01 10:38:00-04:00,-1,30756.75,50.0,39.0,0.78,delta broke structure,27,delta trend turned (ATR stop),0|2026-10-01T10:38:00-04:00|1.0000|30717.0|delta broke structure,2026-10-01

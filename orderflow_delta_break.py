@@ -33,7 +33,14 @@ TRAIL = os.environ.get('DSB_TRAIL', 'once')
 MINR = 4.0
 
 
-def simulate_dsb(b, st, flat_hm=15 * 60 + 55, last_hm=15 * 60 + 30):
+def _hm(v, dflt):
+    return int(v.split(':')[0]) * 60 + int(v.split(':')[1]) if v else dflt
+
+
+def simulate_dsb(b, st, flat_hm=None, last_hm=None):
+    # DSB_LAST=10:30 -> no new trades after 10:30;  DSB_FLAT=10:30 -> everything closed at 10:30
+    flat_hm = flat_hm or _hm(os.environ.get('DSB_FLAT'), 15 * 60 + 55)
+    last_hm = last_hm or _hm(os.environ.get('DSB_LAST'), 15 * 60 + 30)
     o, h, l, c, cc = b.o.values, b.h.values, b.l.values, b.c.values, b.cc.values
     hm, n = b.hm.values, len(b)
     ptr, dtr, dH, dL = st['ptr'], st['dtr'], st['dH'], st['dL']

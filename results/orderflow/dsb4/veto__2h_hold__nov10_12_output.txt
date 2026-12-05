@@ -1,0 +1,5 @@
+            count     sum
+session                  
+2026-11-10      3   21.75
+2026-11-11      1  151.50
+TOTAL 4 trades 173.25 pts 346.5 $/MNQ

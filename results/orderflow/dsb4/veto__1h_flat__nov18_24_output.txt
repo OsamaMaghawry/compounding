@@ -1,0 +1,5 @@
+            count     sum
+session                  
+2026-11-19      4 -168.25
+2026-11-23      3 -128.25
+TOTAL 7 trades -296.5 pts -593.0 $/MNQ
