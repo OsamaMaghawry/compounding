@@ -1,0 +1,86 @@
+"""DSB: delta structure-break model (what the user marks by eye on the delta panel).
+
+Signals come from CUMULATIVE DELTA structure (2-min candles, 3-candle swings, the same
+structure() used everywhere). Price only blocks a trade when its own trend points the other way.
+
+ENTRY (flat, at the next bar's open after the signal bar closes) for direction d:
+  delta trend == d, price trend != -d (up / none is fine for a long), and one of:
+    a) delta trend just turned to d (delta broke its last swing against the old trend)
+    b) price just stopped disagreeing while delta is still d
+    c) delta closes beyond its last swing in the trend direction (break of structure),
+       e.g. after a stop-out, while delta still trends d
+EXIT: delta trend turns against the trade (delta breaks its last swing low for a long /
+      high for a short) -> out at that bar's close; reverse right away if price allows.
+      Protective stop: 1 tick beyond price's last swing low/high, capped at MAX_RISK_PTS
+      (never skips a trade, the stop is just pulled in to the cap). Flat at 15:55.
+"""
+import os, sys
+import numpy as np, pandas as pd
+
+TICK, COST = 0.25, 0.75
+CAP = float(os.environ.get('MAX_RISK_PTS', '50'))
+MINR = 4.0
+
+
+def simulate_dsb(b, st, flat_hm=15 * 60 + 55, last_hm=15 * 60 + 30):
+    o, h, l, c, cc = b.o.values, b.h.values, b.l.values, b.c.values, b.cc.values
+    hm, n = b.hm.values, len(b)
+    ptr, dtr, dH, dL = st['ptr'], st['dtr'], st['dH'], st['dL']
+    trades, pos = [], None
+
+    def close(t, px, why):
+        nonlocal pos
+        pnl = pos['d'] * (px - pos['e']) - COST
+        trades.append(dict(entry=b.ts[pos['i']], exit=b.ts[t], side=pos['d'], e=pos['e'], risk=pos['risk'],
+                           pnl=pnl, R=pnl / pos['risk'], why=why, bars=t - pos['i'], reason=pos['reason'],
+                           fills=f"0|{b.ts[t].isoformat()}|1.0000|{px}|{why}"))
+        pos = None
+
+    def signal(t):
+        for d in (1, -1):
+            if dtr[t] != d or ptr[t] == -d: continue
+            if dtr[t - 1] != d: return d, 'delta trend turned'
+            if ptr[t - 1] == -d: return d, 'price stopped disagreeing'
+            lv = dH[t - 1] if d == 1 else dL[t - 1]
+            if not np.isnan(lv) and (cc[t] - lv) * d > 0 and (cc[t - 1] - lv) * d <= 0:
+                return d, 'delta broke its last swing'
+        return 0, ''
+
+    for t in range(1, n):
+        if pos:
+            d = pos['d']
+            if (d == 1 and l[t] <= pos['stop']) or (d == -1 and h[t] >= pos['stop']):
+                close(t, pos['stop'] if (o[t] - pos['stop']) * d > 0 else o[t], 'stop')
+            elif dtr[t] == -d:
+                close(t, c[t], 'delta broke structure')
+            elif hm[t] >= flat_hm or t == n - 1:
+                close(t, c[t], 'session end')
+        if pos is None and t + 1 < n and hm[t + 1] <= last_hm:
+            d, why = signal(t)
+            if d:
+                e = o[t + 1]
+                sl = st['pL'][t] - TICK if d == 1 else st['pH'][t] + TICK
+                risk = (e - sl) * d if not np.isnan(sl) else CAP
+                risk = min(max(risk, MINR), CAP)
+                pos = dict(i=t + 1, d=d, e=e, stop=e - d * risk, risk=risk, reason=why)
+                # the entry bar itself is checked on the next loop pass (t+1)
+    return trades
+
+
+if __name__ == '__main__':
+    # usage: MARKET_HOURS=1 TF=2 DATA=... ONLY=d1,d2 OUT=prefix python3 orderflow_delta_break.py
+    import orderflow_structure_strategy as S
+    rows = []
+    for ses in S.SESSIONS:
+        b = S.bars(ses)
+        if len(b) < 30: continue
+        st = S.state(b)
+        for tr in simulate_dsb(b, st):
+            tr['session'] = ses; rows.append(tr)
+    t = pd.DataFrame(rows)
+    out = os.environ.get('OUT', 'results/orderflow/dsb/dsb')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    t.to_csv(out + '_trades.csv', index=False)
+    if len(t):
+        g = t.groupby('session').pnl.agg(['count', 'sum'])
+        print(g.round(2).to_string()); print('TOTAL', len(t), 'trades', round(t.pnl.sum(), 2), 'pts', round(2 * t.pnl.sum(), 2), '$/MNQ')

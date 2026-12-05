@@ -14,8 +14,15 @@ import orderflow_structure_strategy as S
 from orderflow_structure import structure
 
 ses = sys.argv[1]; setup = sys.argv[2] if len(sys.argv) > 2 else 'PULLBACK'; tp = sys.argv[3] if len(sys.argv) > 3 else '2R'
-b = S.bars(ses); st = S.state(b); sig = S.signals(b, st, setup)
-trades = S.simulate(b, st, sig, tp, rth_only=S.RTH_TRADES)
+b = S.bars(ses); st = S.state(b)
+if setup == 'DSB':                     # delta structure-break model (orderflow_delta_break.py)
+    import orderflow_delta_break as DSB
+    trades = DSB.simulate_dsb(b, st); tp = 'hold'
+    sig = np.zeros(len(b), int)
+    for tr in trades: sig[list(b.ts).index(pd.Timestamp(tr['entry'])) - 1] = tr['side']
+else:
+    sig = S.signals(b, st, setup)
+    trades = S.simulate(b, st, sig, tp, rth_only=S.RTH_TRADES)
 if S.RTH_TRADES:                       # version B: show only the market-hours part (structure still from 18:00)
     keep = (b.hm >= 9 * 60) & (b.hm < 16 * 60)
     off = int(np.argmax(keep.values)); b = b[keep].reset_index(drop=True)
@@ -61,7 +68,7 @@ for k, tr in enumerate(trades, 1):
     ax[0].annotate('', xy=(i, b.l[i] - pad * 0.3 if d == 1 else b.h[i] + pad * 0.3), xytext=(i, y - d * pad * 2.2),
                    arrowprops=dict(arrowstyle='simpleo' if False else '-|>', color=GRN if d == 1 else RED, lw=2.2, mutation_scale=18))
     reason = ('price ' if st['pnewHL' if d == 1 else 'pnewLH'][i - 1] else '') + ('delta ' if st['dnewHL' if d == 1 else 'dnewLH'][i - 1] else '')
-    reason = reason.strip().replace(' ', '+') + (' new HL' if d == 1 else ' new LH') if setup == 'PULLBACK' else 'delta led, price flipped'
+    reason = reason.strip().replace(' ', '+') + (' new HL' if d == 1 else ' new LH') if setup == 'PULLBACK' else tr.get('reason', 'delta led, price flipped')
     ax[0].annotate(f"{'BUY' if d == 1 else 'SELL'} #{k}", (i, y - d * pad * 2.4), ha='center', va='top' if d == 1 else 'bottom',
                    fontsize=9, weight='bold', color=GRN if d == 1 else RED)
     j = j if j is not None else len(b) - 1
