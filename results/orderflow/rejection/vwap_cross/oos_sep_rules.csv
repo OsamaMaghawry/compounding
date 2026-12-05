@@ -1,0 +1,6 @@
+rule,ny_trades,ny_usd,all_usd
+frozen,19,427,-336
+no first 30 min,18,640,-123
+knife long only,16,412,-352
+longs need base (NY),9,-801,-1564
+open+knife long,15,624,-139

@@ -22,12 +22,13 @@ KNIFE   (buy the falling knife at support; mirror for sells):
 Exits ACCEPT/REJECT: 2R, or half at 1R + rest trails the last 2 bars (stop to breakeven).  KNIFE: VWAP, or half halfway.
 $250 risk per trade, 0.75 pt cost, one trade at a time per book, 3 losses -> book done for the day, flat 16:55."""
 import os, sys, inspect, numpy as np, pandas as pd
-os.environ.update(MARKET_HOURS='0', REJ_VWAP='session', REJ_LEVELS='ma,ma200,vp,hl,dev,or,round,pc', DATA='results/orderflow/nq_flow_1m_all.csv.gz',
+os.environ.update(MARKET_HOURS='0', REJ_VWAP='session', REJ_LEVELS='ma,ma200,vp,hl,dev,or,round,pc', DATA=os.environ.get('FLOW_DATA', 'results/orderflow/nq_flow_1m_all.csv.gz'),
                   REJ_ZONE='25', REJ_CONF='1')
 import orderflow_rejection as R
 S = R.S
 OUT = 'results/orderflow/rejection/vwap_cross/'; os.makedirs(OUT, exist_ok=True)
 DAYS = [d for d in sorted(pd.read_csv('results/orderflow/rejection/anatomy/signals_labelled.csv').session.unique()) if d >= '2026-10-05']
+if os.environ.get('OOS_DAYS'): DAYS = os.environ['OOS_DAYS'].split(',')     # out-of-sample run
 BIG = pd.read_csv('results/orderflow/nq_big_trades_10plus.csv.gz', usecols=['time', 'dir', 'size', 'px'])
 BT, NETX, KN_BUY, KN_FAR = 20, 40, 50, 1.5
 COST, RISK = .75, 250

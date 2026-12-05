@@ -1,0 +1,7 @@
+model,book,sessions,trades,win,usd,nq_usd,avg_R,max_dd,worst_day,best_day,green_days
+frozen model,NY,14,19,53%,427,4273,0.09,626,-378,595,7/11
+frozen model,overnight,14,9,33%,-763,-7632,-0.41,844,-478,298,2/5
+frozen model,both,14,28,46%,-336,-3359,-0.07,1045,-609,648,6/11
+v2,NY,14,5,40%,-604,-6038,-0.54,694,-259,70,2/5
+v2,overnight,14,9,33%,-763,-7632,-0.41,844,-478,298,2/5
+v2,both,14,14,36%,-1367,-13670,-0.46,1437,-701,298,3/7
