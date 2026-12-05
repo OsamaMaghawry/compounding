@@ -1,0 +1,25 @@
+period,setup,CAGR,excess_sharpe,max_dd
+2007-2026,COMBO 1 now (Alton 90 + sectors 10),12.6,0.85,-17.8
+2007-2026,Alton 90 + THEME 10 (ETF),12.1,0.82,-18.1
+2007-2026,Alton 80 + sectors 10 + THEME 10 (ETF),12.4,0.82,-17.9
+2007-2026,Alton 80 + THEME 20 (ETF),11.8,0.79,-18.5
+2007-2026,"Alton 80 + THEME 20 (research index, for reference)",13.2,0.87,-17.9
+2007-2026,SPY,10.9,0.55,-55.2
+2007-2014,COMBO 1 now (Alton 90 + sectors 10),9.6,0.68,-15.7
+2007-2014,Alton 90 + THEME 10 (ETF),8.8,0.63,-16.1
+2007-2014,Alton 80 + sectors 10 + THEME 10 (ETF),9.5,0.66,-17.9
+2007-2014,Alton 80 + THEME 20 (ETF),8.6,0.61,-18.5
+2007-2014,"Alton 80 + THEME 20 (research index, for reference)",9.7,0.67,-17.8
+2007-2014,SPY,7.0,0.38,-55.2
+2015-2026,COMBO 1 now (Alton 90 + sectors 10),14.7,0.97,-17.8
+2015-2026,Alton 90 + THEME 10 (ETF),14.4,0.95,-18.1
+2015-2026,Alton 80 + sectors 10 + THEME 10 (ETF),14.4,0.93,-17.6
+2015-2026,Alton 80 + THEME 20 (ETF),14.0,0.91,-17.9
+2015-2026,"Alton 80 + THEME 20 (research index, for reference)",15.6,1.01,-17.9
+2015-2026,SPY,13.7,0.7,-33.7
+2020-2026,COMBO 1 now (Alton 90 + sectors 10),20.6,1.17,-15.4
+2020-2026,Alton 90 + THEME 10 (ETF),20.8,1.18,-16.7
+2020-2026,Alton 80 + sectors 10 + THEME 10 (ETF),20.5,1.14,-16.5
+2020-2026,Alton 80 + THEME 20 (ETF),20.7,1.14,-17.7
+2020-2026,"Alton 80 + THEME 20 (research index, for reference)",22.9,1.25,-15.1
+2020-2026,SPY,15.3,0.67,-33.7
