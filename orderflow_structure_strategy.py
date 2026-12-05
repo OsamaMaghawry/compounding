@@ -47,7 +47,9 @@ MAXR = float(os.environ.get('MAX_RISK_PTS', '0'))
 # STRUCT_EXIT: extra exit when the structure turns against an open trade (closes at that bar's close)
 #   E1 = delta trend turns against the trade      E2 = price confirms a swing against it (LH for a buy, HL for a sell)
 #   E3 = price trend turns against the trade      combine with '+', e.g. 'E1+E3'.  Empty = no extra exit.
-STRUCT_EXIT = set(filter(None, os.environ.get('STRUCT_EXIT', '').split('+')))
+#   'A&B' = exit only when BOTH have happened (E2 counts if price confirmed an opposing swing any time since entry),
+#   e.g. 'E1&E2' or 'E1&E3'.
+STRUCT_EXIT = [set(r.split('&')) for r in filter(None, os.environ.get('STRUCT_EXIT', '').split('+'))]
 # ENTRY_N1=1: also enter the moment price and delta come to agree, if the latest swing in BOTH already points
 #   that way (a LH confirmed in price and in delta within the last 30 minutes for a sell; HL for a buy).
 ENTRY_N1 = os.environ.get('ENTRY_N1') == '1'
@@ -153,8 +155,10 @@ def simulate(b, st, sig, tp, rth_only=False):
                         if tp in ('1R+TRAIL', 'ATR', 'SWING', 'DYNAMIC'): pos['trail'] = True
                 if pos['q'] > 1e-9:
                     dflip = st['dtr'][t] == -d
-                    sx = ('E1' in STRUCT_EXIT and dflip) or ('E3' in STRUCT_EXIT and st['ptr'][t] == -d) or \
-                         ('E2' in STRUCT_EXIT and st['pnewLH' if d == 1 else 'pnewHL'][t])
+                    if st['pnewLH' if d == 1 else 'pnewHL'][t]: pos['e2seen'] = True
+                    cond = {'E1': dflip, 'E3': st['ptr'][t] == -d,
+                            'E2': st['pnewLH' if d == 1 else 'pnewHL'][t] if all(len(r) == 1 for r in STRUCT_EXIT) else pos.get('e2seen', False)}
+                    sx = any(all(cond[k] for k in r) for r in STRUCT_EXIT)
                     if sx:
                         pos['fills'].append((t, pos['q'], c[t], 'close'))
                         pos['pnl'] += pos['q'] * d * (c[t] - pos['e']); pos['q'] = 0; pos['why'] = 'structure exit'
