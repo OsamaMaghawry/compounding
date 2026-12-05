@@ -1,0 +1,60 @@
+by,book,setup,side_,period,trades,win,usd,time,conf
+book+setup+side_,NY,FLIP,SELL,normal (Oct + Dec 1-4),1,100%,369,,
+book+setup+side_,NY,KNIFE,BUY,Nov,9,78%,2905,,
+book+setup+side_,NY,KNIFE,BUY,normal (Oct + Dec 1-4),2,50%,1251,,
+book+setup+side_,NY,KNIFE,SELL,Nov,6,33%,-34,,
+book+setup+side_,NY,KNIFE,SELL,normal (Oct + Dec 1-4),5,40%,-441,,
+book+setup+side_,NY,PUSHFAIL,BUY,Nov,12,50%,1325,,
+book+setup+side_,NY,PUSHFAIL,BUY,normal (Oct + Dec 1-4),16,44%,-228,,
+book+setup+side_,NY,PUSHFAIL,SELL,Nov,20,60%,2084,,
+book+setup+side_,NY,PUSHFAIL,SELL,normal (Oct + Dec 1-4),20,60%,2318,,
+book+setup+side_,NY,REVERSE,BUY,Nov,1,100%,322,,
+book+setup+side_,NY,REVERSE,SELL,Nov,1,100%,204,,
+book+setup+side_,NY,REVERSE,SELL,normal (Oct + Dec 1-4),1,0%,-238,,
+book+setup+side_,NY,WEAK-REVERSE,BUY,Nov,1,100%,427,,
+book+setup+side_,NY,WEAK-REVERSE,BUY,normal (Oct + Dec 1-4),2,50%,222,,
+book+setup+side_,NY,WEAK-REVERSE,SELL,Nov,6,50%,-21,,
+book+setup+side_,overnight,KNIFE,SELL,Nov,3,33%,-468,,
+book+setup+side_,overnight,PUSHFAIL,BUY,Nov,7,71%,1277,,
+book+setup+side_,overnight,PUSHFAIL,BUY,normal (Oct + Dec 1-4),4,50%,-205,,
+book+setup+side_,overnight,PUSHFAIL,SELL,Nov,13,31%,-800,,
+book+setup+side_,overnight,PUSHFAIL,SELL,normal (Oct + Dec 1-4),8,75%,1171,,
+book+setup+side_,overnight,REVERSE,BUY,Nov,1,100%,15,,
+time,,,,Nov,43,65%,6595,10-14,
+time,,,,normal (Oct + Dec 1-4),36,61%,5068,10-14,
+time,,,,Nov,4,75%,783,14-16,
+time,,,,normal (Oct + Dec 1-4),6,17%,-1029,14-16,
+time,,,,Nov,9,22%,-165,9:30-10,
+time,,,,normal (Oct + Dec 1-4),5,20%,-786,9:30-10,
+time,,,,Nov,24,46%,24,overnight,
+time,,,,normal (Oct + Dec 1-4),12,67%,966,overnight,
+book+conf,NY,,,Nov,15,40%,734,,at VWAP/band
+book+conf,NY,,,normal (Oct + Dec 1-4),12,75%,1561,,at VWAP/band
+book+conf,NY,,,Nov,1,100%,232,,at VWAP/band + higher low
+book+conf,NY,,,normal (Oct + Dec 1-4),4,25%,-372,,at VWAP/band + higher low
+book+conf,NY,,,Nov,4,50%,382,,at VWAP/band + lower high
+book+conf,NY,,,normal (Oct + Dec 1-4),1,0%,-233,,at VWAP/band + lower high
+book+conf,NY,,,Nov,4,75%,1315,,at higher low
+book+conf,NY,,,normal (Oct + Dec 1-4),6,33%,-242,,at higher low
+book+conf,NY,,,Nov,8,75%,746,,at lower high
+book+conf,NY,,,normal (Oct + Dec 1-4),13,54%,1376,,at lower high
+book+conf,NY,,,Nov,1,100%,322,,big trades
+book+conf,NY,,,normal (Oct + Dec 1-4),1,0%,-238,,big trades
+book+conf,NY,,,Nov,2,50%,1025,,cons
+book+conf,NY,,,Nov,1,100%,204,,delta
+book+conf,NY,,,normal (Oct + Dec 1-4),1,100%,369,,delta
+book+conf,NY,,,Nov,13,62%,1846,,reversal candle
+book+conf,NY,,,normal (Oct + Dec 1-4),7,43%,810,,reversal candle
+book+conf,NY,,,Nov,7,57%,406,,weakness
+book+conf,NY,,,normal (Oct + Dec 1-4),2,50%,222,,weakness
+book+conf,overnight,,,Nov,6,50%,422,,at VWAP/band
+book+conf,overnight,,,normal (Oct + Dec 1-4),4,50%,-31,,at VWAP/band
+book+conf,overnight,,,Nov,1,0%,-233,,at VWAP/band + higher low
+book+conf,overnight,,,Nov,1,0%,-213,,at VWAP/band + lower high
+book+conf,overnight,,,Nov,5,80%,1256,,at higher low
+book+conf,overnight,,,normal (Oct + Dec 1-4),2,50%,-30,,at higher low
+book+conf,overnight,,,Nov,7,29%,-755,,at lower high
+book+conf,overnight,,,normal (Oct + Dec 1-4),6,83%,1027,,at lower high
+book+conf,overnight,,,Nov,2,50%,-232,,cons
+book+conf,overnight,,,Nov,1,100%,15,,delta
+book+conf,overnight,,,Nov,1,0%,-236,,reversal candle
