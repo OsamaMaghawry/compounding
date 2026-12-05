@@ -1,0 +1,10 @@
+hours    setup       tp  trades  NQ_pct  QQQ_pct  TQQQ_pct  QQQ_win  TQQQ_win
+  RTH PULLBACK 1R+TRAIL       4    1.15     1.00      3.22     0.75      0.75
+  RTH PULLBACK       2R       4    1.79     1.71      5.44     1.00      1.00
+  RTH PULLBACK      ATR       4    0.79     0.73      2.35     0.75      0.75
+  RTH PULLBACK    DELTA       4    0.88     0.75      2.46     0.75      0.75
+  RTH PULLBACK  DYNAMIC       4    1.15     1.00      3.22     0.75      0.75
+  RTH PULLBACK    SWING       4    1.27     1.16      3.71     0.75      0.75
+  RTH PULLBACK    TRAIL       4    1.03     0.87      2.83     0.75      0.75
+
+correlation of per-trade % (NQ vs QQQ): 0.999  TQQQ/QQQ ratio: 3.14
