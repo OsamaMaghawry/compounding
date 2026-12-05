@@ -5,14 +5,14 @@
 # score = w(corr) * corr * expected (w = 3 if corr > .7, 2 if > .5, else 1); buy top 10; hold 21 trading days; 5% stop on close.
 import os, sys, json, gzip, numpy as np, pandas as pd
 UNI = sys.argv[1] if len(sys.argv) > 1 else "large"
-D = "/home/user/market-data/daily_us"
-UFILE = {"large": "results/seasonality_us/universe_top500_monthly.csv.gz", "small": "results/seasonality_us/universe_small_monthly.csv.gz"}[UNI]
-LIQ = {"large": 5e6, "small": 1e6}[UNI]            # 20-day average $ traded per day
-COST = {"large": 0.001, "small": 0.003}[UNI]        # round trip
-BENCH = {"large": "SPY", "small": "IWM"}[UNI]
+D = "/home/user/market-data/egx_daily" if UNI == "egx" else "/home/user/market-data/daily_us"
+UFILE = {"large": "results/seasonality_us/universe_top500_monthly.csv.gz", "small": "results/seasonality_us/universe_small_monthly.csv.gz", "egx": "results/seasonality_us/universe_egx_all.csv.gz"}[UNI]
+LIQ = float(os.environ.get("LIQ", {"large": 5e6, "small": 1e6, "egx": 10e6}[UNI]))            # 20-day average $ traded per day
+COST = float(os.environ.get("COST", {"large": 0.001, "small": 0.003, "egx": 0.01}[UNI]))        # round trip
+BENCH = {"large": "SPY", "small": "IWM", "egx": "EGX30"}[UNI]
 HOLD, NPICK, STOP = 21, 10, 5.0
 YW = [(3, .30), (5, .20), (7, .15), (10, .15), (15, .10), (20, .10)]
-OUT = f"results/seasonality_us/{UNI}"; os.makedirs(OUT, exist_ok=True)
+OUT = f"results/seasonality_us/{UNI}" + os.environ.get("TAG", ""); os.makedirs(OUT, exist_ok=True)
 
 def load(c):
     p = f"{D}/{c}.json.gz"
@@ -23,10 +23,10 @@ def load(c):
     df = df[~df.index.duplicated()].sort_index(); df = df[df.a > 0]
     return df
 
-spy = load("SPY"); cal = spy.index[spy.index >= "1995-01-01"]
+spy = load("EGX30" if UNI == "egx" else "SPY"); cal = spy.index[spy.index >= "1995-01-01"]
 rank_in_year = pd.Series(cal.groupby(cal.year).__iter__ and 0, index=cal)
 rank_in_year = pd.Series(np.concatenate([np.arange(len(g)) for _, g in pd.Series(cal, index=cal).groupby(cal.year)]), index=cal)
-U = pd.read_csv(UFILE, parse_dates=["month_end"]); members = U.groupby("month_end").code.apply(set)
+U = pd.read_csv(UFILE, parse_dates=["month_end"], dtype={"code": str}, keep_default_na=False); members = U.groupby("month_end").code.apply(set)
 codes = sorted(U.code.unique())
 
 class S:  # one stock, precomputed
@@ -49,7 +49,8 @@ class S:  # one stock, precomputed
 class Multi:  # a ticker's history split at impossible jumps (reused tickers / bad data) into separate companies
     def __init__(m, df):
         r = df.a.pct_change().values
-        brk = np.where((r > 1.0) | (r < -0.75))[0]
+        hi, lo = (0.6, -0.5) if UNI == "egx" else (1.0, -0.75)
+        brk = np.where((r > hi) | (r < lo))[0]
         cuts = [0] + list(brk) + [len(df)]
         m.segs = [S(df.iloc[a:b]) for a, b in zip(cuts[:-1], cuts[1:]) if b - a >= 60]
     def pick(m, t):
@@ -106,12 +107,13 @@ for k in starts:
         if sg is None: continue
         r_stop, r_hold = outcome(s, i, ends)
         cand.append((c, sg[0], sg[1], r_stop, r_hold))
+    if len(cand) < NPICK * 2: continue
     C = pd.DataFrame(cand, columns=["code", "exp", "corr", "r_stop", "r_hold"])
     C["cw"] = np.where(C["corr"] > .7, 3, np.where(C["corr"] > .5, 2, 1)); C["score"] = C.cw * C["corr"] * C.exp
     egx = C[(C.exp > 0) & (C["corr"] >= 0.4)].nlargest(NPICK, "score")
     exp_only = C[C.exp > 0].nlargest(NPICK, "exp")
     worst = C.nsmallest(NPICK, "exp")
-    b = spy if BENCH == "SPY" else load(BENCH)
+    b = spy if BENCH in ("SPY", "EGX30") else load(BENCH)
     bj = lambda d: b.a.iloc[b.index.searchsorted(d, side="right") - 1]
     rows.append(dict(start=t, end=ends[-1], n_universe=len(C), n_qualified=int(((C.exp > 0) & (C["corr"] >= .4)).sum()),
                      egx=egx.r_stop.sum() / NPICK - COST * len(egx) / NPICK, egx_nostop=egx.r_hold.sum() / NPICK - COST * len(egx) / NPICK,
