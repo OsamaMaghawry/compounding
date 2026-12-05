@@ -82,6 +82,10 @@ def structure(h, l, c, o=None, anchor_open=None):
     swing high AND low, so the first swing after it is already a LH/HH (HL/LL) compared with the open.
     E.g. delta opens with high +124, swings to a low, bounces to a high below +124 = lower high."""
     if anchor_open is None: anchor_open = os.environ.get('STRUCT_ANCHOR') == 'open'
+    # STRUCT_START=break: with no trend yet, the first break of a REAL confirmed swing high (low) starts an
+    # uptrend (downtrend). The opening candle labels the first swings but breaking it starts nothing.
+    start_break = os.environ.get('STRUCT_START') == 'break'
+    cH = cL = None                                   # last real (confirmed) swing high / low
     if o is None: o = np.r_[c[0], c[:-1]]       # no open given: use previous close
     sw = zigzag(o, h, l, c)
     lab, lastH, lastL = [], None, None
@@ -96,12 +100,15 @@ def structure(h, l, c, o=None, anchor_open=None):
     if anchor_open and len(h): H, L = h[0], l[0]
     for t in range(len(c)):
         while j < len(sw) and sw[j][1] <= t:
-            if sw[j][3] == 'H': prevH, H = H, sw[j][2]
-            else: prevL, L = L, sw[j][2]
+            if sw[j][3] == 'H': prevH, H = H, sw[j][2]; cH = H
+            else: prevL, L = L, sw[j][2]; cL = L
             j += 1
         # crossing the last higher low ends the uptrend AND starts a downtrend (mirror)
         if st == 1 and L is not None and l[t] < L: st = -1
         elif st == -1 and H is not None and h[t] > H: st = 1
+        elif st == 0 and start_break and (cL is not None and l[t] < cL or cH is not None and h[t] > cH):
+            dn = cL is not None and l[t] < cL; up = cH is not None and h[t] > cH
+            st = (1 if c[t] >= o[t] else -1) if (dn and up) else (1 if up else -1)
         elif st == 0 and L is not None and prevL is not None and L > prevL and H is not None and h[t] > H:
             st = 1                                                  # HL in, breaks above last high
         elif st == 0 and H is not None and prevH is not None and H < prevH and L is not None and l[t] < L:
