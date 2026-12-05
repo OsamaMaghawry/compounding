@@ -18,7 +18,22 @@ import numpy as np, pandas as pd
 MIN = int(os.environ.get('SWING_MIN', '3'))   # opposite-colour candles needed to confirm a swing
 
 
-def zigzag(o, h, l, c, nmin=MIN):
+# SWING_ENGULF=1: a swing is ALSO confirmed when a candle closes beyond the far end of the pivot candle
+#   (a close above the swing-low candle's high / below the swing-high candle's low) after at least N opposite-colour
+#   candles, even before 3 of them.
+ENGULF = int(os.environ.get('SWING_ENGULF', '0'))   # value = min opposite-colour candles needed with the close-beyond (1, 2)
+# SWING_ENGULF_OPEN=1: the close-beyond confirmation is used only at the session start, until the first swing confirmed
+#   the normal way (3 opposite candles). Fixes one-way opens (Nov 5) without adding small wiggles later in the day.
+ENGULF_OPEN = os.environ.get('SWING_ENGULF_OPEN') == '1'
+# SWING_TIME=N: an extreme is also a swing once N candles have passed without a new extreme
+#   (owner: a correction can be in price OR time; candle colours do not matter for the time one).
+# SWING_ORIGIN=1: if a leg breaks back through the swing it started from (an up leg trading below its swing low),
+#   the leg's extreme is confirmed as a swing at that bar (the lower high before the break).
+TIMEN = int(os.environ.get('SWING_TIME', '0'))
+ORIGIN = os.environ.get('SWING_ORIGIN') == '1'
+
+
+def zigzag(o, h, l, c, nmin=MIN, engulf=None):
     """Owner's 3-bar zigzag, same rule for price and delta candles.
     up bar = green candle (close > open), down bar = red candle (close < open).
     In an up leg the swing high is the highest high so far. Once nmin red candles have
@@ -26,6 +41,11 @@ def zigzag(o, h, l, c, nmin=MIN):
     the high is a SWING HIGH and the leg turns down. Mirror for down legs.
     e.g. 4 green bars up -> 3 red bars down = swing high; green bars breaking it = HH.
     Returns list of (idx_of_extreme, confirm_idx, price, 'H'/'L')."""
+    engulf = ENGULF if engulf is None else engulf
+    eng_until = len(h)
+    if engulf and ENGULF_OPEN:                 # only before the first swing the normal 3-candle rule confirms
+        base = zigzag(o, h, l, c, nmin, 0)
+        eng_until = base[0][1] if base else len(h)
     up = c > o; dn = c < o
     sw, d, ext, cnt = [], 0, 0, 0
     for t in range(1, len(h)):
@@ -40,7 +60,10 @@ def zigzag(o, h, l, c, nmin=MIN):
         # confirm; a confirmation can immediately complete the next leg too, so loop.
         # After a flip, the new leg's extreme is searched AFTER the old one, and the
         # opposite-colour candles already printed since it are counted (not lost).
-        while cnt >= nmin and t > ext:
+        while t > ext and (cnt >= nmin or (engulf and t < eng_until and cnt >= engulf
+                                           and (c[t] < l[ext] if d == 1 else c[t] > h[ext]))
+                           or (TIMEN and t - ext >= TIMEN)
+                           or (ORIGIN and sw and (l[t] < sw[-1][2] if d == 1 else h[t] > sw[-1][2]))):
             if d == 1:
                 sw.append((ext, t, h[ext], 'H')); d = -1
                 ext = ext + 1 + int(np.argmin(l[ext + 1:t + 1]))
