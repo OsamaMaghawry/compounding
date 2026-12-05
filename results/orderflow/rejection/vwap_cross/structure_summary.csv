@@ -1,0 +1,7 @@
+model,trades,win,usd,nq_usd,max_dd,aug_unseen,sep_unseen,oct,nov,dec,calm,active,capit_n,capit_usd
+"recommended now (no open, calm: no overnight)",162,54%,11693,116930,1231,-359,640,1812,6984,2617,-389,12082,,
++ structure: location rules,96,51%,5787,57871,1756,172,-301,-363,4074,2205,-1285,7072,,
++ structure: location + structure exits,95,51%,6443,64435,1935,-141,-55,-693,5024,2309,-1682,8125,,
++ structure: location + exits + CAPITULATION,110,50%,5799,57992,2932,-349,-277,-1365,5723,2067,-2111,7910,16.0,-415.0
+"structure full, NO VIX rule",152,49%,5635,56350,2206,-1653,150,-224,5295,2067,-2275,7910,47.0,-1073.0
+CAPITULATION only added (no other change),177,53%,11058,110582,1455,-567,418,1139,7683,2385,-819,11877,16.0,-415.0

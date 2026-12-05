@@ -1,0 +1,14 @@
+{'model': 'recommended now (no open, calm: no overnight)', 'trades': 162, 'win': '54%', 'usd': 11693, 'nq_usd': 116930, 'max_dd': 1231, 'aug_unseen': -359, 'sep_unseen': 640, 'oct': 1812, 'nov': 6984, 'dec': 2617, 'calm': -389, 'active': 12082}
+{'model': '+ structure: location rules', 'trades': 96, 'win': '51%', 'usd': 5787, 'nq_usd': 57871, 'max_dd': 1756, 'aug_unseen': 172, 'sep_unseen': -301, 'oct': -363, 'nov': 4074, 'dec': 2205, 'calm': -1285, 'active': 7072}
+{'model': '+ structure: location + structure exits', 'trades': 95, 'win': '51%', 'usd': 6443, 'nq_usd': 64435, 'max_dd': 1935, 'aug_unseen': -141, 'sep_unseen': -55, 'oct': -693, 'nov': 5024, 'dec': 2309, 'calm': -1682, 'active': 8125}
+{'model': '+ structure: location + exits + CAPITULATION', 'trades': 110, 'win': '50%', 'usd': 5799, 'nq_usd': 57992, 'max_dd': 2932, 'aug_unseen': -349, 'sep_unseen': -277, 'oct': -1365, 'nov': 5723, 'dec': 2067, 'calm': -2111, 'active': 7910, 'capit_n': 16, 'capit_usd': -415}
+{'model': 'structure full, NO VIX rule', 'trades': 152, 'win': '49%', 'usd': 5635, 'nq_usd': 56350, 'max_dd': 2206, 'aug_unseen': -1653, 'sep_unseen': 150, 'oct': -224, 'nov': 5295, 'dec': 2067, 'calm': -2275, 'active': 7910, 'capit_n': 47, 'capit_usd': -1073}
+{'model': 'CAPITULATION only added (no other change)', 'trades': 177, 'win': '53%', 'usd': 11058, 'nq_usd': 110582, 'max_dd': 1455, 'aug_unseen': -567, 'sep_unseen': 418, 'oct': 1139, 'nov': 7683, 'dec': 2385, 'calm': -819, 'active': 11877, 'capit_n': 16, 'capit_usd': -415}
+                                        model  trades win   usd  nq_usd  max_dd  aug_unseen  sep_unseen   oct  nov  dec  calm  active  capit_n  capit_usd
+recommended now (no open, calm: no overnight)     162 54% 11693  116930    1231        -359         640  1812 6984 2617  -389   12082      NaN        NaN
+                  + structure: location rules      96 51%  5787   57871    1756         172        -301  -363 4074 2205 -1285    7072      NaN        NaN
+      + structure: location + structure exits      95 51%  6443   64435    1935        -141         -55  -693 5024 2309 -1682    8125      NaN        NaN
+ + structure: location + exits + CAPITULATION     110 50%  5799   57992    2932        -349        -277 -1365 5723 2067 -2111    7910     16.0     -415.0
+                  structure full, NO VIX rule     152 49%  5635   56350    2206       -1653         150  -224 5295 2067 -2275    7910     47.0    -1073.0
+    CAPITULATION only added (no other change)     177 53% 11058  110582    1455        -567         418  1139 7683 2385  -819   11877     16.0     -415.0
+sessions 73
