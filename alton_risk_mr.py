@@ -30,14 +30,30 @@ def signals(model, h):
     return s.rename(columns={f"{model}_signal": "sig", f"{model}_conf": "conf"})[["d", "sig", "conf"]]
 
 
+PAUSE_RULE = os.environ.get("PAUSE_RULE", "0") == "1"   # flip during days 1-3: pause until the same strong signal twice
+
+
 def alton(s, th):
     direction, day, st, prog, rows, sw = None, 3, 0.0, 0.0, [], 0
+    paused, last = False, None
     for r in s.itertuples():
+        strong = r.conf >= th
         if direction is None:
             direction, prog = r.sig, (100.0 if r.sig == "BUY" else 0.0)
-        elif r.sig != direction and r.conf >= th:
+        elif PAUSE_RULE and paused:
+            if strong and last == r.sig:
+                paused, last = False, None
+                if r.sig != direction:
+                    st, direction, day, sw = prog, r.sig, 1, sw + 1
+                else:
+                    day = min(day + 1, 3)
+            else:
+                last = r.sig if strong else None
+        elif r.sig != direction and strong and PAUSE_RULE and day < 3:
+            paused, last = True, r.sig
+        elif r.sig != direction and strong:
             st, direction, day, sw = prog, r.sig, 1, sw + 1
-        elif day < 3:
+        elif r.sig == direction and day < 3:
             day += 1
         prog = st + ((100.0 if direction == "BUY" else 0.0) - st) * min(day, 3) / 3
         w = {t: .995 * prog / 100 * x for t, x in W.items()}

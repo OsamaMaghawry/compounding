@@ -84,6 +84,9 @@ ALTON_CASH_RESERVE_PCT = 0.5        # % of equity kept out of Alton when fully i
 ALTON_REBALANCE_TOLERANCE = 0.20    # a ticker is only traded when it is more than 20% away from its target value
 MIN_TRADE_VALUE = 500               # never place an Alton order smaller than this ($) - except selling out to zero
 MIN_CONFIDENCE_TO_SWITCH = 0.65     # a BUY/SELL flip with less than 65% confidence is ignored (your original confidence_threshold)
+PAUSE_ON_FLIP_DURING_CYCLE = True   # True = a flip during the 3 execution days pauses (no trading, hold) until the same
+                                    # strong signal comes on two days in a row; after the 3 days a flip executes the same day.
+                                    # False = a flip always starts the new cycle the same day
 SH_HEDGE_ENABLED = True             # normal mode: SELL cycles build the monthly SH hedge (SH_MONTHLY_ALLOCATION)
 ORDER_WAIT_MINUTES = 30             # how long to wait for orders to fill before cancelling what is left
 ORDER_MARKET_AFTER_MINUTES = 10     # regular session: an order still open after this many minutes becomes a market order
@@ -928,7 +931,8 @@ class StrategyStateManager:
 
     def _save_state(self, state):
         state['last_updated'] = datetime.now().isoformat()
-        state['state_description'] = self.STATE_DESCRIPTIONS.get(state.get('state'), 'Unknown')
+        state['state_description'] = ("Paused - direction unclear, holding" if str(state.get('state', '')).startswith('PAUSED')
+                                      else self.STATE_DESCRIPTIONS.get(state.get('state'), 'Unknown'))
         try:
             with open(self.state_file, 'w') as f:
                 json.dump(state, f, indent=2, default=str)
@@ -2788,28 +2792,64 @@ def alton_capital(api, portfolio):
 def plan_cycle_step(state, today_signal, confidence, current_date):
     """
     Decide today's position in the 3-day cycle.
-    A new cycle starts when the signal flips. Each following trading day moves one step
-    (1/3 of the way) from where the cycle started to 100% (BUY) or 0% (SELL).
-    Running again on the same day never adds a step.
+    - A signal flip (>= MIN_CONFIDENCE_TO_SWITCH) after a completed cycle starts a new cycle the SAME day.
+    - A flip DURING a cycle (days 1-3) pauses: no trading, the position is held. The direction is clear when the same
+      signal (>= MIN_CONFIDENCE_TO_SWITCH) comes on two trading days in a row: the new direction -> a new cycle starts
+      that day; the old direction -> the old cycle continues from where it stopped. A signal going back and forth, or one
+      below the threshold, keeps holding.
+    - Each trading day of a cycle moves one step (1/3 of the way) from where the cycle started to 100% (BUY) or 0% (SELL).
+    Running again on the same day never adds a step or counts as a second day.
     """
     direction = state.get('direction')
     day = int(state.get('current_day', execution_days))
     start_pct = float(state.get('start_pct', state.get('progress_pct', 0)))
     cycle_start_date = state.get('cycle_start_date')
     last_step_date = state.get('last_step_date')
+    paused = bool(state.get('paused', False))
+    pause_last = state.get('pause_last')                  # {'date': ..., 'signal': ...}: last strong signal while paused
+    pause_date = state.get('pause_date')
+    strong = confidence >= MIN_CONFIDENCE_TO_SWITCH
     new_cycle = False
 
-    if today_signal != direction and confidence >= MIN_CONFIDENCE_TO_SWITCH:
+    def start_new_cycle(sig):
+        nonlocal start_pct, direction, day, cycle_start_date, last_step_date, new_cycle
         start_pct = float(state.get('progress_pct', 0))
-        direction = today_signal
-        day = 1
-        cycle_start_date = current_date
+        direction, day, cycle_start_date, last_step_date, new_cycle = sig, 1, current_date, current_date, True
+
+    if paused:
+        if last_step_date == current_date:
+            note = f"PAUSED since {pause_date} (already checked today) - holding, waiting for a clear direction"
+        elif strong and pause_last and pause_last.get('signal') == today_signal and pause_last.get('date') != current_date:
+            paused, pause_last = False, None
+            if today_signal != direction:
+                start_new_cycle(today_signal)
+                note = f"{today_signal} again ({confidence:.0%}) - direction clear: new {execution_days}-day {today_signal} cycle starts today"
+            else:
+                day = min(day + 1, execution_days); last_step_date = current_date
+                note = f"{today_signal} again ({confidence:.0%}) - direction clear: {direction} cycle continues, day {day} of {execution_days}"
+        else:
+            if strong:
+                pause_last = {'date': current_date, 'signal': today_signal}
+                note = f"PAUSED since {pause_date}: {today_signal} ({confidence:.0%}) - needs the same signal tomorrow; holding"
+            else:
+                pause_last = None
+                note = f"PAUSED since {pause_date}: {today_signal} at {confidence:.0%} is not clear - holding"
+            last_step_date = current_date
+    elif (PAUSE_ON_FLIP_DURING_CYCLE and today_signal != direction and strong and day < execution_days
+          and last_step_date != current_date):
+        paused, pause_date = True, current_date
+        pause_last = {'date': current_date, 'signal': today_signal}
         last_step_date = current_date
-        new_cycle = True
-        note = f"Signal flipped to {today_signal} - new {execution_days}-day cycle started"
-    elif today_signal != direction:
+        note = (f"{today_signal} ({confidence:.0%}) in the middle of the {direction} cycle ({day} of {execution_days} days done) - "
+                f"PAUSE: no trading today, holding; reverses only if {today_signal} comes again tomorrow")
+    elif today_signal != direction and strong and last_step_date != current_date:
+        start_new_cycle(today_signal)
+        note = f"Signal flipped to {today_signal} - new {execution_days}-day cycle started today"
+    elif today_signal != direction and not strong:
         note = (f"{today_signal} signal at {confidence:.0%} is below the {MIN_CONFIDENCE_TO_SWITCH:.0%} "
                 f"needed to switch - keeping the {direction} position")
+    elif today_signal != direction:
+        note = f"{direction} - already checked today"
     elif day < execution_days and last_step_date != current_date:
         day += 1
         last_step_date = current_date
@@ -2827,6 +2867,8 @@ def plan_cycle_step(state, today_signal, confidence, current_date):
     else:
         state_name = f"{'BUYING' if direction == 'BUY' else 'SELLING'}_DAY_{day}"
 
+    if paused:
+        state_name = f"PAUSED_{'BUYING' if direction == 'BUY' else 'SELLING'}_DAY_{day}"
     return {
         'direction': direction,
         'current_day': day,
@@ -2834,8 +2876,11 @@ def plan_cycle_step(state, today_signal, confidence, current_date):
         'progress_pct': progress_pct,
         'cycle_start_date': cycle_start_date,
         'last_step_date': last_step_date,
-        'cycle_complete': day >= execution_days,
+        'cycle_complete': day >= execution_days and not paused,
         'state': state_name,
+        'paused': paused,
+        'pause_last': pause_last,
+        'pause_date': pause_date if paused else None,
     }, new_cycle, note
 
 def build_alton_orders(capital, prices, account_qty, progress_pct):
@@ -3596,6 +3641,10 @@ def trading_strategy(api, portfolio, transaction_log, api_key):
     # 4. Orders on everything the account holds in the Alton tickers
     # ----------------------------------------------------------------
     rows, orders, hedge_note, sh_allocation = build_alton_orders(capital, prices, account_qty, plan['progress_pct'])
+    if plan.get('paused'):                                          # paused: Alton does not trade at all today
+        orders = []
+        for r in rows:
+            r['action'] = "Hold (PAUSED - direction unclear)"
     print(f"\n📒 ALTON: capital ${capital:,.2f} | {hedge_note}")
     for r in rows:
         print(f"  {r['ticker']}: {r['qty']:.4f} sh = ${r['value']:,.2f} | target ${r['target']:,.2f} | {r['action']}")
@@ -3670,7 +3719,9 @@ def trading_strategy(api, portfolio, transaction_log, api_key):
     # ----------------------------------------------------------------
     # 6. Daily email
     # ----------------------------------------------------------------
-    if plan['cycle_complete']:
+    if plan.get('paused'):
+        status = "PAUSED - holding until the direction is clear"
+    elif plan['cycle_complete']:
         status = f"Holding - {'fully invested' if plan['direction'] == 'BUY' else 'in Alton cash'}"
     else:
         status = f"{plan['direction']} day {plan['current_day']}/{execution_days}"
@@ -3710,7 +3761,7 @@ if __name__ == "__main__":
 
             print("\n" + "="*60)
             print("ALTON RS HYBRID MODEL - EQUITY-BASED ALTON & 3-DAY CYCLES")
-            print("Code version: 2026-12-03e COMBO 1 + all orders at once + live log (alton_run_log.txt) + orders never stuck")
+            print("Code version: 2026-12-04 COMBO 1 + pause rule (flip during days 1-3) + all orders at once + live log")
             print(f"Alton: {(1-rs_allocation_percentage)*100:.0f}% | RS: {rs_allocation_percentage*100:.0f}%")
             print(f"Cash Reserve: {ALTON_CASH_RESERVE_PCT:.1f}% | Execution Days: {execution_days}")
             print(f"Min Confidence To Switch: {MIN_CONFIDENCE_TO_SWITCH*100:.0f}%")
