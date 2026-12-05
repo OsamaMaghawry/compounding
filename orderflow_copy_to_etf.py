@@ -15,8 +15,11 @@ Results are in % of the position (no leverage beyond TQQQ's own 3x).
 """
 import numpy as np, pandas as pd
 
-TR = pd.concat([pd.read_csv(f'results/orderflow/{f}_trades.csv') for f in
-                ('structure_strategy', 'nov3d_structure_strategy', 'nov5_9_structure_strategy')], ignore_index=True)
+import os
+PFX = os.environ.get('PFX', '')            # 'mh_' = market-hours-only strategy runs
+SRC = ('structure_strategy', 'nov3d_structure_strategy', 'nov5_9_structure_strategy') if not PFX else \
+      ('mh_sep_structure_strategy', 'mh_nov3d_structure_strategy', 'mh_nov5_9_structure_strategy')
+TR = pd.concat([pd.read_csv(f'results/orderflow/{f}_trades.csv') for f in SRC], ignore_index=True)
 TR = TR[TR.hours == 'GLOBEX']          # the RTH filter is applied below on the ETF side
 nq = pd.concat([pd.read_csv(f) for f in ('results/orderflow/nq_flow_1m_4days.csv',
                                          'results/orderflow/nq_flow_1m_nov3d.csv.gz',
@@ -67,7 +70,7 @@ def copy_trade(row, sym, mode):
 
 
 rows, trades = [], []
-for mode in ('RTH', 'EXT'):
+for mode in (('RTH',) if PFX else ('RTH', 'EXT')):
     for (setup, tp), g in TR.groupby(['setup', 'tp']):
         res = {'QQQ': [], 'TQQQ': []}; nqp = []
         for _, r in g.iterrows():
@@ -82,8 +85,8 @@ for mode in ('RTH', 'EXT'):
         rows.append(dict(hours=mode, setup=setup, tp=tp, trades=n, NQ_pct=f(nqp), QQQ_pct=f(res['QQQ']),
                          TQQQ_pct=f(res['TQQQ']), QQQ_win=w(res['QQQ']), TQQQ_win=w(res['TQQQ'])))
 R = pd.DataFrame(rows)
-R.to_csv('results/orderflow/etf_copy_summary.csv', index=False)
-pd.DataFrame(trades).to_csv('results/orderflow/etf_copy_trades.csv', index=False)
+R.to_csv(f'results/orderflow/{PFX}etf_copy_summary.csv', index=False)
+pd.DataFrame(trades).to_csv(f'results/orderflow/{PFX}etf_copy_trades.csv', index=False)
 pd.set_option('display.width', 200)
 print(R.to_string(index=False))
 T = pd.DataFrame(trades)
