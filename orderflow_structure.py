@@ -9,6 +9,7 @@ Swing rule (min leg = 3 bars):
     leg turns down. Mirror for swing lows.
   e.g. 4 bars up -> 3 bars down (swing high fixed) -> up bars break above it = higher high.
 Trend:
+  Crossing the last higher low flips an uptrend to DOWN at once (mirror for downtrends).
   UP   when a higher low is in and price breaks above the last swing high (HH),
        stays UP while price holds above the last higher low; ends on a break below it.
   DOWN mirror. Otherwise NONE.
@@ -20,10 +21,10 @@ MIN = 3   # bars in a row needed to confirm a swing
 
 
 def zigzag(h, l, nmin=MIN):
-    """3-bar zigzag. In an up leg the swing high is the highest high so far; it is
-    fixed once nmin bars IN A ROW make a lower low (an up bar resets the count, a bar
-    with neither a higher high nor a lower low is skipped). Mirror for down legs.
-    Returns list of (idx_of_extreme, confirm_idx, price, 'H'/'L')."""
+    """3-bar zigzag (owner's rule). In an up leg the swing high is the highest high so
+    far; it is fixed once nmin bars have made a lower low (each below the bar before)
+    without a new high being made. Bounces in between do not reset the count.
+    Mirror for down legs. Returns list of (idx_of_extreme, confirm_idx, price, 'H'/'L')."""
     up = np.r_[False, h[1:] > h[:-1]]; dn = np.r_[False, l[1:] < l[:-1]]
     sw, d, ext, cnt = [], 0, 0, 0
     for t in range(1, len(h)):
@@ -31,16 +32,14 @@ def zigzag(h, l, nmin=MIN):
             d = 1 if up[t] else -1 if dn[t] else 0; ext = t; continue
         if d == 1:
             if h[t] >= h[ext]: ext, cnt = t, 0; continue
-            if dn[t]: cnt += 1
-            elif up[t]: cnt = 0
+            cnt += dn[t]
             if cnt >= nmin:
-                sw.append((ext, t, h[ext], 'H')); d = -1; ext = ext + int(np.argmin(l[ext:t + 1])); cnt = 0
+                sw.append((ext, t, h[ext], 'H')); d = -1; ext = ext + 1 + int(np.argmin(l[ext + 1:t + 1])); cnt = 0
         else:
             if l[t] <= l[ext]: ext, cnt = t, 0; continue
-            if up[t]: cnt += 1
-            elif dn[t]: cnt = 0
+            cnt += up[t]
             if cnt >= nmin:
-                sw.append((ext, t, l[ext], 'L')); d = 1; ext = ext + int(np.argmax(h[ext:t + 1])); cnt = 0
+                sw.append((ext, t, l[ext], 'L')); d = 1; ext = ext + 1 + int(np.argmax(h[ext + 1:t + 1])); cnt = 0
     return sw
 
 
@@ -60,11 +59,12 @@ def structure(h, l, c):
             if sw[j][3] == 'H': prevH, H = H, sw[j][2]
             else: prevL, L = L, sw[j][2]
             j += 1
-        if st == 1 and L is not None and l[t] < L: st = 0          # broke the last higher low
-        if st == -1 and H is not None and h[t] > H: st = 0         # broke the last lower high
-        if st != 1 and L is not None and prevL is not None and L > prevL and H is not None and h[t] > H:
+        # crossing the last higher low ends the uptrend AND starts a downtrend (mirror)
+        if st == 1 and L is not None and l[t] < L: st = -1
+        elif st == -1 and H is not None and h[t] > H: st = 1
+        elif st == 0 and L is not None and prevL is not None and L > prevL and H is not None and h[t] > H:
             st = 1                                                  # HL in, breaks above last high
-        elif st != -1 and H is not None and prevH is not None and H < prevH and L is not None and l[t] < L:
+        elif st == 0 and H is not None and prevH is not None and H < prevH and L is not None and l[t] < L:
             st = -1
         trend[t] = st
     return sw, lab, trend
