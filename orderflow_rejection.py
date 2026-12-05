@@ -57,6 +57,8 @@ DAY_N = int(os.environ.get('DSB_DAYSTOP', '3'))
 FLAT, LAST = 15 * 60 + 55, 15 * 60 + 45
 VWAP_FROM = os.environ.get('REJ_VWAP', 'globex')     # globex: VWAP from 18:00 (continuous); session: reset at 9:30
 SBUF = float(os.environ.get('REJ_SBUF', '0'))         # extra points beyond the rejection extreme for the stop
+ALLSIG = os.environ.get('REJ_ALLSIG') == '1'          # record every signal (no trades) into SIGS
+SIGS = []
 PART_R = float(os.environ.get('REJ_PART', '0'))       # >0: take half off at this many R, move the stop to breakeven (+BE_OFF)
 BE_OFF = float(os.environ.get('REJ_BE_OFF', '1'))
 
@@ -223,6 +225,7 @@ def simulate(ses):
     fam = [family(k) for k in names]
     tests = []                                         # active tests: dict(d, lvl, name, t, ext, div)
     trades, pos, nloss = [], None, 0
+    sigs = SIGS; ntests = {}
 
     def close(t, px, why):
         nonlocal pos, nloss
@@ -275,6 +278,19 @@ def simulate(ses):
             elif DELTA == 'any': ok = dtr[t] == d or (x['div'] and dtr[t] != -d and (c[t] - c[x['t']]) * d > 0)
             else: ok = False
             if not ok: continue
+            if ALLSIG:                                  # record the signal only (anatomy study), no position
+                fl = next((u for u in range(t + 1, n) if dtr[u] == -d), n - 1)          # first bar the delta trend is against
+                f0 = next((u for u in range(t + 1, n) if dtr[u] != d), n - 1)            # first bar it is no longer with us
+                sigs.append(dict(session=ses, i=t + 1, entry=b.ts[t + 1], side=d, e=o[t + 1], lvl=x['lvl'], ext=x['ext'],
+                                 level=x['name'], zone=x['near'], kind=kind, atr=b.atr.values[t], test_bar=b.ts[x['t']],
+                                 delta_against=b.ts[fl], delta_not_with=b.ts[f0], vwap=b.vwap.values[t],
+                                 ptr=st['ptr'][t], div=x['div'], dslope=(cc[t] - cc[max(0, t - 5)]) * d,
+                                 pslope=(c[t] - c[max(0, t - 5)]) * d, vwslope=(b.vwap.values[t] - b.vwap.values[max(0, t - 15)]) * d,
+                                 ntest=ntests.get(x['name'], 0), hm=hm[t + 1], dtr0=x['dtr0'],
+                                 orng=(h[:15].max() - l[:15].min()) if t >= 15 else np.nan,
+                                 day_move=(c[t] - o[0]) * d, sess_rng=h[:t + 1].max() - l[:t + 1].min()))
+                ntests[x['name']] = ntests.get(x['name'], 0) + 1
+                tests = [y for y in tests if y is not x]; break
             e = o[t + 1]; stop = x['ext'] - d * (TICK + SBUF); risk = (e - stop) * d
             if risk > CAP or risk <= 0: continue
             risk = max(risk, MINR)
