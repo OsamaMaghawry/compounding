@@ -34,6 +34,9 @@ MINR = 4.0
 # DSB_REENTRY=1: flat inside a delta trend (e.g. after a stop) -> re-enter when delta CLOSES at a new extreme
 #   for that trend (a new lowest close since the downtrend began, for a sell).
 REENTRY = os.environ.get('DSB_REENTRY') == '1'
+# DSB_REENTRY=2: after a STOP, still in the same delta trend -> re-enter when delta CLOSES beyond the most extreme
+#   delta close since the stop (lowest for a sell), after at least one candle that did not (a pause).
+REENTRY2 = os.environ.get('DSB_REENTRY') == '2'
 
 
 def _hm(v, dflt):
@@ -55,13 +58,19 @@ def simulate_dsb(b, st, flat_hm=None, last_hm=None):
         trades.append(dict(entry=b.ts[pos['i']], exit=b.ts[t], side=pos['d'], e=pos['e'], risk=pos['risk'],
                            pnl=pnl, R=pnl / pos['risk'], why=why, bars=t - pos['i'], reason=pos['reason'],
                            fills=f"0|{b.ts[t].isoformat()}|1.0000|{px}|{why}"))
+        if why == 'stop': stopinfo.update(t=t, d=pos['d'], x=cc[t], xbar=t)
         pos = None
+
+    stopinfo = dict(t=-1, d=0, x=np.nan, xbar=-1)
 
     def signal(t):
         for d in (1, -1):
             if dtr[t] != d or (PRICE_VETO and ptr[t] == -d): continue
             if dtr[t - 1] != d: return d, 'delta trend turned'
             if PRICE_VETO and ptr[t - 1] == -d: return d, 'price stopped disagreeing'
+            if REENTRY2 and stopinfo['d'] == d and stopinfo['t'] > tstart[0] and t > stopinfo['t'] + 1 \
+                    and (cc[t] - stopinfo['x']) * d > 0 and stopinfo['xbar'] < t - 1:
+                return d, 'trend continues after stop (re-entry)'
             if REENTRY and t > tstart[0] and (cc[t] - prevx[0]) * d > 0:
                 return d, 'delta new trend extreme (re-entry)'
             lv = dH[t - 1] if d == 1 else dL[t - 1]
@@ -75,6 +84,9 @@ def simulate_dsb(b, st, flat_hm=None, last_hm=None):
         # extreme delta CLOSE since the current delta trend began (for DSB_REENTRY); prevx = extreme before bar t
         if dtr[t] != dtr[t - 1]: xt = np.nan; tstart[0] = t
         prevx[0] = xt
+        # extreme delta close since the last stop, through bar t-1 (for DSB_REENTRY=2)
+        if stopinfo['d'] and t - 1 > stopinfo['t'] and (cc[t - 1] - stopinfo['x']) * stopinfo['d'] > 0:
+            stopinfo['x'] = cc[t - 1]; stopinfo['xbar'] = t - 1
         if dtr[t] in (1, -1):
             xt = cc[t] if np.isnan(xt) else (max(xt, cc[t]) if dtr[t] == 1 else min(xt, cc[t]))
         if pos:
