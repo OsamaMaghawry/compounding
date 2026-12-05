@@ -79,7 +79,7 @@ def simulate_dsb(b, st, flat_hm=None, last_hm=None):
                 close(t, pos['stop'] if (o[t] - pos['stop']) * d > 0 else o[t], 'stop')
             elif pos.get('tgt') and ((d == 1 and h[t] >= pos['tgt']) or (d == -1 and l[t] <= pos['tgt'])):
                 close(t, pos['tgt'], 'target')
-            elif dtr[t] == -d:
+            elif dtr[t] != d:
                 close(t, c[t], 'delta broke structure')
             elif hm[t] >= flat_hm or t == n - 1:
                 close(t, c[t], 'session end')
@@ -94,7 +94,7 @@ def simulate_dsb(b, st, flat_hm=None, last_hm=None):
                 if FIXED: risk = FIXED
                 atr_stop = False
                 if STOPMODE == 'atr':
-                    swing_ok = ptr[t] == d and not np.isnan(sl) and MINR <= (e - sl) * d <= CAP
+                    swing_ok = (ptr[t] == d or os.environ.get('DSB_SWING_ANY') == '1') and not np.isnan(sl) and MINR <= (e - sl) * d <= CAP
                     if not swing_ok:
                         a = atr[t] if not np.isnan(atr[t]) else 20.0
                         risk = min(max(ATRK * a, MINR), CAP); atr_stop = True; why += ' (ATR stop)'

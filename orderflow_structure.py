@@ -76,6 +76,38 @@ def zigzag_traced(o, h, l, c, nmin=MIN):
     return sw, marks
 
 
+def _trend_confirm(sw, h, l, c, anchor_open):
+    """Owner's trend rule (STRUCT_MODE=confirm):
+      UP   is confirmed when a HIGHER LOW exists and price then breaks above the last swing high.
+      DOWN is confirmed when a LOWER HIGH exists and price then breaks below the last swing low.
+      A trend ENDS (-> 0, no trend) when price breaks its last swing against it (an uptrend breaking its last
+      higher low); the opposite trend needs its own confirmation (a high made from a lower low is not an uptrend).
+      If the break happens while the confirming swing is still forming, the trend starts the bar the swing is
+      confirmed (the break after that swing's pivot counts).
+    The session's opening candle counts as the first swing high and low (for comparing HH/LH, HL/LL)."""
+    n = len(c); trend = np.zeros(n, int); st = 0
+    H = L = prevH = prevL = None; Hbar = Lbar = -1
+    if anchor_open and n: H, L = h[0], l[0]; Hbar = Lbar = 0
+    brkDn = brkUp = -1                      # last bar where price broke the then-current swing low / high
+    j = 0
+    for t in range(n):
+        while j < len(sw) and sw[j][1] <= t:
+            i, conf, px, k = sw[j]
+            if k == 'H': prevH, H, Hbar = H, px, i
+            else: prevL, L, Lbar = L, px, i
+            j += 1
+        if L is not None and l[t] < L and not (anchor_open and Lbar == 0): brkDn = t
+        if H is not None and h[t] > H and not (anchor_open and Hbar == 0): brkUp = t
+        lh = H is not None and prevH is not None and H < prevH
+        hl = L is not None and prevL is not None and L > prevL
+        if st == 1 and brkDn == t: st = 0
+        elif st == -1 and brkUp == t: st = 0
+        if st != -1 and lh and brkDn > Hbar and brkDn > brkUp: st = -1
+        elif st != 1 and hl and brkUp > Lbar and brkUp > brkDn: st = 1
+        trend[t] = st
+    return trend
+
+
 def structure(h, l, c, o=None, anchor_open=None):
     """Labels each swing HH/LH/HL/LL and returns per-bar trend (+1/-1/0).
     anchor_open (default env STRUCT_ANCHOR=open): the session's opening candle counts as the first
@@ -96,6 +128,8 @@ def structure(h, l, c, o=None, anchor_open=None):
         else:
             lab.append('HL' if lastL is not None and s[2] > lastL else 'LL' if lastL is not None else 'L'); lastL = s[2]
     trend = np.zeros(len(c), int); st = 0
+    if os.environ.get('STRUCT_MODE') == 'confirm':
+        return sw, lab, _trend_confirm(sw, h, l, c, anchor_open)
     H = L = None; prevH = prevL = None; j = 0
     if anchor_open and len(h): H, L = h[0], l[0]
     for t in range(len(c)):

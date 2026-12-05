@@ -42,7 +42,7 @@ def candles(a, o, h, l, c):
 def swings(a, o, h, l, c, rng):
     sw, lab, tr = structure(h, l, c, o)
     for v, colr in ((1, '#2e7d32'), (-1, '#c62828')):
-        a.fill_between(x, 0, 1, where=tr == v, transform=a.get_xaxis_transform(), color=colr, alpha=0.07, lw=0, step='mid')
+        a.fill_between(x, 0, 1, where=tr == v, transform=a.get_xaxis_transform(), color=colr, alpha=float(os.environ.get('TREND_ALPHA', '0.07')), lw=0, step='mid')
     a.plot([s[0] for s in sw], [s[2] for s in sw], color='#1f5fbf', lw=1.2, alpha=0.8)
     for s, lb in zip(sw, lab):
         colr = GRN if lb in ('HH', 'HL') else RED if lb in ('LH', 'LL') else '#555'
@@ -92,12 +92,12 @@ tot = sum(t['pnl'] for t in trades)
 ver = 'A: delta reset 9:30' if S.MARKET_HOURS else 'B: delta from 18:00, trades 9:30-15:30' if S.RTH_TRADES else 'Full day'
 ax[0].set_title(f"NQ {ses}  |  {setup} {tp}, {S.TF}-min candles, {ver}, max risk {S.MAXR:.0f} pts (${2 * S.MAXR:.0f}/MNQ)  |  "
                 f"{len(trades)} trades, {tot:+.0f} pts = ${2 * tot:+.0f} per MNQ", loc='left', fontsize=12)
-ax[1].set_title('Cumulative delta (buy - sell volume) candles', loc='left', fontsize=10)
+ax[1].set_title('Cumulative delta candles. Background = DELTA TREND (green up: HL then break of last high / red down: LH then break of last low / white: no trend)', loc='left', fontsize=10)
 for a in ax: a.grid(alpha=0.2)
 ticks = [i for i in x if b.hm[i] % 30 == 0]
 ax[1].set_xticks(ticks); ax[1].set_xticklabels([f'{b.hm[i] // 60}:{b.hm[i] % 60:02d}' for i in ticks])
 ax[1].set_xlim(-2, len(b) + 8)
 fig.text(0.01, 0.005, '\n'.join(rows), fontsize=8.5, family='monospace', va='bottom')
 fig.subplots_adjust(left=0.04, right=0.99, top=0.96, bottom=0.06 + 0.017 * len(rows))
-out = f"results/orderflow/charts/signals_{ses}_{setup}_{tp}_{'A' if S.MARKET_HOURS else 'B' if S.RTH_TRADES else 'full'}{S.TF}m.png"
+out = f"results/orderflow/charts/signals_{ses}_{setup}_{tp}_{'A' if S.MARKET_HOURS else 'B' if S.RTH_TRADES else 'full'}{S.TF}m{os.environ.get('CHART_TAG', '')}.png"
 os.makedirs('results/orderflow/charts', exist_ok=True); fig.savefig(out, dpi=100); print(out); print('\n'.join(rows))
