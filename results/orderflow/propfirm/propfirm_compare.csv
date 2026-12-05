@@ -1,0 +1,78 @@
+plan,sizing,trades,profit,breached,breach_day,worst_day,best_day,best_day_share,consistency_ok,pos_cap_cuts,dll_days,dd_used,breach_pct,breach_pct_intraday,intraday_real_order,median_profit,p10_profit
+IQ Instant 50K,2 micros,44,2796,False,,-309,1004,0.36,False,0,0,0.13,0.0,0.0,2796,2791,969
+IQ Instant 50K,3 micros,44,4292,False,,-453,1506,0.35,False,4,0,0.18,0.1,0.6,4292,4275,1574
+IQ Instant 50K,5 micros,44,4935,False,,-1000,2510,0.51,False,23,0,0.45,7.1,12.0,4935,4756,-213
+IQ Instant 50K,8 micros,44,4946,False,,-1000,3170,0.64,False,29,0,0.48,8.4,24.8,4946,4764,-532
+IQ Instant 50K,10 micros,44,5990,False,,-1000,2020,0.34,False,30,0,0.49,6.7,24.8,5990,6015,733
+IQ Instant 50K,15 micros,44,7445,False,,-1000,3280,0.44,False,34,0,0.67,15.0,63.0,breached 2026-11-02,7226,-1306
+IQ Instant 50K,20 micros,44,8360,False,,-1000,4540,0.54,False,36,0,0.67,22.3,72.8,breached 2026-09-30,7515,-2186
+IQ Instant 50K,risk $150/trade,44,2418,False,,-302,934,0.39,False,0,0,0.15,0.0,0.0,2418,2432,825
+IQ Instant 50K,risk $250/trade,44,5196,False,,-453,1804,0.35,False,0,0,0.25,0.1,0.4,5196,5154,2204
+IQ Instant 50K,risk $400/trade,44,4354,False,,-1000,2015,0.46,False,28,0,0.5,9.3,16.4,4354,4397,-724
+IQ Instant 50K,risk $500/trade,44,7435,False,,-1000,2558,0.34,False,28,0,0.5,6.1,12.4,7435,7454,1339
+IQ Instant 100K,2 micros,44,2796,False,,-309,1004,0.36,False,0,0,0.07,0.0,0.0,2796,2791,969
+IQ Instant 100K,3 micros,44,4194,False,,-464,1506,0.36,False,0,0,0.1,0.0,0.0,4194,4186,1453
+IQ Instant 100K,5 micros,44,6990,False,,-772,2510,0.36,False,0,0,0.17,0.0,0.2,6990,6978,2422
+IQ Instant 100K,8 micros,44,5828,False,,-1916,4016,0.69,False,17,0,0.43,10.1,14.8,5828,5574,-2792
+IQ Instant 100K,10 micros,44,9870,False,,-2000,5020,0.51,False,23,0,0.45,7.1,12.0,9870,9512,-426
+IQ Instant 100K,15 micros,44,8358,False,,-2000,5912,0.71,False,28,0,0.47,9.7,25.4,8358,8042,-1866
+IQ Instant 100K,20 micros,44,11980,False,,-2000,4040,0.34,False,30,0,0.49,6.7,24.8,11980,12030,1466
+IQ Instant 100K,risk $150/trade,44,2418,False,,-302,934,0.39,False,0,0,0.07,0.0,0.0,2418,2432,825
+IQ Instant 100K,risk $250/trade,44,5196,False,,-453,1804,0.35,False,0,0,0.13,0.0,0.0,5196,5154,2204
+IQ Instant 100K,risk $400/trade,44,8796,False,,-796,2850,0.32,False,0,0,0.21,0.0,0.0,8796,8844,3787
+IQ Instant 100K,risk $500/trade,44,10775,False,,-1057,3742,0.35,False,0,0,0.28,0.5,1.6,10775,10867,4350
+IQ Instant DLL 50K,2 micros,44,2796,False,,-309,1004,0.36,False,0,0,0.2,0.1,0.6,2796,2791,969
+IQ Instant DLL 50K,3 micros,44,4292,False,,-453,1506,0.35,False,4,0,0.26,2.1,5.0,4292,4275,1540
+IQ Instant DLL 50K,5 micros,44,4935,False,,-1000,2510,0.51,False,23,1,0.68,21.2,33.8,breached 2026-11-02,4479,-1513
+IQ Instant DLL 50K,8 micros,44,4946,False,,-1000,3170,0.64,False,29,1,0.71,23.5,52.8,breached 2026-11-02,4452,-1702
+IQ Instant DLL 50K,10 micros,44,5990,False,,-1000,2020,0.34,False,30,1,0.74,19.3,62.2,breached 2026-11-02,5675,-1215
+IQ Instant DLL 50K,15 micros,13,0,True,2026-11-02,-1000,2125,,False,11,1,1.06,30.4,71.8,breached 2026-11-02,6461,-2000
+IQ Instant DLL 50K,20 micros,12,-1560,True,2026-10-01,-1000,440,,False,11,1,1.0,38.9,87.2,breached 2026-09-28,5910,-2000
+IQ Instant DLL 50K,risk $150/trade,44,2418,False,,-302,934,0.39,False,0,0,0.22,0.0,0.4,2418,2432,825
+IQ Instant DLL 50K,risk $250/trade,44,5196,False,,-453,1804,0.35,False,0,0,0.38,2.4,4.0,5196,5154,2172
+IQ Instant DLL 50K,risk $400/trade,44,4354,False,,-1000,2015,0.46,False,28,1,0.75,25.8,38.0,breached 2026-10-01,4000,-1774
+IQ Instant DLL 50K,risk $500/trade,44,7435,False,,-1000,2558,0.34,False,28,1,0.75,17.9,29.4,breached 2026-10-01,7119,-1310
+IQ Instant DLL 100K,2 micros,44,2796,False,,-309,1004,0.36,False,0,0,0.13,0.0,0.0,2796,2791,969
+IQ Instant DLL 100K,3 micros,44,4194,False,,-464,1506,0.36,False,0,0,0.2,0.1,0.6,4194,4186,1453
+IQ Instant DLL 100K,5 micros,44,6990,False,,-772,2510,0.36,False,0,0,0.33,4.5,7.6,6990,6966,2100
+IQ Instant DLL 100K,8 micros,44,6244,False,,-1500,4016,0.64,False,17,1,0.73,37.7,48.4,breached 2026-10-01,4328,-3000
+IQ Instant DLL 100K,10 micros,43,10370,False,,-1500,5020,0.48,False,22,1,0.74,27.4,45.4,breached 2026-10-01,8922,-2815
+IQ Instant DLL 100K,15 micros,13,-858,True,2026-11-02,-1500,1615,,False,8,1,1.0,34.2,71.2,breached 2026-10-01,6876,-3000
+IQ Instant DLL 100K,20 micros,13,0,True,2026-11-02,-1500,2500,,False,9,1,1.12,25.2,65.4,breached 2026-11-02,11435,-2410
+IQ Instant DLL 100K,risk $150/trade,44,2418,False,,-302,934,0.39,False,0,0,0.15,0.0,0.0,2418,2432,825
+IQ Instant DLL 100K,risk $250/trade,44,5196,False,,-453,1804,0.35,False,0,0,0.25,0.1,0.4,5196,5154,2204
+IQ Instant DLL 100K,risk $400/trade,44,8796,False,,-796,2850,0.32,False,0,0,0.41,4.5,8.2,8796,8826,3227
+IQ Instant DLL 100K,risk $500/trade,44,9836,False,,-1500,3742,0.38,False,0,1,0.88,17.7,24.0,breached 2026-09-30,9445,-1345
+Tradeify Lightning 50K,2 micros,44,2796,False,,-309,1004,0.36,False,0,0,0.2,0.1,0.6,2796,2791,969
+Tradeify Lightning 50K,3 micros,44,4194,False,,-464,1506,0.36,False,0,0,0.3,2.7,5.2,4194,4186,1408
+Tradeify Lightning 50K,5 micros,13,-1535,True,2026-11-02,-1250,435,,False,0,1,1.0,25.3,33.4,breached 2026-09-30,5625,-1578
+Tradeify Lightning 50K,8 micros,10,-1256,True,2026-10-01,-1250,696,,False,0,1,1.0,32.4,45.6,breached 2026-09-30,8819,-2000
+Tradeify Lightning 50K,10 micros,9,-1070,True,2026-10-01,-1250,870,,False,0,1,1.0,36.7,52.4,breached 2026-09-29,10818,-2000
+Tradeify Lightning 50K,15 micros,8,-605,True,2026-09-30,-2000,1305,,False,0,0,1.0,56.7,65.6,breached 2026-09-29,100,-2000
+Tradeify Lightning 50K,20 micros,7,-260,True,2026-09-30,-1250,1740,,False,0,1,1.0,85.2,85.8,breached 2026-09-30,-2000,-2000
+Tradeify Lightning 50K,risk $150/trade,44,2418,False,,-302,934,0.39,False,0,0,0.22,0.0,0.4,2418,2432,825
+Tradeify Lightning 50K,risk $250/trade,44,5196,False,,-453,1804,0.35,False,0,0,0.38,2.5,4.4,5196,5154,2159
+Tradeify Lightning 50K,risk $400/trade,12,-1320,True,2026-10-01,-1250,680,,False,0,1,1.0,24.7,32.6,breached 2026-09-30,7322,-1320
+Tradeify Lightning 50K,risk $500/trade,11,-1120,True,2026-10-01,-1250,880,,False,0,1,1.0,29.1,40.2,breached 2026-09-30,8934,-2000
+Tradeify Lightning 100K,2 micros,44,2796,False,,-309,1004,0.36,False,0,0,0.11,0.0,0.0,2796,2791,969
+Tradeify Lightning 100K,3 micros,44,4194,False,,-464,1506,0.36,False,0,0,0.17,0.0,0.2,4194,4186,1453
+Tradeify Lightning 100K,5 micros,44,6990,False,,-772,2510,0.36,False,0,0,0.28,2.1,4.6,6990,6978,2367
+Tradeify Lightning 100K,8 micros,13,-2756,True,2026-11-02,-2250,696,,False,0,1,1.0,24.7,31.0,breached 2026-10-01,8836,-2380
+Tradeify Lightning 100K,10 micros,12,-2570,True,2026-11-02,-2250,870,,False,0,1,1.0,27.5,37.2,breached 2026-09-30,11332,-3131
+Tradeify Lightning 100K,15 micros,9,-2105,True,2026-10-01,-2250,1305,,False,0,1,1.0,34.3,47.0,breached 2026-09-30,15851,-3500
+Tradeify Lightning 100K,20 micros,8,-1640,True,2026-09-30,-3500,1740,,False,0,0,1.0,43.7,53.2,breached 2026-09-30,17560,-3500
+Tradeify Lightning 100K,risk $150/trade,44,2418,False,,-302,934,0.39,False,0,0,0.13,0.0,0.0,2418,2432,825
+Tradeify Lightning 100K,risk $250/trade,44,5196,False,,-453,1804,0.35,False,0,0,0.21,0.0,0.2,5196,5154,2204
+Tradeify Lightning 100K,risk $400/trade,44,8796,False,,-796,2850,0.32,False,0,0,0.35,2.3,4.6,8796,8844,3627
+Tradeify Lightning 100K,risk $500/trade,44,10775,False,,-1057,3742,0.35,False,0,0,0.48,7.5,12.6,10775,10712,2654
+Tradeify Lightning 150K,2 micros,44,2796,False,,-309,1004,0.36,False,0,0,0.08,0.0,0.0,2796,2791,969
+Tradeify Lightning 150K,3 micros,44,4194,False,,-464,1506,0.36,False,0,0,0.11,0.0,0.0,4194,4186,1453
+Tradeify Lightning 150K,5 micros,44,6990,False,,-772,2510,0.36,False,0,0,0.19,0.1,0.6,6990,6978,2422
+Tradeify Lightning 150K,8 micros,44,11184,False,,-1236,4016,0.36,False,0,0,0.3,3.0,5.2,11184,11164,3691
+Tradeify Lightning 150K,10 micros,44,13980,False,,-1545,5020,0.36,False,0,0,0.38,7.1,12.2,13980,13852,3158
+Tradeify Lightning 150K,15 micros,12,-3855,True,2026-11-02,-3000,1305,,False,0,1,1.0,25.5,35.8,breached 2026-09-30,17719,-4072
+Tradeify Lightning 150K,20 micros,10,-3390,True,2026-10-01,-3000,1740,,False,0,1,1.0,29.3,41.4,breached 2026-09-30,23380,-5250
+Tradeify Lightning 150K,risk $150/trade,44,2418,False,,-302,934,0.39,False,0,0,0.08,0.0,0.0,2418,2432,825
+Tradeify Lightning 150K,risk $250/trade,44,5196,False,,-453,1804,0.35,False,0,0,0.14,0.0,0.0,5196,5154,2204
+Tradeify Lightning 150K,risk $400/trade,44,8796,False,,-796,2850,0.32,False,0,0,0.24,0.2,0.6,8796,8844,3787
+Tradeify Lightning 150K,risk $500/trade,44,10775,False,,-1057,3742,0.35,False,0,0,0.32,1.5,3.2,10775,10867,4320
