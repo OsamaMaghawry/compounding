@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 
-TICKERS = ["SPY", "VIXY", "TLT", "GLD", "IBIT", "SH", "VGSH", "IEF", "HYG", "CPER"]
+TICKERS = ["SPY", "VIXY", "TLT", "GLD", "IBIT", "SH", "VGSH", "IEF", "HYG", "CPER"] + (["QQQ"] if os.environ.get("EXTRA") == "QQQ" else [])
 START, END, WARMUP = (os.environ.get("BT_START", "2025-12-01"), os.environ.get("BT_END", "2026-12-01"),
                       os.environ.get("BT_WARMUP", "2025-10-01"))
 MIN_CONF = 0.65
@@ -35,7 +35,8 @@ def load(t):
 RAW = pd.concat([load(t) for t in TICKERS], axis=1).sort_index()
 SEASONS = [((5, 13), (8, 14)), ((10, 3), (11, 25)), ((3, 3), (4, 28))]
 FEATS = ["SPY_Momentum", "SPY_TLT_Ratio", "Copper_Gold_Ratio", "VIX_Change", "Yield_Spread", "Credit_Spread", "day_of_week",
-         "is_weekend", "month", "quarter", "sin_day_of_year", "cos_day_of_year", "season_1", "season_2", "season_3"]
+         "is_weekend", "month", "quarter", "sin_day_of_year", "cos_day_of_year", "season_1", "season_2", "season_3"] \
+        + (["QQQ_SPY_Ratio"] if os.environ.get("EXTRA") == "QQQ" else [])   # test: Nasdaq/S&P risk-on gauge
 
 
 def features(df):
@@ -46,6 +47,8 @@ def features(df):
     df["VIX_Change"] = df["VIXY_Close"] / df["VIXY_Close"].rolling(50).mean() - 1
     df["Yield_Spread"] = (df["IEF_Close"] - df["VGSH_Close"]) / (df["IEF_Close"] - df["VGSH_Close"]).rolling(50).mean() - 1
     df["Credit_Spread"] = (df["IEF_Close"] - df["HYG_Close"]) / (df["IEF_Close"] - df["HYG_Close"]).rolling(50).mean() - 1
+    if "QQQ_Close" in df:
+        q = df["QQQ_Close"] / df["SPY_Close"]; df["QQQ_SPY_Ratio"] = q / q.rolling(50).mean() - 1
     df["day_of_week"] = df.index.dayofweek
     df["is_weekend"] = (df["day_of_week"] >= 5).astype(int)
     df["month"] = df.index.month
