@@ -1,0 +1,6 @@
+model,trades,win,usd_11days,days_pos,worst_day,best_day,maxdd
+"Rejection: 60 pts, stop +10, 1R (recommended)",43,37%,-806,2/11,-202,71,806
+"Rejection: 60 pts, stop +10, 1.5R",42,33%,-768,2/11,-185,191,768
+"Rejection: 50 pts, half at 1R",41,32%,-486,3/11,-124,47,486
+"Delta trend model, stop after 3 losses",45,27%,-981,3/11,-282,334,981
+"Delta trend model, stop after 1 loss",16,31%,-183,2/11,-102,348,496
