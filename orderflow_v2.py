@@ -46,9 +46,10 @@ def run3(PP, OPEN=False, KLONG=False, LBASE=False, RELVOL=False, FILTER=None):
                 s = min(queue + pend, key=lambda x: x['i']); (queue if s in queue else pend).remove(s)
                 if nloss >= 3: break
                 if s['i'] <= busy: continue
+                globals()['_QUEUE'] = queue
                 pts, u, why = manage(P, s, 'BAND', s['tgt']); pts, u, why = with_runner(P, s, 'BAND', pts, u, why)
                 opp = [x for x in queue if x['side'] == -s['side'] and s['i'] < x['i'] <= u]
-                if opp:
+                if opp and not globals().get('_OPP_INSIDE'):
                     x0 = min(opp, key=lambda x: x['i']); u = x0['i'] - 1; why = 'opposite signal'
                     pts = (b.o.values[x0['i']] - s['e']) * s['side']
                 pts -= COST
@@ -56,7 +57,7 @@ def run3(PP, OPEN=False, KLONG=False, LBASE=False, RELVOL=False, FILTER=None):
                 rows.append(dict(session=ses, entry=b.ts[s['i']], exit=b.ts[u], book='NY' if book else 'overnight', setup=s['setup'], conf=s['conf'],
                                  side=s['side'], e=s['e'], stop=round(s['stop'], 2), tgt=s['tgt'], risk=round(s['risk'], 1), mnq=q,
                                  pts=round(pts, 2), usd=round(pts * 2 * q, 2), R=round(pts / s['risk'], 3), why=why, scale=round(sc, 2)))
-                busy = u - 1 if why == 'opposite signal' else u; nloss += pts < 0
+                busy = u - 1 if 'opposite signal' in why else u; nloss += pts < 0
                 if s['setup'] == 'KNIFE':
                     if why == 'weakening': f = weak_reverse(P, u, s['side'], s['i']) or flip_setup(P, u, s['i'], s['side'])
                     elif why == 'stop': f = reverse_setup(P, u, s['side'])
