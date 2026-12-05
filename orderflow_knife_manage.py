@@ -4,6 +4,9 @@ Management (once the trade is >= 1R in profit), exit at the bar's close when the
   BE     : stop to breakeven at +1R
   DELTA  : delta trend turns against the trade
   DELTA0 : delta trend no longer WITH the trade (neutral or against)
+  WEAK   : DELTA, or faster: 2 of the last 3 delta candles against + big trades against (>= WEAK_BIG net in 3 bars)
+           + the bar closes through the previous bar's low (long) / high (short)
+  BAND   : WEAK, or at a VWAP band (VWAP +-1/2 SD, within 0.25 ATR) a delta candle against + big trades against (>= 40 net in 2 bars)
   LH     : price prints a lower high (long) / higher low (short) on the 2-min swings
   TWO    : 2 of 3: lower high, delta trend against, big trades against (net >= 40 contracts in the last 3 bars)
   (only BE moves the stop; the others keep the original stop and exit on the evidence)
@@ -14,6 +17,16 @@ FLIP: after the knife trade is closed (target at VWAP, weakening exit or stop), 
 import sys; sys.argv = ['x']
 exec(open('orderflow_vwap_cross.py').read().split("if __name__")[0])
 KN_BUY = 300
+BAND_BIG = 40
+
+
+def add_bands(P):
+    b = P['b']; tp = (b.h + b.l + b.c) / 3; v = b.vol.clip(lower=0)
+    m = (tp * v).cumsum() / v.cumsum().replace(0, np.nan); var = (tp * tp * v).cumsum() / v.cumsum().replace(0, np.nan) - m * m
+    sd = np.sqrt(var.clip(lower=0)).values
+    P['SD'] = np.r_[np.nan, sd[:-1]]                                     # known at the previous close
+WEAK_BIG = 100
+REV_WEAK = True
 
 
 def manage(P, s, mode, tgt):
@@ -31,10 +44,29 @@ def manage(P, s, mode, tgt):
             lh = st['pnewLH'][u] if d == 1 else st['pnewHL'][u]
             dl = st['dtr'][u] == -d
             bg = (bs[u - 2:u + 1].sum() - bb[u - 2:u + 1].sum()) * d >= NETX
-            hit = {'DELTA': dl, 'DELTA0': st['dtr'][u] != d, 'LH': lh, 'TWO': int(lh) + int(dl) + int(bg) >= 2}[mode]
+            co, cc = b.co.values, b.cc.values
+            red2 = int(((cc[u - 2:u + 1] - co[u - 2:u + 1]) * d < 0).sum()) >= 2           # 2 of the last 3 delta candles against us
+            bub = (bs[u - 2:u + 1].sum() - bb[u - 2:u + 1].sum()) * d >= WEAK_BIG          # big trades against us
+            brk = (c[u] - (l[u - 1] if d == 1 else h[u - 1])) * d < 0                    # closed through the previous bar
+            weak = red2 and bub and brk
+            A, SD = P['A'], P['SD']
+            bands = [A[u] + k * SD[u] for k in (-2, -1, 0, 1, 2)]
+            atband = any(((h[u] >= x - .25 * b.atr.values[u]) and (l[u] <= x + .25 * b.atr.values[u])) for x in bands if (x - e) * d > 0)
+            lite = (cc[u] - co[u]) * d < 0 and (bs[u - 1:u + 1].sum() - bb[u - 1:u + 1].sum()) * d >= BAND_BIG
+            hit = {'DELTA': dl, 'WEAK': dl or weak, 'BAND': dl or weak or (atband and lite), 'DELTA0': st['dtr'][u] != d, 'LH': lh, 'TWO': int(lh) + int(dl) + int(bg) >= 2}[mode]
             if hit and (c[u] - e) * d > 0: return (c[u] - e) * d, u, 'weakening'
         if b.sm.values[u] >= 1375 or u == n - 1: return (c[u] - e) * d, u, 'session end'
     return (c[n - 1] - e) * d, n - 1, 'session end'
+
+
+def weak_reverse(P, k, d0, ent):
+    """the knife was closed on WEAKNESS (sellers took over near the top) -> sell right away, stop above the high of the move"""
+    b, w, n = P['b'], P['b'].atr.values, len(P['b']); d = -d0
+    if k + 1 >= n: return None
+    hh = b.h.values[ent:k + 1].max() if d == -1 else b.l.values[ent:k + 1].min()
+    e = b.o.values[k + 1]; stop = hh + .1 * w[k] * -d; risk = (stop - e) * -d
+    if not (.3 * w[k] <= risk <= 2 * w[k]): return None
+    return dict(setup='WEAK-REVERSE', i=k + 1, side=d, e=e, stop=stop, risk=risk, atr=w[k], tgt=e + d * 2 * risk, conf='weakness')
 
 
 def reverse_setup(P, k, d0):
@@ -87,21 +119,26 @@ def run(PP, mode, flip):
                                  pts=round(pts, 2), usd=round(pts * 2 * q, 2), R=round(pts / s['risk'], 3), why=why))
                 busy = u; nloss += pts < 0
                 if flip and s['setup'] == 'KNIFE':
-                    f = reverse_setup(P, u, s['side']) if why == 'stop' and flip == 'REV' else flip_setup(P, u, s['i'], s['side'])
+                    if why == 'weakening' and REV_WEAK and flip == 'REV': f = weak_reverse(P, u, s['side'], s['i']) or flip_setup(P, u, s['i'], s['side'])
+                    elif why == 'stop' and flip == 'REV': f = reverse_setup(P, u, s['side'])
+                    else: f = flip_setup(P, u, s['i'], s['side'])
                     if f and P['ny'][f['i']] == book: pend.append(f)
     return pd.DataFrame(rows)
 
 
 if __name__ == '__main__':
     PP = {ses: prep(ses) for ses in DAYS}
+    for P in PP.values(): add_bands(P)
     res = []
-    for mode in ('NONE', 'DELTA', 'DELTA0', 'LH', 'TWO'):
-        for flip in (False, True, 'REV'):
-            t = run(PP, mode, flip); t.to_csv(f'{OUT}KNIFE_manage_{mode}_{"flip+reverse" if flip == "REV" else "flip" if flip else "noflip"}_trades.csv', index=False)
+    import itertools
+    for mode, flip, wb, rw in [('NONE', False, 100, False), ('DELTA', 'REV', 100, False), ('WEAK', 'REV', 100, True)] + [('BAND', 'REV', 100, rw) for rw in (False, True)]:
+        WEAK_BIG, REV_WEAK = wb, rw
+        if True:
+            t = run(PP, mode, flip); t.to_csv(f'{OUT}KNIFE_manage_{mode}{wb if mode in ("WEAK", "BAND") else ""}{"_weakrev" if rw else ""}_{"flip+reverse" if flip == "REV" else "flip" if flip else "noflip"}_trades.csv', index=False)
             for bk in ('NY', 'overnight'):
                 x = t[t.book == bk]
-                r = summ(x, f'KNIFE manage={mode} {"+ FLIP + REVERSE" if flip == "REV" else "+ FLIP" if flip else ""} | {bk}')
+                r = summ(x, f'KNIFE manage={mode}{wb if mode in ("WEAK", "BAND") else ""} {"+ FLIP + REVERSE" if flip == "REV" else "+ FLIP" if flip else ""}{" + reverse on weakness" if rw else ""} | {bk}')
                 if flip and len(x): r['flip trades'] = int((x.setup != 'KNIFE').sum()); r['flip $'] = round(x.usd[x.setup != 'KNIFE'].sum())
                 res.append(r)
-    r = pd.DataFrame(res); r.to_csv(OUT + 'knife_manage_summary.csv', index=False)
+    r = pd.DataFrame(res); r.to_csv(OUT + 'knife_band_summary.csv', index=False)
     pd.set_option('display.width', 300); print(r.to_string(index=False))

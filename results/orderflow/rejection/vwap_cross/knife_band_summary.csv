@@ -1,0 +1,11 @@
+model,trades,win,avg_R,usd,nq_usd,max_dd,Oct 5-15,Oct 16-30,Nov,Dec 1-4,flip trades,flip $
+KNIFE manage=NONE  | NY,24,25%,0.19,1331,13313,1447,-596,921,-483,1490,,
+KNIFE manage=NONE  | overnight,2,0%,-1.037,-496,-4959,496,0,0,-496,0,,
+KNIFE manage=DELTA + FLIP + REVERSE | NY,36,53%,0.427,3208,32084,914,-382,-106,1837,1859,11.0,1283.0
+KNIFE manage=DELTA + FLIP + REVERSE | overnight,4,50%,-0.471,-453,-4532,453,0,0,-453,0,1.0,15.0
+KNIFE manage=WEAK100 + FLIP + REVERSE + reverse on weakness | NY,40,55%,0.557,4718,47176,709,95,-106,2870,1859,15.0,1300.0
+KNIFE manage=WEAK100 + FLIP + REVERSE + reverse on weakness | overnight,4,50%,-0.471,-453,-4532,453,0,0,-453,0,1.0,15.0
+KNIFE manage=BAND100 + FLIP + REVERSE | NY,36,56%,0.472,3522,35218,914,-382,-106,2150,1859,11.0,1191.0
+KNIFE manage=BAND100 + FLIP + REVERSE | overnight,4,50%,-0.471,-453,-4532,453,0,0,-453,0,1.0,15.0
+KNIFE manage=BAND100 + FLIP + REVERSE + reverse on weakness | NY,40,57%,0.67,5569,55687,709,95,-106,3721,1859,15.0,1710.0
+KNIFE manage=BAND100 + FLIP + REVERSE + reverse on weakness | overnight,4,50%,-0.471,-453,-4532,453,0,0,-453,0,1.0,15.0

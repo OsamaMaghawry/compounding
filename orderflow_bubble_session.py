@@ -16,14 +16,20 @@ def candles(a, o, h, l, c):
     col = np.where(c >= o, '#26a69a', '#ef5350'); a.vlines(x, l, h, color=col, lw=1, zorder=2); a.bar(x, np.abs(c - o) + 1e-9, bottom=np.minimum(o, c), color=col, width=.7, zorder=2)
 candles(ax[0], B.o.values, B.h.values, B.l.values, B.c.values)
 ax[0].plot(x, A[lo:hi + 1], color='#f2a600', lw=2.4, label='VWAP (from 18:00)', zorder=3)
+if os.environ.get('BANDS'):
+    tp = (b.h + b.l + b.c) / 3; v = b.vol.clip(lower=0); m = (tp * v).cumsum() / v.cumsum(); sd = np.sqrt(((tp * tp * v).cumsum() / v.cumsum() - m * m).clip(lower=0)).values
+    SD = np.r_[np.nan, sd[:-1]]
+    for k, ls in ((1, '--'), (2, ':')):
+        for sg in (1, -1):
+            ax[0].plot(x, A[lo:hi + 1] + sg * k * SD[lo:hi + 1], color='#f2a600', lw=1.3, ls=ls, alpha=.9, zorder=3, label=f'VWAP +-{k} SD' if sg == 1 else None)
 tt = np.array([int(t.timestamp()) for t in b.ts]); g = P['big']; g = g[(g.time >= tt[lo]) & (g.time < tt[hi] + 120)]
 gx = lo + (g.time.values - tt[lo]) / 120 - .5
 for dr, col, lab in ((1, '#00a040', 'big aggressive BUYER (>= 20 lots)'), (-1, '#e0301e', 'big aggressive SELLER (>= 20 lots)')):
     m = g.dir.values == dr
     ax[0].scatter(gx[m], g.px.values[m], s=g['size'].values[m] * 5, color=col, alpha=.28, edgecolor=col, lw=.6, zorder=4, label=lab)
 rows = []
-NAME = {'KNIFE': 'falling knife', 'FLIP': 'VWAP rejection after the knife', 'REVERSE': 'stop-and-reverse (support broke)'}
-WHY = {'target': 'target', 'stop': 'stop', 'weakening': 'exit: delta turned against', 'session end': 'session end', 'breakeven': 'breakeven'}
+NAME = {'KNIFE': 'falling knife', 'FLIP': 'VWAP rejection after the knife', 'REVERSE': 'stop-and-reverse (support broke)', 'WEAK-REVERSE': 'reverse on weakness'}
+WHY = {'target': 'target', 'stop': 'stop', 'weakening': 'exit: weakness (delta/bubbles)', 'session end': 'session end', 'breakeven': 'breakeven'}
 for k, r in enumerate(T.itertuples(), 1):
     d = int(r.side); ie, ix = pos(r.entry), pos(r.exit); xp = r.e + d * (r.pts + .75)
     ax[0].hlines(r.stop, ie, ix, color='#d62728', lw=1.8, ls=':', zorder=5)
@@ -45,4 +51,4 @@ tk = [i for i in x if b.ts[i].minute % 10 == 0]; ax[1].set_xticks(tk); ax[1].set
 ax[0].set_title(f"NQ {ses}  |  falling knife + active exit + the trade the other way  |  {len(T)} trades = ${T.usd.sum():+,.0f} on MNQ (NQ ${T.usd.sum() * 10:+,.0f})", loc='left', fontsize=14, weight='bold')
 fig.text(.01, .005, '\n'.join(rows), fontsize=10, family='monospace', va='bottom')
 fig.subplots_adjust(left=.06, right=.98, top=.96, bottom=.035 + .02 * len(rows))
-out = f'{OUT}session_{ses}.png'; fig.savefig(out, dpi=95); print(out)
+out = f'{OUT}session_{ses}{os.environ.get("TAG", "")}.png'; fig.savefig(out, dpi=95); print(out)
