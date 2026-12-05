@@ -1,0 +1,2 @@
+entry,exit,side,e,risk,pnl,R,why,bars,reason,fills,session
+2026-11-10 10:40:00-05:00,2026-11-10 11:30:00-05:00,-1,27870.75,50.0,88.5,1.77,session end,10,delta trend turned (ATR stop),0|2026-11-10T11:30:00-05:00|1.0000|27781.5|session end,2026-11-10
