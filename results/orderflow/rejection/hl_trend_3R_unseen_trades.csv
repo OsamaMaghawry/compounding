@@ -1,0 +1,3 @@
+session,entry,exit,side,e,risk,pnl,R,why,bars,level,lvl,reason
+2026-10-15,2026-10-15 15:20:00-04:00,2026-10-15 15:22:00-04:00,1,30160.0,10.25,-11.0,-1.0731707317073171,stop,1,onh,30158.5,"onh held 0 min before, 1 level(s) there"
+2026-10-15,2026-10-15 15:26:00-04:00,2026-10-15 15:28:00-04:00,1,30162.0,13.5,-14.25,-1.0555555555555556,stop,1,onh,30158.5,"onh held 4 min before, 1 level(s) there"

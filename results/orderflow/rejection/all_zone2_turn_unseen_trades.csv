@@ -1,0 +1,3 @@
+session,entry,exit,side,e,risk,pnl,R,why,bars,level,lvl,reason
+2026-10-12,2026-10-12 12:44:00-04:00,2026-10-12 12:48:00-04:00,-1,30921.75,25.25,11.75,0.46534653465346537,delta trend against,2,vwap,30942.08199362104,"vwap rejected 2 min before, 2 level(s) there"
+2026-10-13,2026-10-13 15:12:00-04:00,2026-10-13 15:56:00-04:00,1,30757.75,23.75,19.5,0.8210526315789474,session end,22,ma,30735.179709209053,"ma held 10 min before, 2 level(s) there"

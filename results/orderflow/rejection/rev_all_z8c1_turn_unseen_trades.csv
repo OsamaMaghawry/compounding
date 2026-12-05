@@ -1,0 +1,2 @@
+session,entry,exit,side,e,risk,pnl,R,why,bars,level,lvl,kind,zone,reason
+2026-10-13,2026-10-13 15:12:00-04:00,2026-10-13 15:56:00-04:00,1,30757.75,23.75,19.5,0.8210526315789474,session end,22,ma,30735.179709209053,reversal,2,"ma held 10 min before, 2 level(s) there"

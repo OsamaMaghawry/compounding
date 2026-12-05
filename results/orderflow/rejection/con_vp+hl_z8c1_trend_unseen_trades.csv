@@ -1,0 +1,5 @@
+session,entry,exit,side,e,risk,pnl,R,why,bars,level,lvl,kind,zone,reason
+2026-10-13,2026-10-13 11:26:00-04:00,2026-10-13 11:26:00-04:00,1,30684.0,11.25,-12.0,-1.0666666666666667,stop,0,onpoc,30674.0,continuation,1,"onpoc held 0 min before, 1 level(s) there"
+2026-10-15,2026-10-15 10:28:00-04:00,2026-10-15 10:30:00-04:00,1,29817.75,17.75,-18.5,-1.0422535211267605,stop,1,onpoc,29806.0,continuation,1,"onpoc held 0 min before, 1 level(s) there"
+2026-10-15,2026-10-15 10:36:00-04:00,2026-10-15 10:36:00-04:00,1,29815.25,7.25,-8.0,-1.103448275862069,stop,0,onpoc,29806.0,continuation,1,"onpoc held 0 min before, 1 level(s) there"
+2026-10-15,2026-10-15 15:20:00-04:00,2026-10-15 15:22:00-04:00,1,30160.0,10.25,-11.0,-1.0731707317073171,stop,1,onh,30158.5,continuation,1,"onh held 0 min before, 1 level(s) there"

@@ -1,0 +1,5 @@
+session,entry,exit,side,e,risk,pnl,R,why,bars,level,lvl,kind,zone,reason
+2026-09-30,2026-09-30 14:14:00-04:00,2026-09-30 14:16:00-04:00,1,30853.5,15.25,-16.0,-1.0491803278688525,stop,1,ma,30835.54114788298,reversal,2,"ma held 2 min before, 2 level(s) there"
+2026-11-16,2026-11-16 12:06:00-05:00,2026-11-16 13:24:00-05:00,-1,27512.75,42.0,145.0,3.4523809523809526,delta trend against,39,onl,27554.0,reversal,2,"onl rejected 4 min before, 2 level(s) there"
+2026-11-18,2026-11-18 15:00:00-05:00,2026-11-18 15:22:00-05:00,1,27141.75,36.5,-37.25,-1.0205479452054795,stop,11,pvah,27106.0,reversal,2,"pvah held 8 min before, 2 level(s) there"
+2026-12-02,2026-12-02 11:40:00-05:00,2026-12-02 11:42:00-05:00,-1,27356.5,28.0,-28.75,-1.0267857142857142,stop,1,vwap,27382.338164393514,reversal,2,"vwap rejected 4 min before, 2 level(s) there"
