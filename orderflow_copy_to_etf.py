@@ -19,16 +19,18 @@ import os
 PFX = os.environ.get('PFX', '')            # 'mh_' = market-hours-only strategy runs
 SRC = ('structure_strategy', 'nov3d_structure_strategy', 'nov5_9_structure_strategy') if not PFX else \
       tuple(f'{PFX}{p}_structure_strategy' for p in ('sep', 'nov3d', 'nov5_9'))
+if os.environ.get('BATCHES'):
+    SRC = tuple(f'{PFX}{p}_structure_strategy' for p in os.environ['BATCHES'].split(','))
 TR = pd.concat([pd.read_csv(f'results/orderflow/{f}_trades.csv') for f in SRC], ignore_index=True)
 TR = TR[TR.hours == os.environ.get('HOURS', 'GLOBEX')]          # the RTH filter is applied below on the ETF side
-nq = pd.concat([pd.read_csv(f) for f in ('results/orderflow/nq_flow_1m_4days.csv',
-                                         'results/orderflow/nq_flow_1m_nov3d.csv.gz',
-                                         'results/orderflow/nq_flow_1m_nov5_9.csv.gz')]).drop_duplicates('time')
+import glob
+nq = pd.concat([pd.read_csv(f) for f in ['results/orderflow/nq_flow_1m_4days.csv'] +
+                sorted(glob.glob('results/orderflow/nq_flow_1m_nov*.csv.gz'))]).drop_duplicates('time')
 nq = nq.set_index('time').sort_index()
 ETF = {}
 for sym in ('QQQ', 'TQQQ'):
-    x = pd.read_csv(f'/home/user/market-data/intraday_1m/{sym}_1m_2026-09-27_2026-11-10.csv.gz')
-    ETF[sym] = x.set_index('Timestamp').sort_index()
+    x = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f'/home/user/market-data/intraday_1m/{sym}_1m_*.csv.gz'))])
+    ETF[sym] = x.drop_duplicates('Timestamp').set_index('Timestamp').sort_index()
 COST = {('RTH', 'QQQ'): 1e-4, ('RTH', 'TQQQ'): 1.5e-4, ('EXT', 'QQQ'): 4e-4, ('EXT', 'TQQQ'): 6e-4}
 
 
@@ -85,8 +87,8 @@ for mode in (('RTH',) if PFX else ('RTH', 'EXT')):
         rows.append(dict(hours=mode, setup=setup, tp=tp, trades=n, NQ_pct=f(nqp), QQQ_pct=f(res['QQQ']),
                          TQQQ_pct=f(res['TQQQ']), QQQ_win=w(res['QQQ']), TQQQ_win=w(res['TQQQ'])))
 R = pd.DataFrame(rows)
-R.to_csv(f'results/orderflow/{PFX}etf_copy_summary.csv', index=False)
-pd.DataFrame(trades).to_csv(f'results/orderflow/{PFX}etf_copy_trades.csv', index=False)
+R.to_csv(f'results/orderflow/{PFX}{os.environ.get("TAG", "")}etf_copy_summary.csv', index=False)
+pd.DataFrame(trades).to_csv(f'results/orderflow/{PFX}{os.environ.get("TAG", "")}etf_copy_trades.csv', index=False)
 pd.set_option('display.width', 200)
 print(R.to_string(index=False))
 T = pd.DataFrame(trades)
