@@ -84,7 +84,7 @@ ALTON_CASH_RESERVE_PCT = 0.5        # % of equity kept out of Alton when fully i
 ALTON_REBALANCE_TOLERANCE = 0.20    # a ticker is only traded when it is more than 20% away from its target value
 MIN_TRADE_VALUE = 500               # never place an Alton order smaller than this ($) - except selling out to zero
 MIN_CONFIDENCE_TO_SWITCH = 0.65     # a BUY/SELL flip with less than 65% confidence is ignored (your original confidence_threshold)
-PAUSE_ON_FLIP_DURING_CYCLE = True   # True = a flip during the 3 execution days pauses (no trading, hold) until the same
+PAUSE_ON_FLIP_DURING_CYCLE = False  # True = a flip during the 3 execution days pauses (no trading, hold) until the same
                                     # strong signal comes on two days in a row; after the 3 days a flip executes the same day.
                                     # False = a flip always starts the new cycle the same day
 SH_HEDGE_ENABLED = True             # normal mode: SELL cycles build the monthly SH hedge (SH_MONTHLY_ALLOCATION)
@@ -3761,7 +3761,7 @@ if __name__ == "__main__":
 
             print("\n" + "="*60)
             print("ALTON RS HYBRID MODEL - EQUITY-BASED ALTON & 3-DAY CYCLES")
-            print("Code version: 2026-12-04 COMBO 1 + pause rule (flip during days 1-3) + all orders at once + live log")
+            print("Code version: 2026-12-05 COMBO 1 (3-day execution, no pause) + all orders at once + live log")
             print(f"Alton: {(1-rs_allocation_percentage)*100:.0f}% | RS: {rs_allocation_percentage*100:.0f}%")
             print(f"Cash Reserve: {ALTON_CASH_RESERVE_PCT:.1f}% | Execution Days: {execution_days}")
             print(f"Min Confidence To Switch: {MIN_CONFIDENCE_TO_SWITCH*100:.0f}%")
