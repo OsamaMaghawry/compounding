@@ -1,0 +1,29 @@
+model,trades,win,avg_R,usd,max_dd,Sep 28-Oct 9,Oct 12-15,Oct 16-30,Nov,Dec 1-4
+FAIL vwap delta=trend exit=2R | NY,34,24%,-0.323,-2231,2415,-713,469,-314,-1468,-206
+FAIL vwap delta=trend exit=2R | overnight,65,35%,-0.022,-763,4263,-2675,-305,771,-388,1834
+FAIL vwap delta=trend exit=SWING | NY,34,29%,-0.264,-1791,1791,-1115,321,85,-671,-411
+FAIL vwap delta=trend exit=SWING | overnight,64,33%,0.065,623,3449,-3145,-305,1865,631,1576
+FAIL vwap delta=trend exit=HALF_TRAIL | NY,36,44%,-0.028,28,1790,927,413,-411,-515,-386
+FAIL vwap delta=trend exit=HALF_TRAIL | overnight,69,51%,-0.0,-311,2755,-1858,-305,1033,-198,1016
+FAIL vwap+ema200 delta=trend exit=2R | NY,50,24%,-0.314,-3297,4435,203,469,-1571,-2264,-134
+FAIL vwap+ema200 delta=trend exit=2R | overnight,125,37%,0.051,1069,3996,-1310,-321,3670,-3443,2473
+FAIL vwap+ema200 delta=trend exit=SWING | NY,52,25%,-0.298,-3345,4056,-1888,321,-1172,-523,-83
+FAIL vwap+ema200 delta=trend exit=SWING | overnight,124,32%,0.016,235,3865,-3004,-484,4381,-2707,2047
+FAIL vwap+ema200 delta=trend exit=HALF_TRAIL | NY,55,42%,-0.153,-1733,3894,971,413,-1346,-1367,-404
+FAIL vwap+ema200 delta=trend exit=HALF_TRAIL | overnight,140,52%,-0.033,-1476,3527,-1655,-606,1903,-2288,1170
+FAIL vwap delta=div exit=2R | NY,75,21%,-0.389,-6130,7426,-731,230,-3129,-3174,675
+FAIL vwap delta=div exit=2R | overnight,122,35%,-0.017,-890,4550,-2804,267,-686,-611,2944
+FAIL vwap delta=div exit=SWING | NY,77,21%,-0.445,-7457,7457,-1556,81,-2239,-3314,-430
+FAIL vwap delta=div exit=SWING | overnight,120,32%,0.129,3342,3893,-3893,1350,1903,809,3174
+FAIL vwap delta=div exit=HALF_TRAIL | NY,84,39%,-0.25,-4488,6113,779,173,-2609,-2142,-690
+FAIL vwap delta=div exit=HALF_TRAIL | overnight,135,47%,0.193,6353,4001,-2704,265,-462,7416,1838
+FAIL vwap+ema200 delta=div exit=2R | NY,113,27%,-0.213,-5149,7096,-990,-9,-2200,-3607,1657
+FAIL vwap+ema200 delta=div exit=2R | overnight,187,35%,-0.005,-429,6225,-1180,1519,1709,-3514,1037
+FAIL vwap+ema200 delta=div exit=SWING | NY,113,25%,-0.197,-4797,6234,-1429,-157,-1535,-2969,1293
+FAIL vwap+ema200 delta=div exit=SWING | overnight,180,31%,0.07,2896,5426,-2325,2728,3078,-1668,1083
+FAIL vwap+ema200 delta=div exit=HALF_TRAIL | NY,135,44%,-0.185,-5638,6395,149,-65,-2313,-3052,-358
+FAIL vwap+ema200 delta=div exit=HALF_TRAIL | overnight,217,48%,0.07,3789,6005,-2048,138,235,4728,736
+KNIFE to VWAP | NY,41,17%,0.073,568,3208,585,-1466,3455,-2227,222
+KNIFE to VWAP | overnight,55,13%,-0.536,-7203,8201,-3524,-1830,-938,-1910,999
+"CURRENT model (zone rejection, next level) | NY",99,68%,0.193,3989,890,-115,-586,1129,1982,1580
+"CURRENT model (zone rejection, next level) | overnight",83,55%,0.017,432,2335,-381,164,-231,163,718
