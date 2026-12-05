@@ -41,6 +41,24 @@ REENTRY = os.environ.get('DSB_REENTRY') == '1'
 # DSB_REENTRY=2: after a STOP, still in the same delta trend -> re-enter when delta CLOSES beyond the most extreme
 #   delta close since the stop (lowest for a sell), after at least one candle that did not (a pause).
 REENTRY2 = os.environ.get('DSB_REENTRY') == '2'
+# ---- exits after entry ----
+# DSB_BE=1      : once the trade has gone +1R (risk) in favour, the stop moves to entry + 1 tick (breakeven)
+# DSB_PART=1    : take HALF off at +1R (or 2 = at +2R); the rest runs on the normal exits
+# DSB_MA=21     : delta moving average (on the same candles); DSB_MA_EXIT=full -> exit when delta CLOSES back
+#                 through it against the trade; half -> take half off there (once), the rest runs
+BE_R = float(os.environ.get('DSB_BE', '0'))
+PART_R = float(os.environ.get('DSB_PART', '0'))
+MA_N = int(os.environ.get('DSB_MA', '0'))
+MA_EXIT = os.environ.get('DSB_MA_EXIT', 'full')
+# ---- drawdown control (per day) ----
+# DSB_DAYSTOP=2 : no new trades after 2 losing trades that day;  DSB_DAYLOSS=60 : no new trades once the day is -60 pts
+DAY_N = int(os.environ.get('DSB_DAYSTOP', '0'))
+DAY_LOSS = float(os.environ.get('DSB_DAYLOSS', '0'))
+# ---- entry ----
+# DSB_ENTRY=pullback : after the signal, wait for PRICE to pull back and turn (a candle closing beyond the previous
+#   candle's low for a sell, after at least one candle without a new low); stop 1 tick beyond the pullback; entry
+#   next open; skipped (keep waiting) if the stop is more than MAX_RISK_PTS away; cancelled if delta trend ends.
+ENTRY_PB = os.environ.get('DSB_ENTRY') == 'pullback'
 
 
 def _hm(v, dflt):
@@ -57,9 +75,12 @@ def simulate_dsb(b, st, flat_hm=None, last_hm=None):
     vw = b.vwap.values if 'vwap' in b else c
     trades, pos = [], None
 
+    day = dict(nloss=0, pnl=0.0)
+
     def close(t, px, why):
         nonlocal pos
-        pnl = pos['d'] * (px - pos['e']) - COST
+        pnl = pos['real'] + pos['q'] * pos['d'] * (px - pos['e']) - COST
+        day['pnl'] += pnl; day['nloss'] += pnl < 0
         trades.append(dict(entry=b.ts[pos['i']], exit=b.ts[t], side=pos['d'], e=pos['e'], risk=pos['risk'],
                            pnl=pnl, R=pnl / pos['risk'], why=why, bars=t - pos['i'], reason=pos['reason'],
                            fills=f"0|{b.ts[t].isoformat()}|1.0000|{px}|{why}"))
@@ -89,6 +110,8 @@ def simulate_dsb(b, st, flat_hm=None, last_hm=None):
         return 0, ''
 
     atr = b.atr.values
+    ma = pd.Series(cc).rolling(MA_N).mean().values if MA_N else None
+    arm = None
     xt = np.nan; tstart = [0]; prevx = [np.nan]
     for t in range(1, n):
         # extreme delta CLOSE since the current delta trend began (for DSB_REENTRY); prevx = extreme before bar t
@@ -110,14 +133,43 @@ def simulate_dsb(b, st, flat_hm=None, last_hm=None):
                         pos['stop'] = ns; pos['atr_stop'] = False; pos['sw0'] = sw
             if (d == 1 and l[t] <= pos['stop']) or (d == -1 and h[t] >= pos['stop']):
                 close(t, pos['stop'] if (o[t] - pos['stop']) * d > 0 else o[t], 'stop')
+            elif PART_R and pos['q'] == 1 and ((h[t] if d == 1 else l[t]) - pos['e']) * d >= PART_R * pos['risk']:
+                pos['real'] += 0.5 * PART_R * pos['risk']; pos['q'] = 0.5          # half off at +PART_R
+                if dtr[t] != d: close(t, c[t], 'delta broke structure')
+            elif MA_N and not np.isnan(ma[t]) and (cc[t] - ma[t]) * d < 0 and (cc[t - 1] - ma[t - 1]) * d >= 0 \
+                    and (MA_EXIT == 'full' or pos['q'] == 1):
+                if MA_EXIT == 'full': close(t, c[t], 'delta crossed MA')
+                else:
+                    pos['real'] += 0.5 * d * (c[t] - pos['e']); pos['q'] = 0.5
+                    if dtr[t] != d: close(t, c[t], 'delta broke structure')
             elif pos.get('tgt') and ((d == 1 and h[t] >= pos['tgt']) or (d == -1 and l[t] <= pos['tgt'])):
                 close(t, pos['tgt'], 'target')
             elif dtr[t] != d:
                 close(t, c[t], 'delta broke structure')
             elif hm[t] >= flat_hm or t == n - 1:
                 close(t, c[t], 'session end')
-        if pos is None and t + 1 < n and hm[t + 1] <= last_hm:
+            if pos and BE_R and ((h[t] if d == 1 else l[t]) - pos['e']) * d >= BE_R * pos['risk']:
+                be = pos['e'] + d * TICK                                             # breakeven from the next bar
+                if (be - pos['stop']) * d > 0: pos['stop'] = be
+        if pos is None and arm and (dtr[t] != arm['d'] or (PFILT == 'veto' and ptr[t] == -arm['d'])): arm = None
+        blocked = (DAY_N and day['nloss'] >= DAY_N) or (DAY_LOSS and day['pnl'] <= -DAY_LOSS)
+        if pos is None and arm and not blocked and t + 1 < n and hm[t + 1] <= last_hm:
+            ad, xi = arm['d'], arm['xi']
+            if (l[t] <= l[xi]) if ad == -1 else (h[t] >= h[xi]): arm['xi'] = t
+            elif t - 1 > xi and ((c[t] < l[t - 1]) if ad == -1 else (c[t] > h[t - 1])):
+                s = (h[xi + 1:t + 1].max() + TICK) if ad == -1 else (l[xi + 1:t + 1].min() - TICK)
+                e = o[t + 1]; risk = (e - s) * ad
+                if 0 < risk <= CAP:
+                    risk = max(risk, MINR)
+                    pos = dict(i=t + 1, d=ad, e=e, stop=e - ad * risk, risk=risk, reason=arm['why'] + ' + pullback',
+                               atr_stop=False, sw0=st['pL'][t] if ad == 1 else st['pH'][t], q=1.0, real=0.0,
+                               tgt=e + ad * TPR * risk if TPR else None)
+                    arm = None
+            continue
+        if pos is None and not blocked and t + 1 < n and hm[t + 1] <= last_hm:
             d, why = signal(t)
+            if d and ENTRY_PB:
+                arm = dict(d=d, xi=t, why=why); continue
             if d:
                 e = o[t + 1]
                 sl = st['pL'][t] - TICK if d == 1 else st['pH'][t] + TICK
@@ -131,7 +183,7 @@ def simulate_dsb(b, st, flat_hm=None, last_hm=None):
                     if not swing_ok:
                         a = atr[t] if not np.isnan(atr[t]) else 20.0
                         risk = min(max(ATRK * a, MINR), CAP); atr_stop = True; why += ' (ATR stop)'
-                pos = dict(i=t + 1, d=d, e=e, stop=e - d * risk, risk=risk, reason=why, atr_stop=atr_stop,
+                pos = dict(i=t + 1, d=d, e=e, stop=e - d * risk, risk=risk, reason=why, atr_stop=atr_stop, q=1.0, real=0.0,
                            sw0=st['pL'][t] if d == 1 else st['pH'][t],
                            tgt=e + d * TPR * risk if TPR else None)
                 # the entry bar itself is checked on the next loop pass (t+1)

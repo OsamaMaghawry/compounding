@@ -1,0 +1,2 @@
+entry,exit,side,e,risk,pnl,R,why,bars,reason,fills,session
+2026-11-30 11:24:00-05:00,2026-11-30 11:30:00-05:00,-1,27092.75,48.75,61.0,1.2512820512820513,session end,3,price stopped disagreeing + pullback,0|2026-11-30T11:30:00-05:00|1.0000|27031.0|session end,2026-11-30

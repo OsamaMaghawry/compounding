@@ -1,0 +1,2 @@
+entry,exit,side,e,risk,pnl,R,why,bars,reason,fills,session
+2026-12-01 11:04:00-05:00,2026-12-01 11:20:00-05:00,1,27455.75,45.5,-46.25,-1.0164835164835164,stop,8,delta trend turned + pullback,0|2026-12-01T11:20:00-05:00|1.0000|27410.25|stop,2026-12-01
