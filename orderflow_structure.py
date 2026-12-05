@@ -30,7 +30,11 @@ ENGULF_OPEN = os.environ.get('SWING_ENGULF_OPEN') == '1'
 # SWING_ORIGIN=1: if a leg breaks back through the swing it started from (an up leg trading below its swing low),
 #   the leg's extreme is confirmed as a swing at that bar (the lower high before the break).
 TIMEN = int(os.environ.get('SWING_TIME', '0'))
-BRK_CLOSE = os.environ.get('STRUCT_BREAK') == 'close'   # trend start / end only on a candle CLOSE beyond the swing, not a wick
+BRK_CLOSE = os.environ.get('STRUCT_BREAK') == 'close'
+# STRUCT_OPEN=drive: opening drive. The opening candle is the first swing high AND low; a CLOSE beyond its range
+#   starts the trend at once (the open high acts as the lower high of a drive down, mirror for up) instead of
+#   waiting for the first pullback. After that the normal rules apply (the open high/low can end the trend too).
+DRIVE = os.environ.get('STRUCT_OPEN') == 'drive'   # trend start / end only on a candle CLOSE beyond the swing, not a wick
 ORIGIN = os.environ.get('SWING_ORIGIN') == '1'
 
 
@@ -121,14 +125,14 @@ def _trend_confirm(sw, h, l, c, anchor_open):
             else: prevL, L, Lbar = L, px, i
             j += 1
         lo, hi = (c[t], c[t]) if BRK_CLOSE else (l[t], h[t])   # STRUCT_BREAK=close: a break needs a candle CLOSE beyond
-        if L is not None and lo < L and not (anchor_open and Lbar == 0): brkDn = t
-        if H is not None and hi > H and not (anchor_open and Hbar == 0): brkUp = t
+        if L is not None and (c[t] if Lbar == 0 else lo) < L and not (anchor_open and Lbar == 0 and not DRIVE): brkDn = t
+        if H is not None and (c[t] if Hbar == 0 else hi) > H and not (anchor_open and Hbar == 0 and not DRIVE): brkUp = t
         lh = H is not None and prevH is not None and H < prevH
         hl = L is not None and prevL is not None and L > prevL
         if st == 1 and brkDn == t: st = 0
         elif st == -1 and brkUp == t: st = 0
-        if st != -1 and lh and brkDn > Hbar and brkDn > brkUp: st = -1
-        elif st != 1 and hl and brkUp > Lbar and brkUp > brkDn: st = 1
+        if st != -1 and (lh or (DRIVE and Hbar == 0)) and brkDn > Hbar and brkDn > brkUp: st = -1
+        elif st != 1 and (hl or (DRIVE and Lbar == 0)) and brkUp > Lbar and brkUp > brkDn: st = 1
         trend[t] = st
     return trend
 
@@ -165,6 +169,8 @@ def structure(h, l, c, o=None, anchor_open=None):
         # crossing the last higher low ends the uptrend AND starts a downtrend (mirror)
         if st == 1 and L is not None and l[t] < L: st = -1
         elif st == -1 and H is not None and h[t] > H: st = 1
+        elif st == 0 and DRIVE and anchor_open and t > 0 and ((cL is None and c[t] < l[0]) or (cH is None and c[t] > h[0])):
+            st = -1 if (cL is None and c[t] < l[0]) else 1          # opening drive: close beyond the opening candle
         elif st == 0 and start_break and (cL is not None and l[t] < cL or cH is not None and h[t] > cH):
             dn = cL is not None and l[t] < cL; up = cH is not None and h[t] > cH
             st = (1 if c[t] >= o[t] else -1) if (dn and up) else (1 if up else -1)
