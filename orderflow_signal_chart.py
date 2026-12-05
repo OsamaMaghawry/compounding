@@ -20,6 +20,14 @@ if setup == 'DSB':                     # delta structure-break model (orderflow_
     trades = DSB.simulate_dsb(b, st); tp = 'hold'
     sig = np.zeros(len(b), int)
     for tr in trades: sig[list(b.ts).index(pd.Timestamp(tr['entry'])) - 1] = tr['side']
+elif setup == 'DPB':                   # delta trend + price pullback entry (orderflow_delta_pullback.py; PB_TF must equal TF)
+    import orderflow_delta_pullback as DPB
+    trades, _, _ = DPB.simulate_dpb(S, ses); tp = 'hold'
+    sig = np.zeros(len(b), int)
+    pos_ = {t: i for i, t in enumerate(b.ts)}
+    for tr in trades:
+        i = pos_.get(pd.Timestamp(tr['entry']))
+        if i: sig[i - 1] = tr['side']
 else:
     sig = S.signals(b, st, setup)
     trades = S.simulate(b, st, sig, tp, rth_only=S.RTH_TRADES)

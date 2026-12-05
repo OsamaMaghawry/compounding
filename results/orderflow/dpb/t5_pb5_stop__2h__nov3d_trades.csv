@@ -1,0 +1,2 @@
+entry,exit,side,e,risk,pnl,R,why,bars,reason,stop0,stop,session
+2026-11-03 11:05:00-05:00,2026-11-03 11:30:00-05:00,-1,28403.5,40.25,114.75,2.8509316770186337,session end,5,"stop entry, pullback 196 pts",28443.75,28443.75,2026-11-03
