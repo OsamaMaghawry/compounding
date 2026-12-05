@@ -8,8 +8,10 @@ Designs:
   close   : 2-min CLOSE beyond the LEVEL by k_c ATR exits (+ disaster stop 3 ATR); target k_t ATR
   time    : fixed, plus exit after N min if price never got 0.5 ATR in our favour
 Same 1-min bar touching stop and target -> stop first."""
+import os
 import numpy as np, pandas as pd
-a = pd.read_csv('results/orderflow/rejection/anatomy/signals_paths.csv')
+TAG = os.environ.get('ANAT_TAG', '')
+a = pd.read_csv(f'results/orderflow/rejection/anatomy/signals_paths{TAG}.csv')
 for _c in ('entry', 'delta_against'): a[_c] = pd.to_datetime(a[_c], utc=True)
 import os; os.environ.setdefault('DATA', 'results/orderflow/nq_flow_1m_all.csv.gz')
 import orderflow_structure_strategy as S
@@ -17,7 +19,7 @@ m1 = S.df.set_index('time')[['o', 'h', 'l', 'c']]
 COST = 0.75
 P = []; keep = []
 for _, x in a.iterrows():
-    t0 = int(x.entry.timestamp()); end = int(pd.Timestamp(f'{x.session} 15:55', tz='America/New_York').timestamp())
+    t0 = int(x.entry.timestamp()); end = int(pd.Timestamp(f'{x.session} {"16:55" if TAG else "15:55"}', tz='America/New_York').timestamp())
     w = m1.loc[t0: min(end, t0 + 7200)]; d = x.side
     keep.append(len(w) >= 2)
     if len(w) < 2: continue
@@ -26,7 +28,9 @@ for _, x in a.iterrows():
     cls = ((w.c - x.e) * d).values / x.atr
     lvl = (x.lvl - x.e) * d / x.atr                                          # level position vs entry (negative = behind us)
     fl = int((x.delta_against.timestamp() - t0) // 60) + 1                   # minute index of the 2-min close where delta turns
-    P.append((fav_hi, fav_lo, cls, lvl, min(fl, len(cls) - 1), COST / x.atr))
+    nl = x.next_lvl / x.atr if 'next_lvl' in x and np.isfinite(x.next_lvl) else np.nan
+    vd = x.vwap_dist / x.atr if 'vwap_dist' in x else np.nan
+    P.append((fav_hi, fav_lo, cls, lvl, min(fl, len(cls) - 1), COST / x.atr, nl, vd))
 
 
 a = a[keep].reset_index(drop=True)
@@ -34,7 +38,7 @@ a = a[keep].reset_index(drop=True)
 
 def run(design, ks, kt=None, kc=None, tmin=None, be=False):
     out = np.empty(len(P))
-    for j, (hi, lo, cl, lvl, fl, cst) in enumerate(P):
+    for j, (hi, lo, cl, lvl, fl, cst, _nl, _vd) in enumerate(P):
         n = len(cl); res = None; part = 0.0; q = 1.0; stop = -ks
         for i in range(n):
             if design == 'close':

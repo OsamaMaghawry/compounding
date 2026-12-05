@@ -1,0 +1,93 @@
+session,entry,minutes,side,e,atr,mnq,pts,usd,R,why,level,part,period,book
+2026-09-28,2026-09-28 12:36:00+00:00,10,1,30714.5,21.1,3,20.36,122.14,0.643,target,r100dn,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-09-30,2026-09-29 23:10:00+00:00,4,-1,30675.25,5.9,14,-9.67,-270.75,-1.084,stop,vwap,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-01,2026-10-01 00:20:00+00:00,4,-1,30774.5,14.0,5,13.29,132.86,0.631,target,pval,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-01,2026-10-01 00:26:00+00:00,5,-1,30768.25,15.9,5,15.11,151.07,0.635,target,dpoc,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-01,2026-10-01 00:44:00+00:00,16,-1,30767.25,17.1,4,-26.44,-211.5,-1.029,stop,vwap,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-01,2026-10-01 07:58:00+00:00,8,-1,30858.0,30.8,2,-46.96,-187.82,-1.016,stop,r100up,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-01,2026-10-01 08:08:00+00:00,2,-1,30873.5,30.4,2,29.66,118.64,0.65,target,r100up,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-01,2026-10-01 08:38:00+00:00,8,-1,30818.0,24.8,3,24.09,144.54,0.647,target,vw-1,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-01,2026-10-01 09:50:00+00:00,5,-1,30866.5,15.1,5,14.39,143.93,0.634,target,pvah,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-01,2026-10-01 10:06:00+00:00,4,-1,30787.5,19.1,4,-29.46,-235.71,-1.026,stop,r100up,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-02,2026-10-01 23:44:00+00:00,7,-1,30812.75,10.2,8,-16.12,-258.0,-1.049,stop,vwap,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-02,2026-10-02 01:04:00+00:00,17,-1,30835.5,15.9,5,15.11,151.07,0.635,target,ma,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-02,2026-10-02 01:24:00+00:00,9,-1,30824.25,17.5,4,16.77,134.14,0.638,target,vwap,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-02,2026-10-02 06:48:00+00:00,1,-1,30854.0,13.8,6,13.0,156.0,0.63,target,vwap,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-02,2026-10-02 06:50:00+00:00,6,-1,30848.0,14.1,5,-21.88,-218.84,-1.035,stop,vw+1,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-05,2026-10-05 02:26:00+00:00,8,-1,31178.0,9.0,9,8.25,148.5,0.611,target,dpoc,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-08,2026-10-07 23:00:00+00:00,2,-1,31425.5,6.8,12,-10.88,-261.0,-1.074,stop,vwap,overnight / outside NY,Sep 28-Oct 9,overnight
+2026-10-12,2026-10-12 02:14:00+00:00,12,1,31218.25,13.8,6,13.02,156.21,0.63,target,ma,overnight / outside NY,Oct 12-15,overnight
+2026-10-12,2026-10-12 04:00:00+00:00,8,1,31233.5,8.4,9,7.61,136.93,0.607,target,ma,overnight / outside NY,Oct 12-15,overnight
+2026-10-12,2026-10-12 04:10:00+00:00,3,1,31235.0,8.2,10,-13.12,-262.5,-1.061,stop,ma,overnight / outside NY,Oct 12-15,overnight
+2026-10-15,2026-10-15 20:34:00+00:00,2,1,30122.5,7.9,10,7.2,143.93,0.604,target,vw+1,overnight / outside NY,Oct 12-15,overnight
+2026-10-16,2026-10-16 01:28:00+00:00,4,1,30042.5,14.7,5,13.91,139.11,0.633,target,ma,overnight / outside NY,Oct 16-30,overnight
+2026-10-19,2026-10-19 11:32:00+00:00,3,-1,29680.75,14.1,5,13.32,133.21,0.631,target,r100up,overnight / outside NY,Oct 16-30,overnight
+2026-10-19,2026-10-19 11:40:00+00:00,7,-1,29686.5,15.3,5,-23.71,-237.05,-1.033,stop,r100up,overnight / outside NY,Oct 16-30,overnight
+2026-10-23,2026-10-23 20:36:00+00:00,10,-1,29158.75,9.3,8,-14.65,-234.43,-1.054,stop,ma,overnight / outside NY,Oct 16-30,overnight
+2026-10-26,2026-10-26 04:32:00+00:00,22,1,29155.75,14.1,5,13.36,133.57,0.631,target,dpoc,overnight / outside NY,Oct 16-30,overnight
+2026-10-26,2026-10-26 04:58:00+00:00,3,1,29173.0,12.9,6,12.14,145.71,0.628,target,vwap,overnight / outside NY,Oct 16-30,overnight
+2026-10-26,2026-10-26 05:04:00+00:00,8,1,29197.75,14.0,5,-21.8,-218.04,-1.036,stop,dvah,overnight / outside NY,Oct 16-30,overnight
+2026-10-26,2026-10-26 05:16:00+00:00,24,1,29188.25,15.6,5,14.89,148.93,0.635,target,dvah,overnight / outside NY,Oct 16-30,overnight
+2026-10-26,2026-10-26 08:36:00+00:00,4,1,29144.5,23.8,3,23.07,138.43,0.646,target,pclose,overnight / outside NY,Oct 16-30,overnight
+2026-10-26,2026-10-26 11:28:00+00:00,11,1,29170.5,18.9,4,18.11,144.86,0.64,target,ppoc,overnight / outside NY,Oct 16-30,overnight
+2026-10-29,2026-10-29 00:04:00+00:00,2,1,29692.0,25.8,3,-39.51,-237.05,-1.019,stop,vwap,overnight / outside NY,Oct 16-30,overnight
+2026-10-29,2026-10-29 00:20:00+00:00,4,1,29684.5,31.9,2,31.11,124.43,0.651,target,vwap,overnight / outside NY,Oct 16-30,overnight
+2026-10-29,2026-10-29 00:36:00+00:00,6,1,29711.0,24.2,3,23.48,140.89,0.646,target,r100dn,overnight / outside NY,Oct 16-30,overnight
+2026-10-29,2026-10-29 01:10:00+00:00,12,1,29712.75,25.0,3,-38.2,-229.18,-1.02,stop,dpoc,overnight / outside NY,Oct 16-30,overnight
+2026-10-29,2026-10-29 05:12:00+00:00,7,1,29732.75,17.5,4,16.73,133.86,0.638,target,dpoc,overnight / outside NY,Oct 16-30,overnight
+2026-10-29,2026-10-29 05:44:00+00:00,9,1,29724.0,19.0,4,-29.25,-234.0,-1.026,stop,dpoc,overnight / outside NY,Oct 16-30,overnight
+2026-10-30,2026-10-30 09:06:00+00:00,10,1,28970.75,15.6,5,-24.08,-240.8,-1.032,stop,vwap,overnight / outside NY,Oct 16-30,overnight
+2026-11-02,2026-11-02 12:54:00+00:00,32,-1,28705.25,19.2,4,18.41,147.29,0.641,target,dval,overnight / outside NY,Nov,overnight
+2026-11-02,2026-11-02 14:28:00+00:00,3,-1,28733.0,17.6,4,16.86,134.86,0.638,target,ma,overnight / outside NY,Nov,overnight
+2026-11-03,2026-11-03 21:04:00+00:00,2,-1,28297.25,24.7,3,23.91,143.46,0.646,target,ma,overnight / outside NY,Nov,overnight
+2026-11-04,2026-11-04 05:40:00+00:00,4,1,28136.5,41.7,1,40.98,81.96,0.655,target,dvah,overnight / outside NY,Nov,overnight
+2026-11-04,2026-11-04 06:10:00+00:00,5,1,28210.0,26.2,3,-39.99,-239.95,-1.019,stop,r100dn,overnight / outside NY,Nov,overnight
+2026-11-04,2026-11-04 07:18:00+00:00,34,1,28231.0,30.8,2,30.09,120.36,0.65,target,pdl,overnight / outside NY,Nov,overnight
+2026-11-04,2026-11-04 08:10:00+00:00,1,1,28335.75,20.4,4,19.61,156.86,0.642,target,pval,overnight / outside NY,Nov,overnight
+2026-11-05,2026-11-05 02:24:00+00:00,6,1,28466.0,28.6,2,-43.69,-174.75,-1.017,stop,vwap,overnight / outside NY,Nov,overnight
+2026-11-05,2026-11-05 03:20:00+00:00,4,1,28413.0,20.9,3,-32.14,-192.86,-1.024,stop,ma,overnight / outside NY,Nov,overnight
+2026-11-05,2026-11-05 09:00:00+00:00,2,1,28369.25,17.6,4,-27.16,-217.29,-1.028,stop,vwap,overnight / outside NY,Nov,overnight
+2026-11-09,2026-11-09 06:00:00+00:00,7,-1,27101.5,21.1,3,-32.38,-194.3,-1.024,stop,vwap,overnight / outside NY,Nov,overnight
+2026-11-10,2026-11-10 05:16:00+00:00,8,1,27992.75,15.1,5,14.3,143.04,0.633,target,vwap,overnight / outside NY,Nov,overnight
+2026-11-10,2026-11-10 05:26:00+00:00,11,1,28006.25,14.7,5,13.98,139.82,0.633,target,r100dn,overnight / outside NY,Nov,overnight
+2026-11-10,2026-11-10 06:08:00+00:00,3,1,28009.75,12.8,6,12.0,144.0,0.627,target,r100dn,overnight / outside NY,Nov,overnight
+2026-11-10,2026-11-10 06:56:00+00:00,5,1,27994.75,13.8,6,-21.38,-256.5,-1.036,stop,vwap,overnight / outside NY,Nov,overnight
+2026-11-10,2026-11-10 07:46:00+00:00,2,1,27993.0,16.4,5,15.61,156.07,0.636,target,ma,overnight / outside NY,Nov,overnight
+2026-11-10,2026-11-10 09:50:00+00:00,14,1,28005.25,20.2,4,-30.99,-247.93,-1.025,stop,r100dn,overnight / outside NY,Nov,overnight
+2026-11-12,2026-11-12 00:32:00+00:00,39,1,28226.5,25.0,3,-38.28,-229.66,-1.02,stop,vwap,overnight / outside NY,Nov,overnight
+2026-11-12,2026-11-12 08:02:00+00:00,25,1,28237.0,19.2,4,-29.49,-235.93,-1.026,stop,dpoc,overnight / outside NY,Nov,overnight
+2026-11-12,2026-11-12 11:42:00+00:00,13,1,28248.75,15.7,5,-24.24,-242.41,-1.032,stop,vwap,overnight / outside NY,Nov,overnight
+2026-11-13,2026-11-13 00:58:00+00:00,3,-1,28497.25,16.0,5,15.23,152.32,0.635,target,pvah,overnight / outside NY,Nov,overnight
+2026-11-13,2026-11-13 01:02:00+00:00,2,-1,28488.5,16.5,5,15.71,157.14,0.636,target,pvah,overnight / outside NY,Nov,overnight
+2026-11-13,2026-11-13 01:12:00+00:00,1,-1,28493.25,19.1,4,18.38,147.0,0.641,target,pvah,overnight / outside NY,Nov,overnight
+2026-11-13,2026-11-13 02:44:00+00:00,8,-1,28506.75,19.9,4,19.18,153.43,0.642,target,vwap,overnight / outside NY,Nov,overnight
+2026-11-13,2026-11-13 03:00:00+00:00,10,-1,28485.25,18.3,4,17.52,140.14,0.639,target,pvah,overnight / outside NY,Nov,overnight
+2026-11-16,2026-11-16 00:14:00+00:00,3,-1,28187.0,20.2,4,19.46,155.71,0.642,target,r100up,overnight / outside NY,Nov,overnight
+2026-11-16,2026-11-16 00:20:00+00:00,16,-1,28172.0,22.1,3,21.38,128.25,0.644,target,dval,overnight / outside NY,Nov,overnight
+2026-11-18,2026-11-18 00:52:00+00:00,2,-1,27471.75,22.2,3,21.41,128.46,0.644,target,vwap,overnight / outside NY,Nov,overnight
+2026-11-18,2026-11-18 21:00:00+00:00,3,1,27190.75,33.1,2,-50.41,-201.64,-1.015,stop,vwap,overnight / outside NY,Nov,overnight
+2026-11-18,2026-11-18 21:12:00+00:00,6,1,27184.75,32.7,2,31.93,127.71,0.651,target,vwap,overnight / outside NY,Nov,overnight
+2026-11-19,2026-11-19 02:44:00+00:00,11,-1,27421.25,26.1,3,-39.94,-239.62,-1.019,stop,dpoc,overnight / outside NY,Nov,overnight
+2026-11-19,2026-11-19 03:00:00+00:00,1,-1,27418.25,21.9,3,21.11,126.64,0.644,target,ma,overnight / outside NY,Nov,overnight
+2026-11-19,2026-11-19 03:02:00+00:00,4,-1,27411.0,23.3,3,22.52,135.11,0.645,target,dpoc,overnight / outside NY,Nov,overnight
+2026-11-19,2026-11-19 03:08:00+00:00,3,-1,27364.75,27.4,3,26.68,160.07,0.648,target,dpoc,overnight / outside NY,Nov,overnight
+2026-11-20,2026-11-20 08:12:00+00:00,31,1,26428.5,36.9,2,-56.06,-224.25,-1.014,stop,vwap,overnight / outside NY,Nov,overnight
+2026-11-24,2026-11-24 00:16:00+00:00,2,1,26775.75,28.2,2,27.43,109.71,0.649,target,vwap,overnight / outside NY,Nov,overnight
+2026-11-24,2026-11-24 00:20:00+00:00,4,1,26788.5,28.7,2,27.93,111.71,0.649,target,dvah,overnight / outside NY,Nov,overnight
+2026-11-24,2026-11-24 00:36:00+00:00,3,1,26788.5,30.4,2,29.61,118.43,0.65,target,ma,overnight / outside NY,Nov,overnight
+2026-11-30,2026-11-30 12:24:00+00:00,6,-1,26994.0,22.4,3,-34.42,-206.52,-1.022,stop,r100up,overnight / outside NY,Nov,overnight
+2026-11-30,2026-11-30 12:40:00+00:00,12,-1,26990.5,19.1,4,-29.33,-234.64,-1.026,stop,vwap,overnight / outside NY,Nov,overnight
+2026-11-30,2026-11-30 13:26:00+00:00,9,-1,26964.25,19.2,4,18.41,147.29,0.641,target,r100up,overnight / outside NY,Nov,overnight
+2026-11-30,2026-11-30 21:02:00+00:00,54,-1,27041.5,40.4,2,-31.25,-125.0,-0.515,session end,orh,overnight / outside NY,Nov,overnight
+2026-12-01,2026-12-01 04:16:00+00:00,7,-1,27153.5,16.7,5,15.91,159.11,0.637,target,vwap,overnight / outside NY,Dec 1-4,overnight
+2026-12-01,2026-12-01 04:26:00+00:00,4,-1,27151.75,16.7,4,-25.79,-206.36,-1.03,stop,ma,overnight / outside NY,Dec 1-4,overnight
+2026-12-01,2026-12-01 04:52:00+00:00,16,-1,27162.5,14.9,5,14.16,141.61,0.633,target,ma,overnight / outside NY,Dec 1-4,overnight
+2026-12-01,2026-12-01 05:16:00+00:00,20,-1,27149.75,17.2,4,16.5,132.0,0.638,target,ma,overnight / outside NY,Dec 1-4,overnight
+2026-12-01,2026-12-01 05:46:00+00:00,12,-1,27150.0,17.9,4,17.14,137.14,0.639,target,ma,overnight / outside NY,Dec 1-4,overnight
+2026-12-01,2026-12-01 08:52:00+00:00,9,-1,27148.5,21.1,3,-32.36,-194.14,-1.024,stop,vwap,overnight / outside NY,Dec 1-4,overnight
+2026-12-01,2026-12-01 09:54:00+00:00,2,-1,27151.0,17.4,4,16.64,133.14,0.638,target,dpoc,overnight / outside NY,Dec 1-4,overnight
+2026-12-01,2026-12-01 10:00:00+00:00,2,-1,27152.25,17.4,4,-26.79,-214.29,-1.029,stop,vwap,overnight / outside NY,Dec 1-4,overnight
+2026-12-03,2026-12-03 00:24:00+00:00,3,1,27289.0,26.4,3,25.68,154.07,0.648,target,dpoc,overnight / outside NY,Dec 1-4,overnight
+2026-12-03,2026-12-03 00:34:00+00:00,12,1,27300.75,23.0,3,-35.3,-211.82,-1.022,stop,dvah,overnight / outside NY,Dec 1-4,overnight
+2026-12-03,2026-12-03 00:48:00+00:00,4,1,27285.25,19.5,4,18.79,150.29,0.641,target,ma,overnight / outside NY,Dec 1-4,overnight
+2026-12-03,2026-12-03 00:54:00+00:00,9,1,27301.0,18.6,4,17.82,142.57,0.64,target,r100dn,overnight / outside NY,Dec 1-4,overnight

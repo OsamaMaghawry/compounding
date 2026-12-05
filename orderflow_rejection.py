@@ -55,6 +55,8 @@ MA_ATR = float(os.environ.get('MA_ATR', '0'))         # >0: MA cluster width = t
 MA_N, MA_W = int(os.environ.get('MA_N', '3')), float(os.environ.get('MA_W', '10'))
 DAY_N = int(os.environ.get('DSB_DAYSTOP', '3'))
 FLAT, LAST = 15 * 60 + 55, 15 * 60 + 45
+FULL = os.environ.get('MARKET_HOURS') != '1'          # full Globex session 18:00 -> 17:00 (bars, delta, VWAP from 18:00)
+if FULL: FLAT, LAST = (16 * 60 + 55 - 18 * 60) % 1440, (16 * 60 + 45 - 18 * 60) % 1440    # compared with minutes since 18:00
 VWAP_FROM = os.environ.get('REJ_VWAP', 'globex')     # globex: VWAP from 18:00 (continuous); session: reset at 9:30
 SBUF = float(os.environ.get('REJ_SBUF', '0'))         # extra points beyond the rejection extreme for the stop
 ALLSIG = os.environ.get('REJ_ALLSIG') == '1'          # record every signal (no trades) into SIGS
@@ -145,16 +147,23 @@ def intraday_levels(ses, b):
     """levels that build up during the session; each value known at the PREVIOUS bar's close"""
     n = len(b); out = {}
     t0 = b.ts.iloc[0]; hm = b.hm.values
-    s1 = S.df[(S.df.ts >= t0) & (S.df.ts < t0 + pd.Timedelta(hours=6, minutes=30))]
+    s1 = S.df[(S.df.ts >= t0) & (S.df.ts < b.ts.iloc[-1] + pd.Timedelta(minutes=S.TF))]
+    t930 = pd.Timestamp(f'{ses} 09:30', tz='America/New_York')
     if 'dev' in LEVELS:                                # developing profile of today's session
         for k in ('poc', 'vah', 'val'): out['d' + k] = np.full(n, np.nan)
-        for t in range(15, n):                         # from 10:00 (15 x 2-min bars)
+        step = 5 if FULL else 1                        # full session: refresh every 5 bars (10 min), carried forward
+        for t in range(15, n):                         # from 30 min after the session start
+            if (t - 15) % step:
+                for k in ('poc', 'vah', 'val'): out['d' + k][t] = out['d' + k][t - 1]
+                continue
             p = profile(s1[s1.ts < b.ts.iloc[t]])
             for k in ('poc', 'vah', 'val'): out['d' + k][t] = p[k]
     if 'or' in LEVELS:                                 # opening range 9:30-10:00 and initial balance 9:30-10:30
         for nm, end in (('or', 600), ('ib', 630)):
-            w = b[hm < end]
-            out[nm + 'h'] = np.where(hm >= end, w.h.max(), np.nan); out[nm + 'l'] = np.where(hm >= end, w.l.min(), np.nan)
+            te = t930 + pd.Timedelta(minutes=end - 570)
+            w = b[(b.ts >= t930) & (b.ts < te)]; known = (b.ts >= te).values
+            if not len(w): continue
+            out[nm + 'h'] = np.where(known, w.h.max(), np.nan); out[nm + 'l'] = np.where(known, w.l.min(), np.nan)
     if 'band' in LEVELS:                               # VWAP +-1 / 2 standard deviations (volume weighted)
         if 'vwsd' in b:
             sd = b.vwsd.values
@@ -196,6 +205,13 @@ def add_globex_vwap(ses, b):
     return b
 
 
+def next_level(vals, e, d, atr):
+    """distance (pts) to the nearest level in the trade's direction at least 0.5 ATR away; nan if none"""
+    dist = (vals - e) * d
+    dist = dist[np.isfinite(dist) & (dist >= 0.5 * atr)]
+    return float(dist.min()) if len(dist) else np.nan
+
+
 def family(name):
     """levels of one kind count once in a zone (VWAP and its bands are one element)"""
     if name.startswith('vw'): return 'vwap'
@@ -220,7 +236,13 @@ def simulate(ses):
         aw = np.r_[np.nan, b.atr.values[:-1]] * MA_ATR if MA_ATR else np.full(n, np.nan)
         lv['ma'] = np.array([ma_cluster(r, w) for r, w in zip(m.values, aw)])
     for k, v in day_levels(ses).items(): lv[k] = np.full(n, float(v))
+    if FULL:                                           # the overnight profile / high / low exist only once the night is over
+        night_done = (b.ts >= pd.Timestamp(f'{ses} 09:30', tz='America/New_York')).values
+        for k in ('onh', 'onl', 'onpoc'):
+            if k in lv: lv[k] = np.where(night_done, lv[k], np.nan)
     lv.update(intraday_levels(ses, b))
+    clock = b.hm.values
+    if FULL: hm = b.sm.values
     names = list(lv); L = np.array([lv[k] for k in names]) if names else np.zeros((0, n))
     fam = [family(k) for k in names]
     tests = []                                         # active tests: dict(d, lvl, name, t, ext, div)
@@ -286,7 +308,9 @@ def simulate(ses):
                                  delta_against=b.ts[fl], delta_not_with=b.ts[f0], vwap=b.vwap.values[t],
                                  ptr=st['ptr'][t], div=x['div'], dslope=(cc[t] - cc[max(0, t - 5)]) * d,
                                  pslope=(c[t] - c[max(0, t - 5)]) * d, vwslope=(b.vwap.values[t] - b.vwap.values[max(0, t - 15)]) * d,
-                                 ntest=ntests.get(x['name'], 0), hm=hm[t + 1], dtr0=x['dtr0'],
+                                 ntest=ntests.get(x['name'], 0), hm=clock[t + 1], dtr0=x['dtr0'],
+                                 next_lvl=next_level(L[:, t], o[t + 1], d, b.atr.values[t]),
+                                 vwap_dist=(b.vwap.values[t] - o[t + 1]) * d,
                                  orng=(h[:15].max() - l[:15].min()) if t >= 15 else np.nan,
                                  day_move=(c[t] - o[0]) * d, sess_rng=h[:t + 1].max() - l[:t + 1].min()))
                 ntests[x['name']] = ntests.get(x['name'], 0) + 1

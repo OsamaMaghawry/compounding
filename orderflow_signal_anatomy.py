@@ -5,6 +5,7 @@ import os
 os.environ.update(REJ_ALLSIG='1', REJ_VWAP='session', REJ_LEVELS='vwap,ma,vp,hl,dev,or,band,round,pc,gex',
                   REJ_ZONE='25', REJ_CONF=os.environ.get('REJ_CONF', '3'), REJ_DELTA='trend')
 import numpy as np, pandas as pd
+TAG = os.environ.get('ANAT_TAG', '')
 import orderflow_rejection as R
 S = R.S
 D34 = open('orderflow_run_rej.sh').read().split('D34=')[1].split('\n')[0].split(',')
@@ -15,7 +16,7 @@ s = pd.DataFrame(R.SIGS)
 m1 = S.df.set_index('time')[['o', 'h', 'l', 'c']]
 rows = []
 for _, x in s.iterrows():
-    t0 = int(x.entry.timestamp()); end = int(pd.Timestamp(f'{x.session} 15:55', tz='America/New_York').timestamp())
+    t0 = int(x.entry.timestamp()); end = int(pd.Timestamp(f'{x.session} {"16:55" if R.FULL else "15:55"}', tz='America/New_York').timestamp())
     w = m1.loc[t0: min(end, t0 + 7200)]
     d = x.side; fav = (w.h - x.e).values if d == 1 else (x.e - w.l).values; adv = (x.e - w.l).values if d == 1 else (w.h - x.e).values
     mfe = np.maximum.accumulate(fav); mae = np.maximum.accumulate(adv)
@@ -33,5 +34,6 @@ for _, x in s.iterrows():
 a = pd.DataFrame(rows)
 a['period'] = pd.cut(pd.to_datetime(a.session), pd.to_datetime(['2026-09-01', '2026-10-10', '2026-10-16', '2026-11-01', '2026-12-01', '2027-01-01']),
                      labels=['Sep 28-Oct 9', 'Oct 12-15', 'Oct 16-30', 'Nov', 'Dec 1-4'], right=False)
-a.to_csv('results/orderflow/rejection/anatomy/signals_paths.csv', index=False)
+a['part'] = np.where((a.hm >= 570) & (a.hm < 960), 'NY 9:30-16:00', 'overnight / outside NY')
+a.to_csv(f'results/orderflow/rejection/anatomy/signals_paths{TAG}.csv', index=False)
 print(len(a), 'signals on', a.session.nunique(), 'days')
