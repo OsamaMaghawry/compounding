@@ -33,8 +33,12 @@ def signals(model, h):
 PAUSE_RULE = os.environ.get("PAUSE_RULE", "0") == "1"   # flip during days 1-3: pause until the same strong signal twice
 
 
+EXEC_DAYS = int(os.environ.get("EXEC_DAYS", "3"))         # trading days a reversal is spread over
+
+
 def alton(s, th):
-    direction, day, st, prog, rows, sw = None, 3, 0.0, 0.0, [], 0
+    N = EXEC_DAYS
+    direction, day, st, prog, rows, sw = None, N, 0.0, 0.0, [], 0
     paused, last = False, None
     for r in s.itertuples():
         strong = r.conf >= th
@@ -46,16 +50,16 @@ def alton(s, th):
                 if r.sig != direction:
                     st, direction, day, sw = prog, r.sig, 1, sw + 1
                 else:
-                    day = min(day + 1, 3)
+                    day = min(day + 1, N)
             else:
                 last = r.sig if strong else None
-        elif r.sig != direction and strong and PAUSE_RULE and day < 3:
+        elif r.sig != direction and strong and PAUSE_RULE and day < N:
             paused, last = True, r.sig
         elif r.sig != direction and strong:
             st, direction, day, sw = prog, r.sig, 1, sw + 1
-        elif r.sig == direction and day < 3:
+        elif r.sig == direction and day < N:
             day += 1
-        prog = st + ((100.0 if direction == "BUY" else 0.0) - st) * min(day, 3) / 3
+        prog = st + ((100.0 if direction == "BUY" else 0.0) - st) * min(day, N) / N
         w = {t: .995 * prog / 100 * x for t, x in W.items()}
         w["SH"] = .995 * SH_M[r.d.month] * (1 - prog / 100)
         rows.append(dict(date=r.d, **w))
