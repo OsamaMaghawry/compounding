@@ -1,0 +1,25 @@
+model,sizing,trades,total,avg_micros,max_micros,worst_day,max_dd,max_dd_trades,ratio
+"max risk 60 pts, stop +10, 1R",fixed 1,185,1786,1.0,1,-150,444,499,4.03
+"max risk 60 pts, stop +10, 1R",fixed 2,185,3573,2.0,2,-300,887,998,4.03
+"max risk 60 pts, stop +10, 1R",fixed 3,185,5360,3.0,3,-450,1330,1497,4.03
+"max risk 60 pts, stop +10, 1R","base 2, +1 if DD<$100, 1 if DD>$250",185,4183,1.54,3,-172,536,702,7.81
+"max risk 60 pts, stop +10, 1R","base 2, +1 if DD<$150, 1 if DD>$300",185,4448,1.61,3,-205,560,731,7.94
+"max risk 60 pts, stop +10, 1R","1 + 1 per $300 profit (max 4), 1 if DD>$250",185,3867,1.43,4,-272,592,926,6.53
+"max risk 60 pts, stop +10, 1R","1 + 1 per $500 profit (max 5), 1 if DD>$300",185,4117,1.39,5,-150,444,880,9.28
+"max risk 60 pts, stop +10, 1R","1 + 1 per $250 profit (max 5), 1 if DD>$200",185,4292,1.44,5,-150,518,783,8.29
+"max risk 60 pts, stop +10, 1.5R",fixed 1,155,1802,1.0,1,-156,316,400,5.7
+"max risk 60 pts, stop +10, 1.5R",fixed 2,155,3604,2.0,2,-312,632,799,5.7
+"max risk 60 pts, stop +10, 1.5R",fixed 3,155,5405,3.0,3,-469,948,1198,5.7
+"max risk 60 pts, stop +10, 1.5R","base 2, +1 if DD<$100, 1 if DD>$250",155,2482,1.48,3,-278,453,670,5.48
+"max risk 60 pts, stop +10, 1.5R","base 2, +1 if DD<$150, 1 if DD>$300",155,2690,1.54,3,-278,484,689,5.55
+"max risk 60 pts, stop +10, 1.5R","1 + 1 per $300 profit (max 4), 1 if DD>$250",155,2614,1.51,4,-326,515,937,5.07
+"max risk 60 pts, stop +10, 1.5R","1 + 1 per $500 profit (max 5), 1 if DD>$300",155,2089,1.3,5,-270,528,688,3.95
+"max risk 60 pts, stop +10, 1.5R","1 + 1 per $250 profit (max 5), 1 if DD>$200",155,3126,1.48,5,-263,316,756,9.89
+"max risk 50 pts, half at 1R (previous best)",fixed 1,164,1629,1.0,1,-125,311,384,5.24
+"max risk 50 pts, half at 1R (previous best)",fixed 2,164,3258,2.0,2,-250,622,767,5.24
+"max risk 50 pts, half at 1R (previous best)",fixed 3,164,4887,3.0,3,-375,933,1150,5.24
+"max risk 50 pts, half at 1R (previous best)","base 2, +1 if DD<$100, 1 if DD>$250",164,2484,1.82,3,-262,468,579,5.3
+"max risk 50 pts, half at 1R (previous best)","base 2, +1 if DD<$150, 1 if DD>$300",164,2139,1.9,3,-252,559,568,3.83
+"max risk 50 pts, half at 1R (previous best)","1 + 1 per $300 profit (max 4), 1 if DD>$250",164,2018,1.8,4,-246,538,552,3.75
+"max risk 50 pts, half at 1R (previous best)","1 + 1 per $500 profit (max 5), 1 if DD>$300",164,1924,1.65,5,-308,508,659,3.79
+"max risk 50 pts, half at 1R (previous best)","1 + 1 per $250 profit (max 5), 1 if DD>$200",164,1683,1.59,5,-430,539,796,3.12

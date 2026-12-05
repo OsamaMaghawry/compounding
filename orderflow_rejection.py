@@ -56,6 +56,7 @@ MA_N, MA_W = int(os.environ.get('MA_N', '3')), float(os.environ.get('MA_W', '10'
 DAY_N = int(os.environ.get('DSB_DAYSTOP', '3'))
 FLAT, LAST = 15 * 60 + 55, 15 * 60 + 45
 VWAP_FROM = os.environ.get('REJ_VWAP', 'globex')     # globex: VWAP from 18:00 (continuous); session: reset at 9:30
+SBUF = float(os.environ.get('REJ_SBUF', '0'))         # extra points beyond the rejection extreme for the stop
 PART_R = float(os.environ.get('REJ_PART', '0'))       # >0: take half off at this many R, move the stop to breakeven (+BE_OFF)
 BE_OFF = float(os.environ.get('REJ_BE_OFF', '1'))
 
@@ -274,7 +275,7 @@ def simulate(ses):
             elif DELTA == 'any': ok = dtr[t] == d or (x['div'] and dtr[t] != -d and (c[t] - c[x['t']]) * d > 0)
             else: ok = False
             if not ok: continue
-            e = o[t + 1]; stop = x['ext'] - d * TICK; risk = (e - stop) * d
+            e = o[t + 1]; stop = x['ext'] - d * (TICK + SBUF); risk = (e - stop) * d
             if risk > CAP or risk <= 0: continue
             risk = max(risk, MINR)
             R = float(EXIT[:-1]) if EXIT.endswith('R') else None
