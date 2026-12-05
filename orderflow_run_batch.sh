@@ -5,8 +5,8 @@ B=$1; O=$2; D=results/orderflow/nq_flow_1m_$B.csv.gz
 for tf in 2 5; do
   MARKET_HOURS=1 TF=$tf DATA=$D ONLY=$O OUT=results/orderflow/mh${tf}_${B}_structure_strategy python3 orderflow_structure_strategy.py > results/orderflow/mh${tf}_${B}_output.txt
   RTH_TRADES=1 TF=$tf DATA=$D ONLY=$O OUT=results/orderflow/pre${tf}_${B}_structure_strategy python3 orderflow_structure_strategy.py > results/orderflow/pre${tf}_${B}_output.txt
-  PFX=mh${tf}_ BATCHES=$B TAG=${B}_ HOURS=GLOBEX python3 orderflow_copy_to_etf.py > results/orderflow/mh${tf}_${B}_etf_output.txt 2>&1
-  PFX=pre${tf}_ BATCHES=$B TAG=${B}_ HOURS=RTH python3 orderflow_copy_to_etf.py > results/orderflow/pre${tf}_${B}_etf_output.txt 2>&1
+  PFX=mh${tf}_ BATCHES=$B TAG=${B}_ HOURS=GLOBEX TF=$tf python3 orderflow_copy_to_etf.py > results/orderflow/mh${tf}_${B}_etf_output.txt 2>&1
+  PFX=pre${tf}_ BATCHES=$B TAG=${B}_ HOURS=RTH TF=$tf python3 orderflow_copy_to_etf.py > results/orderflow/pre${tf}_${B}_etf_output.txt 2>&1
 done
 python3 - "$B" <<'PY'
 import sys, pandas as pd

@@ -1,0 +1,78 @@
+
+trades:
+version             A reset    B carry    
+tf                       2m 5m      2m  5m
+setup      tp                             
+DELTA_LEAD 1R+TRAIL       8  3       9   4
+           2R             6  2       7   4
+           ATR            8  3       9   4
+           DELTA          7  3       8   4
+           DYNAMIC        8  3       9   4
+           SWING          8  3       9   4
+           TRAIL          8  3       9   4
+PRICE_ONLY 1R+TRAIL      21  6      23   7
+           2R            18  6      20   7
+           ATR           31  9      31  11
+           DELTA         21  9      22  10
+           DYNAMIC       21  6      23   7
+           SWING         20  6      17   6
+           TRAIL         21  9      22  10
+PULLBACK   1R+TRAIL      18  3      17   6
+           2R            13  3      10   6
+           ATR           23  5      23   8
+           DELTA         19  5      20   9
+           DYNAMIC       18  3      17   7
+           SWING         14  3      16   6
+           TRAIL         16  4      17   8
+
+nq_pts:
+version             A reset        B carry        
+tf                       2m     5m      2m      5m
+setup      tp                                     
+DELTA_LEAD 1R+TRAIL   -28.8  133.9   481.1  -388.0
+           2R        -545.8  236.0  -164.0  -388.0
+           ATR         73.1  119.4   241.9    50.6
+           DELTA     -316.0  170.2  -342.5    -5.8
+           DYNAMIC      3.6  239.1   549.4  -388.0
+           SWING      -28.8  133.9   481.1  -388.0
+           TRAIL     -291.8  -52.5   194.0  -377.2
+PRICE_ONLY 1R+TRAIL  -250.1 -132.1   195.6   864.9
+           2R        -470.2   27.0    99.2  1250.2
+           ATR       -305.8  -51.2   185.5   455.6
+           DELTA     -181.8 -321.8   506.8   558.5
+           DYNAMIC   -250.1 -132.1   195.6   864.9
+           SWING     -287.5 -152.1   446.6   997.6
+           TRAIL       40.8 -385.5   748.0   546.5
+PULLBACK   1R+TRAIL  -764.1  229.2  -308.5   673.6
+           2R          12.5  159.2   283.2  1017.5
+           ATR       -189.8  117.9    42.0   380.1
+           DELTA     -118.2  142.8    32.8   680.5
+           DYNAMIC   -778.0  229.2  -310.9   702.8
+           SWING     -640.5  209.2  -124.9   738.4
+           TRAIL       45.8  -81.8   231.5   561.2
+
+tqqq:
+version             A reset       B carry       
+tf                       2m    5m      2m     5m
+setup      tp                                   
+DELTA_LEAD 1R+TRAIL   -0.69  1.59    4.61  -4.91
+           2R         -7.25  2.68   -3.23  -4.91
+           ATR         0.35  1.76    2.32   0.41
+           DELTA      -4.01  1.89   -4.18  -0.12
+           DYNAMIC    -0.28  2.67    5.38  -4.91
+           SWING      -0.69  1.59    4.61  -4.91
+           TRAIL      -3.84 -0.05    1.55  -4.82
+PRICE_ONLY 1R+TRAIL    0.00  0.00    0.00   0.00
+           2R          0.00  0.00    0.00   0.00
+           ATR         0.00  0.00    0.00   0.00
+           DELTA       0.00  0.00    0.00   0.00
+           DYNAMIC     0.00  0.00    0.00   0.00
+           SWING       0.00  0.00    0.00   0.00
+           TRAIL       0.00  0.00    0.00   0.00
+PULLBACK   1R+TRAIL   -9.37  2.69   -4.34   8.56
+           2R         -0.72  1.82    2.37  13.10
+           ATR        -3.08  1.56   -0.72   5.28
+           DELTA      -2.27  1.55   -0.40   8.30
+           DYNAMIC   -10.20  2.69   -4.94   8.86
+           SWING      -7.69  2.35   -2.01   9.25
+           TRAIL      -0.09 -0.33    1.98   7.52
