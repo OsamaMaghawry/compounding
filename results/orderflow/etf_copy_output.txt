@@ -1,0 +1,31 @@
+hours      setup       tp  trades  NQ_pct  QQQ_pct  TQQQ_pct  QQQ_win  TQQQ_win
+  RTH DELTA_LEAD 1R+TRAIL       5    0.85     0.98      3.03     0.80      0.80
+  RTH DELTA_LEAD       2R       5    1.83     1.73      5.26     0.80      0.80
+  RTH DELTA_LEAD      ATR       5    0.65     1.02      3.14     0.80      0.80
+  RTH DELTA_LEAD    DELTA       5    1.44     1.32      4.01     0.80      0.80
+  RTH DELTA_LEAD  DYNAMIC       5    0.85     0.98      3.03     0.80      0.80
+  RTH DELTA_LEAD    SWING       5    0.85     0.98      3.03     0.80      0.80
+  RTH DELTA_LEAD    TRAIL       5    0.70     0.59      1.85     0.80      0.80
+  RTH   PULLBACK 1R+TRAIL      16   -1.42    -1.01     -2.11     0.38      0.38
+  RTH   PULLBACK       2R      15   -1.05    -0.98     -1.88     0.20      0.20
+  RTH   PULLBACK      ATR      19   -1.81    -1.65     -4.16     0.47      0.47
+  RTH   PULLBACK    DELTA      17   -1.45    -0.82     -1.76     0.29      0.29
+  RTH   PULLBACK  DYNAMIC      17   -1.21    -0.85     -1.66     0.41      0.41
+  RTH   PULLBACK    SWING      16   -0.35    -0.04      0.87     0.38      0.38
+  RTH   PULLBACK    TRAIL      16   -1.04    -0.74     -1.56     0.19      0.19
+  EXT DELTA_LEAD 1R+TRAIL      11    1.19     0.60      3.42     0.64      0.64
+  EXT DELTA_LEAD       2R      11    2.43     1.68      6.66     0.64      0.64
+  EXT DELTA_LEAD      ATR      11    1.06     1.48      4.06     0.73      0.73
+  EXT DELTA_LEAD    DELTA      11    1.80     0.92      4.27     0.55      0.64
+  EXT DELTA_LEAD  DYNAMIC      11    1.10     0.51      3.15     0.64      0.64
+  EXT DELTA_LEAD    SWING      11    1.19     0.60      3.42     0.64      0.64
+  EXT DELTA_LEAD    TRAIL      11    1.43     0.65      3.58     0.64      0.64
+  EXT   PULLBACK 1R+TRAIL      36   -0.35    -3.02     -3.85     0.39      0.44
+  EXT   PULLBACK       2R      35   -0.30    -2.99     -3.62     0.34      0.37
+  EXT   PULLBACK      ATR      42    1.07    -2.69     -0.24     0.33      0.60
+  EXT   PULLBACK    DELTA      36    0.81    -1.95     -0.94     0.25      0.33
+  EXT   PULLBACK  DYNAMIC      37   -0.08    -2.82     -3.17     0.41      0.46
+  EXT   PULLBACK    SWING      35    0.38    -2.17     -1.79     0.37      0.46
+  EXT   PULLBACK    TRAIL      34    5.32     2.30     11.91     0.26      0.26
+
+correlation of per-trade % (NQ vs QQQ): 0.978  TQQQ/QQQ ratio: 2.82

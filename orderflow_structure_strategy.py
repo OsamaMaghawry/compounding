@@ -113,27 +113,32 @@ def simulate(b, st, sig, tp, rth_only=False):
                 if not np.isnan(sw) and (sw - pos['stop']) * d > 0: pos['stop'] = sw
             if (d == 1 and l[t] <= pos['stop']) or (d == -1 and h[t] >= pos['stop']):
                 px = pos['stop'] if (o[t] - pos['stop']) * d > 0 else o[t]
+                pos['fills'].append((t, pos['q'], px, 'stop'))
                 pos['pnl'] += pos['q'] * d * (px - pos['e']); pos['q'] = 0; pos['why'] = 'stop'
             else:
                 for j, (tpx, frac) in enumerate(pos['tg']):
                     if pos['hit'][j] or pos['q'] <= 1e-9: continue
                     if (d == 1 and h[t] >= tpx) or (d == -1 and l[t] <= tpx):
                         q = min(frac, pos['q']); pos['pnl'] += q * d * (tpx - pos['e']); pos['q'] -= q
+                        pos['fills'].append((t, q, tpx, 'target'))
                         pos['hit'][j] = True
                         if j == 0 and tp != '2R': pos['stop'] = pos['e'] if (pos['e'] - pos['stop']) * d > 0 else pos['stop']
                         if tp in ('1R+TRAIL', 'ATR', 'SWING', 'DYNAMIC'): pos['trail'] = True
                 if pos['q'] > 1e-9:
                     dflip = st['dtr'][t] == -d
                     if (tp == 'DELTA' and dflip) or (tp == 'DYNAMIC' and dflip and any(pos['hit'])):
+                        pos['fills'].append((t, pos['q'], c[t], 'close'))
                         pos['pnl'] += pos['q'] * d * (c[t] - pos['e']); pos['q'] = 0; pos['why'] = 'delta flip'
                     elif hm[t] == 16 * 60 + 55 or t == n - 1:
+                        pos['fills'].append((t, pos['q'], c[t], 'close'))
                         pos['pnl'] += pos['q'] * d * (c[t] - pos['e']); pos['q'] = 0; pos['why'] = 'session end'
             if pos['q'] <= 1e-9:
                 if pos['why'] == 'stop' and any(pos['hit']): pos['why'] = 'stop after TP'
                 pos['pnl'] -= COST
                 trades.append(dict(entry=b.ts[pos['i']], exit=b.ts[t], side=d, e=pos['e'], risk=pos['risk'],
                                    pnl=pos['pnl'], R=pos['pnl'] / pos['risk'], why=pos['why'],
-                                   bars=t - pos['i']))
+                                   bars=t - pos['i'],
+                                   fills=';'.join(f"{b.time.values[i] if 'time' in b else 0}|{b.ts[i].isoformat()}|{q:.4f}|{px}|{k}" for i, q, px, k in pos['fills'])))
                 pos = None
             continue
         # new entry at this bar's open from the previous bar's signal
@@ -155,7 +160,7 @@ def simulate(b, st, sig, tp, rth_only=False):
             tg = [(tgt, 0.5)]
         else: tg = []
         pos = dict(i=t, d=d, e=e, stop=stop, risk=risk, q=1.0, pnl=0.0, tg=tg, hit=[False] * len(tg),
-                   trail=(tp == 'TRAIL'), why='')
+                   trail=(tp == 'TRAIL'), why='', fills=[])
     return trades
 
 
