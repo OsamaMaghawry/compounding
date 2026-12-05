@@ -31,6 +31,9 @@ STOPMODE = os.environ.get('DSB_STOP', 'swing')
 ATRK = float(os.environ.get('DSB_ATRK', '1.5'))
 TRAIL = os.environ.get('DSB_TRAIL', 'once')
 MINR = 4.0
+# DSB_REENTRY=1: flat inside a delta trend (e.g. after a stop) -> re-enter when delta CLOSES at a new extreme
+#   for that trend (a new lowest close since the downtrend began, for a sell).
+REENTRY = os.environ.get('DSB_REENTRY') == '1'
 
 
 def _hm(v, dflt):
@@ -59,13 +62,21 @@ def simulate_dsb(b, st, flat_hm=None, last_hm=None):
             if dtr[t] != d or (PRICE_VETO and ptr[t] == -d): continue
             if dtr[t - 1] != d: return d, 'delta trend turned'
             if PRICE_VETO and ptr[t - 1] == -d: return d, 'price stopped disagreeing'
+            if REENTRY and t > tstart[0] and (cc[t] - prevx[0]) * d > 0:
+                return d, 'delta new trend extreme (re-entry)'
             lv = dH[t - 1] if d == 1 else dL[t - 1]
             if not np.isnan(lv) and (cc[t] - lv) * d > 0 and (cc[t - 1] - lv) * d <= 0:
                 return d, 'delta broke its last swing'
         return 0, ''
 
     atr = b.atr.values
+    xt = np.nan; tstart = [0]; prevx = [np.nan]
     for t in range(1, n):
+        # extreme delta CLOSE since the current delta trend began (for DSB_REENTRY); prevx = extreme before bar t
+        if dtr[t] != dtr[t - 1]: xt = np.nan; tstart[0] = t
+        prevx[0] = xt
+        if dtr[t] in (1, -1):
+            xt = cc[t] if np.isnan(xt) else (max(xt, cc[t]) if dtr[t] == 1 else min(xt, cc[t]))
         if pos:
             d = pos['d']
             if STOPMODE == 'atr' and t > pos['i']:

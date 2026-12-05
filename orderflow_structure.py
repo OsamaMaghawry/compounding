@@ -30,6 +30,7 @@ ENGULF_OPEN = os.environ.get('SWING_ENGULF_OPEN') == '1'
 # SWING_ORIGIN=1: if a leg breaks back through the swing it started from (an up leg trading below its swing low),
 #   the leg's extreme is confirmed as a swing at that bar (the lower high before the break).
 TIMEN = int(os.environ.get('SWING_TIME', '0'))
+BRK_CLOSE = os.environ.get('STRUCT_BREAK') == 'close'   # trend start / end only on a candle CLOSE beyond the swing, not a wick
 ORIGIN = os.environ.get('SWING_ORIGIN') == '1'
 
 
@@ -119,8 +120,9 @@ def _trend_confirm(sw, h, l, c, anchor_open):
             if k == 'H': prevH, H, Hbar = H, px, i
             else: prevL, L, Lbar = L, px, i
             j += 1
-        if L is not None and l[t] < L and not (anchor_open and Lbar == 0): brkDn = t
-        if H is not None and h[t] > H and not (anchor_open and Hbar == 0): brkUp = t
+        lo, hi = (c[t], c[t]) if BRK_CLOSE else (l[t], h[t])   # STRUCT_BREAK=close: a break needs a candle CLOSE beyond
+        if L is not None and lo < L and not (anchor_open and Lbar == 0): brkDn = t
+        if H is not None and hi > H and not (anchor_open and Hbar == 0): brkUp = t
         lh = H is not None and prevH is not None and H < prevH
         hl = L is not None and prevL is not None and L > prevL
         if st == 1 and brkDn == t: st = 0
