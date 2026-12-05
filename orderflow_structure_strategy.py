@@ -39,7 +39,9 @@ df['ts'] = pd.to_datetime(df.time, unit='s', utc=True).dt.tz_convert('America/Ne
 OUT = os.environ.get('OUT', 'results/orderflow/structure_strategy')
 MARKET_HOURS = os.environ.get('MARKET_HOURS') == '1'
 TF = int(os.environ.get('TF', '5'))          # candle size in minutes
-FLAT, LAST_ENTRY = (15 * 60 + 55, 15 * 60 + 30) if MARKET_HOURS else (16 * 60 + 55, 16 * 60 + 30)
+# RTH_TRADES: structure and delta run from the 18:00 open (no reset), but trades only 9:30-15:30, flat 15:55
+RTH_TRADES = os.environ.get('RTH_TRADES') == '1'
+FLAT, LAST_ENTRY = (15 * 60 + 55, 15 * 60 + 30) if (MARKET_HOURS or RTH_TRADES) else (16 * 60 + 55, 16 * 60 + 30)
 if 'nq_flow_1m_4days' not in DATA:
     # every Globex session in the file: session date = ET date of trading after 18:00 the day before
     sd = (df.ts + pd.Timedelta(hours=6)).dt.strftime('%Y-%m-%d')
