@@ -1,0 +1,11 @@
+{'model': 'original model (no activity filter)', 'trades': 232, 'win': '50%', 'usd': 9092, 'max_dd': 4495, 'without_top3': 5372, 'months_up': '4/7', '06': -2465, '07': -75, '08': -421, '09': 572, '10': 1880, '11': 6984, '12': 2617}
+{'model': 'activity: range >= 1.5x normal', 'trades': 77, 'win': '44%', 'usd': 83, 'max_dd': 3618, 'without_top3': -2641, 'months_up': '2/7', '06': -1911, '07': -642, '08': -1011, '09': 1415, '10': -986, '11': 3216, '12': 0}
+{'model': 'activity: range >= 2x normal', 'trades': 41, 'win': '46%', 'usd': 1215, 'max_dd': 1764, 'without_top3': -1437, 'months_up': '2/7', '06': -1603, '07': -23, '08': -137, '09': 892, '10': -309, '11': 2395, '12': 0}
+{'model': 'activity: range >= 1.5x + volume >= 1.5x', 'trades': 41, 'win': '41%', 'usd': -601, 'max_dd': 2987, 'without_top3': -2946, 'months_up': '1/7', '06': -1043, '07': -190, '08': -137, '09': -351, '10': -775, '11': 1895, '12': 0}
+{'model': 'activity: range >= 2x + volume >= 1.5x', 'trades': 28, 'win': '43%', 'usd': -409, 'max_dd': 1822, 'without_top3': -2330, 'months_up': '1/7', '06': -750, '07': -23, '08': -137, '09': -351, '10': -309, '11': 1160, '12': 0}
+                                   model  trades win  usd  max_dd  without_top3 months_up    06   07    08   09   10   11   12
+     original model (no activity filter)     232 50% 9092    4495          5372       4/7 -2465  -75  -421  572 1880 6984 2617
+          activity: range >= 1.5x normal      77 44%   83    3618         -2641       2/7 -1911 -642 -1011 1415 -986 3216    0
+            activity: range >= 2x normal      41 46% 1215    1764         -1437       2/7 -1603  -23  -137  892 -309 2395    0
+activity: range >= 1.5x + volume >= 1.5x      41 41% -601    2987         -2946       1/7 -1043 -190  -137 -351 -775 1895    0
+  activity: range >= 2x + volume >= 1.5x      28 43% -409    1822         -2330       1/7  -750  -23  -137 -351 -309 1160    0
