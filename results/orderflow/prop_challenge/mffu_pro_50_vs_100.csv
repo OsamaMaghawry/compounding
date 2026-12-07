@@ -1,0 +1,9 @@
+account,risk,pass_,fail,median_days_to_pass,funded_blown_2m,median_paid_2m,edge
+MFFU Pro 50K,$250,100%,0%,9.0,0%,11457,full
+MFFU Pro 100K,$250,100%,0%,14.0,0%,11192,full
+MFFU Pro 100K,$375,100%,0%,11.0,0%,17300,full
+MFFU Pro 100K,$500,100%,0%,9.0,0%,24472,full
+MFFU Pro 50K,$250,98%,2%,16.0,0%,5126,half (realistic)
+MFFU Pro 100K,$250,100%,0%,24.0,0%,4775,half (realistic)
+MFFU Pro 100K,$375,97%,2%,19.0,0%,7848,half (realistic)
+MFFU Pro 100K,$500,93%,7%,16.0,1%,11473,half (realistic)
