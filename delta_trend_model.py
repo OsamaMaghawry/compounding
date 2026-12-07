@@ -28,6 +28,7 @@ def trend_setups(P):
         if not (np.isfinite(A[u]) and np.isfinite(w[u])): continue
         for d in (1, -1):
             if dtr[u] != d or (c[u] - A[u]) * d <= 0: continue
+            if TX['ptr'] and st['ptr'][u] != d: continue
             sw = HL if d == 1 else LH
             js = [j for j in range(u - 5, u + 1) if sw[j]]
             if not js: continue
@@ -38,11 +39,12 @@ def trend_setups(P):
             e = o[u + 1]; stop = pb - d * .1 * w[u]; risk = (e - stop) * d
             if not (.3 * w[u] <= risk <= 2 * w[u]): continue
             used.add((j, d))
-            out.append(dict(setup='TREND', i=u + 1, side=d, e=e, stop=stop, risk=risk, atr=w[u], tgt=None, conf='delta trend + higher low' if d == 1 else 'delta trend + lower high'))
+            out.append(dict(setup='TREND', i=u + 1, side=d, e=e, stop=stop, risk=risk, atr=w[u], tgt=(e + d * TX['tgt'] * risk) if TX['tgt'] else None, conf='delta trend + higher low' if d == 1 else 'delta trend + lower high'))
     return out
 
 
 KX = dict(mult=3.0, left=True)
+TX = dict(tgt=None, ptr=False)
 
 
 def knife2_setups(P):
@@ -57,7 +59,8 @@ def knife2_setups(P):
             a0 = max(0, k - 40); S0 = l[a0:k + 1].min() if d == -1 else h[a0:k + 1].max()
             if abs(X - S0) < KX['mult'] * w[u]: continue                                          # the run: >= X ATR in one leg
             if KX['left'] and ((h[:k].max() > X + .25 * w[u]) if d == -1 else (l[:k].min() < X - .25 * w[u])): continue   # top of the area
-            turn = bool(np.any((LH if d == -1 else HL)[k + 1:u + 1])) or ((c[u] < l[k + 1:u].min()) if d == -1 else (c[u] > h[k + 1:u].max()) if u - k > 1 else False)
+            brk = (u - k > 1) and ((c[u] < l[k + 1:u].min()) if d == -1 else (c[u] > h[k + 1:u].max()))
+            turn = bool(np.any((LH if d == -1 else HL)[k + 1:u + 1])) or brk
             weak = dtr[u] != -d and (cc[u] - co[u]) * d > 0                                        # delta no longer with the run + candle turned
             if not (turn and weak): continue
             e = o[u + 1]; stop = X - d * .1 * w[u]; risk = (stop - e) * -d
@@ -98,6 +101,8 @@ if __name__ == '__main__':
     for P in PP.values(): add_bands(P); structure(P)
     CFG = dict(loc=False, cap=False, sexit=False, calm_night=True)
     runs = [('TREND only (with the delta)', dict(trend=True, knife=False, pf='none'), 3.0),
+            ('TREND only, target 2R', dict(trend=True, knife=False, pf='none', tx=dict(tgt=2.0, ptr=False)), 3.0),
+            ('TREND only, price trend also up, target 2R', dict(trend=True, knife=False, pf='none', tx=dict(tgt=2.0, ptr=True)), 3.0),
             ('KNIFE only, run >= 2 ATR', dict(trend=False, knife=True, pf='none'), 2.0),
             ('KNIFE only, run >= 3 ATR', dict(trend=False, knife=True, pf='none'), 3.0),
             ('KNIFE only, run >= 4 ATR', dict(trend=False, knife=True, pf='none'), 4.0),
@@ -106,7 +111,7 @@ if __name__ == '__main__':
             ('PUSHFAIL with delta only', dict(trend=False, knife=False, pf='with'), 3.0)]
     res = []
     for name, u_, mult in runs:
-        USE.update(u_); KX['mult'] = mult
+        TX.update(u_.pop('tx', dict(tgt=None, ptr=False))); USE.update(u_); KX['mult'] = mult
         t = run_s(); t['vix'] = t.session.map(VIX); t.to_csv(OUTT + f'trades_{len(res)}.csv', index=False)
         r = stats(t, name); res.append(r); print(r, flush=True)
     base = pd.read_csv('results/atr_band/knife_true/trades_0.csv'); res.insert(0, stats(base, 'current model (struct_00)'))
