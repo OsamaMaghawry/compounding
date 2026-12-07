@@ -6,7 +6,9 @@ entry).  Short = mirror at the upper band.  One position at a time.  Exits resol
 fall in the same minute, the stop is assumed (conservative).  Positions are closed at 16:59 ET (daily CME break).
 P&L in MNQ dollars per 1 contract ($2/point), minus $1.50 round-trip fees."""
 import sys, pandas as pd, numpy as np
-K, TP, SL, N = 3.1, 2.0, 1.5, 14
+K = float(sys.argv[1]) if len(sys.argv) > 1 else 3.1
+TP, SL, N = 2.0, 1.5, 14
+TAG = "" if K == 3.1 else f"_k{K}"
 d = pd.read_csv('results/orderflow/nq_flow_1m_ext2.csv.gz')
 d['ts'] = pd.to_datetime(d.time, unit='s', utc=True).dt.tz_convert('America/New_York')
 d = d.sort_values('time').reset_index(drop=True)
@@ -70,5 +72,5 @@ if __name__ == '__main__':
             for mode in ('long', 'short', 'both'):
                 T = run(ss, mode, rth)
                 rows.append(dict(period=label, hours='9:30-16:00 only' if rth else 'all hours', mode=mode, **summ(T)))
-                if label.startswith('4') : T.to_csv(f'results/atr_band/trades_4days_{mode}_{"rth" if rth else "all"}.csv', index=False)
-    S = pd.DataFrame(rows); S.to_csv('results/atr_band/summary.csv', index=False); print(S.to_string(index=False))
+                if label.startswith('4') : T.to_csv(f'results/atr_band/trades_4days{TAG}_{mode}_{"rth" if rth else "all"}.csv', index=False)
+    S = pd.DataFrame(rows); S.to_csv('results/atr_band/summary{TAG}.csv', index=False); print(S.to_string(index=False))

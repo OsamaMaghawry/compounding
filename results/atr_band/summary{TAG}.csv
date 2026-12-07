@@ -1,0 +1,13 @@
+period,hours,mode,trades,wins,win_pct,points,mnq_usd,avg_usd,worst_usd
+4 days Dec 1-4,all hours,long,10,5,50,105.0,195,19.5,-171
+4 days Dec 1-4,all hours,short,13,2,15,-534.7,-1089,-83.8,-182
+4 days Dec 1-4,all hours,both,22,6,27,-495.5,-1024,-46.5,-182
+4 days Dec 1-4,9:30-16:00 only,long,3,2,67,134.6,265,88.2,-171
+4 days Dec 1-4,9:30-16:00 only,short,6,2,33,-84.6,-178,-29.7,-174
+4 days Dec 1-4,9:30-16:00 only,both,8,3,38,-16.0,-44,-5.5,-174
+all 4 months,all hours,long,286,122,43,265.9,103,0.4,-308
+all 4 months,all hours,short,273,113,41,-902.5,-2214,-8.1,-294
+all 4 months,all hours,both,518,214,41,-907.7,-2593,-5.0,-308
+all 4 months,9:30-16:00 only,long,115,54,47,701.5,1230,10.7,-308
+all 4 months,9:30-16:00 only,short,103,50,49,428.1,702,6.8,-290
+all 4 months,9:30-16:00 only,both,199,91,46,689.3,1080,5.4,-308
