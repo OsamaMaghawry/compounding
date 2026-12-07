@@ -1,0 +1,7 @@
+strategy,trades_built,trades_databento,same_entries,usd_built,usd_databento
+ATR 2.0x touch 9:30-10,99,99,99,941,941
+ATR 2.5x touch,81,81,81,87,87
+ATR 2.5x reclaim VIX<18,27,27,27,1497,1501
+ATR 2.0x touch daily-up,67,67,67,985,985
+Star short 10-16 3-bar,215,214,214,2626,2540
+Star short all hrs 1-bar,875,876,873,2849,2792
