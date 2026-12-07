@@ -18,12 +18,13 @@ def htf(sec):
     return s.reindex(B.b5.values, method='ffill').fillna(False).values.astype(bool)   # B.b5 = start of the signal bar
                                                                                          # (reclaim: signal bar i, entry at i+1)
 U1, U4 = htf(3600), htf(4 * 3600)
-nd = pd.read_csv('results/atr_band/v2/ndx_daily.csv'); nd['ma'] = nd.close.rolling(50).mean(); nd['up'] = nd.close > nd.ma
+import os
+nd = pd.read_csv(os.environ.get('NDX', 'results/atr_band/v2/ndx_daily.csv')); nd['ma'] = nd.close.rolling(50).mean(); nd['up'] = nd.close > nd.ma
 prev_up = {}
 for s_ in sorted(B.ses.unique()):
     p = nd[nd.date < s_]; prev_up[s_] = bool(p.up.iloc[-1]) if len(p) and not np.isnan(p.ma.iloc[-1]) else False
 UD = B.ses.map(prev_up).values.astype(bool)
-vx = pd.read_csv('results/orderflow/rejection/vix_2026.csv')
+vx = pd.read_csv(os.environ.get('VIXF', 'results/orderflow/rejection/vix_2026.csv'))
 VXP = {s_: float(vx[vx.date < s_].close.iloc[-1]) for s_ in sorted(B.ses.unique()) if (vx.date < s_).any()}
 UV = B.ses.map(lambda s_: VXP.get(s_, 99) < 18).values.astype(bool)
 FILT = {'none': None, '1h > MA50': U1, '4h > MA50': U4, 'daily > MA50': UD, '1h + 4h': U1 & U4, '1h + daily': U1 & UD, 'VIX < 18': UV, 'VIX < 18 + daily': UV & UD}

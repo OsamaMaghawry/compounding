@@ -7,7 +7,7 @@ Entries (long only):
 Stop / target in ATR of the signal bar.  Exits on 1-min bars, stop first if both in one minute, flat at 16:59 ET.
 1 MNQ ($2/pt), $1.50 fees.  Data: Jul 1 - Dec 4, 2026 (July = unseen month)."""
 import sys, numpy as np, pandas as pd
-d = pd.read_csv('results/orderflow/nq_flow_1m_ext3.csv.gz').sort_values('time').drop_duplicates('time').reset_index(drop=True)
+d = pd.read_csv(__import__('os').environ.get('NQ_1M', 'results/orderflow/nq_flow_1m_ext3.csv.gz')).sort_values('time').drop_duplicates('time').reset_index(drop=True)
 d['ts'] = pd.to_datetime(d.time, unit='s', utc=True).dt.tz_convert('America/New_York')
 d['ses'] = (d.ts + pd.Timedelta(hours=7)).dt.strftime('%Y-%m-%d'); d['b5'] = d.time // 300 * 300
 B = d.groupby('b5').agg(o=('o', 'first'), h=('h', 'max'), l=('l', 'min'), c=('c', 'last'), ses=('ses', 'first')).reset_index()
@@ -26,7 +26,7 @@ def run(K, mode, stop_atr, tgt_atr, hours=(570, 960), allow=None):
     lb, _ = bands(K); out, busy = [], 0
     for i in range(1, len(B) - 1):
         r = B.iloc[i]
-        if r.brk or np.isnan(r.ap) or r.b5 < busy or r.ses < '2026-07-01': continue
+        if r.brk or np.isnan(r.ap) or r.b5 < busy or r.ses < __import__('os').environ.get('START', '2026-07-01'): continue
         if allow is not None and not allow[i]: continue
         if mode == 'touch':
             if not (hours[0] <= r.hm < hours[1]) or r.l > lb[i]: continue
