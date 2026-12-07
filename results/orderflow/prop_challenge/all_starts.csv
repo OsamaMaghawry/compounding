@@ -1,0 +1,1461 @@
+result,days,end,start,trades,size,rules
+PASS,55,2026-11-09,2026-08-11,recommended model,$250 risk,FN Legacy
+PASS,53,2026-11-06,2026-08-12,recommended model,$250 risk,FN Legacy
+PASS,44,2026-10-27,2026-08-13,recommended model,$250 risk,FN Legacy
+PASS,43,2026-10-27,2026-08-14,recommended model,$250 risk,FN Legacy
+PASS,51,2026-11-09,2026-08-17,recommended model,$250 risk,FN Legacy
+PASS,49,2026-11-06,2026-08-18,recommended model,$250 risk,FN Legacy
+PASS,50,2026-11-10,2026-08-19,recommended model,$250 risk,FN Legacy
+PASS,49,2026-11-10,2026-08-20,recommended model,$250 risk,FN Legacy
+PASS,48,2026-11-10,2026-08-21,recommended model,$250 risk,FN Legacy
+PASS,46,2026-11-09,2026-08-24,recommended model,$250 risk,FN Legacy
+PASS,45,2026-11-09,2026-08-25,recommended model,$250 risk,FN Legacy
+PASS,44,2026-11-09,2026-08-26,recommended model,$250 risk,FN Legacy
+PASS,44,2026-11-10,2026-08-27,recommended model,$250 risk,FN Legacy
+PASS,42,2026-11-09,2026-08-28,recommended model,$250 risk,FN Legacy
+PASS,40,2026-11-06,2026-08-31,recommended model,$250 risk,FN Legacy
+PASS,39,2026-11-06,2026-09-08,recommended model,$250 risk,FN Legacy
+PASS,38,2026-11-06,2026-09-09,recommended model,$250 risk,FN Legacy
+PASS,38,2026-11-09,2026-09-10,recommended model,$250 risk,FN Legacy
+PASS,37,2026-11-09,2026-09-11,recommended model,$250 risk,FN Legacy
+PASS,36,2026-11-09,2026-09-18,recommended model,$250 risk,FN Legacy
+PASS,34,2026-11-06,2026-09-21,recommended model,$250 risk,FN Legacy
+PASS,34,2026-11-09,2026-09-22,recommended model,$250 risk,FN Legacy
+PASS,33,2026-11-09,2026-09-23,recommended model,$250 risk,FN Legacy
+PASS,32,2026-11-09,2026-09-24,recommended model,$250 risk,FN Legacy
+PASS,31,2026-11-09,2026-09-25,recommended model,$250 risk,FN Legacy
+PASS,30,2026-11-09,2026-09-28,recommended model,$250 risk,FN Legacy
+PASS,30,2026-11-10,2026-09-29,recommended model,$250 risk,FN Legacy
+PASS,30,2026-11-11,2026-09-30,recommended model,$250 risk,FN Legacy
+PASS,27,2026-11-09,2026-10-01,recommended model,$250 risk,FN Legacy
+PASS,26,2026-11-09,2026-10-05,recommended model,$250 risk,FN Legacy
+PASS,26,2026-11-10,2026-10-06,recommended model,$250 risk,FN Legacy
+PASS,28,2026-11-13,2026-10-07,recommended model,$250 risk,FN Legacy
+PASS,27,2026-11-13,2026-10-08,recommended model,$250 risk,FN Legacy
+PASS,26,2026-11-13,2026-10-09,recommended model,$250 risk,FN Legacy
+PASS,27,2026-11-17,2026-10-12,recommended model,$250 risk,FN Legacy
+PASS,26,2026-11-17,2026-10-13,recommended model,$250 risk,FN Legacy
+PASS,23,2026-11-13,2026-10-14,recommended model,$250 risk,FN Legacy
+PASS,20,2026-11-11,2026-10-15,recommended model,$250 risk,FN Legacy
+PASS,21,2026-11-13,2026-10-16,recommended model,$250 risk,FN Legacy
+PASS,20,2026-11-13,2026-10-19,recommended model,$250 risk,FN Legacy
+PASS,22,2026-11-18,2026-10-20,recommended model,$250 risk,FN Legacy
+PASS,23,2026-11-20,2026-10-21,recommended model,$250 risk,FN Legacy
+PASS,19,2026-11-17,2026-10-22,recommended model,$250 risk,FN Legacy
+PASS,18,2026-11-17,2026-10-23,recommended model,$250 risk,FN Legacy
+PASS,17,2026-11-17,2026-10-26,recommended model,$250 risk,FN Legacy
+PASS,19,2026-11-20,2026-10-27,recommended model,$250 risk,FN Legacy
+PASS,21,2026-11-25,2026-10-28,recommended model,$250 risk,FN Legacy
+PASS,17,2026-11-20,2026-10-29,recommended model,$250 risk,FN Legacy
+PASS,16,2026-11-20,2026-10-30,recommended model,$250 risk,FN Legacy
+PASS,15,2026-11-20,2026-11-02,recommended model,$250 risk,FN Legacy
+PASS,12,2026-11-18,2026-11-03,recommended model,$250 risk,FN Legacy
+PASS,13,2026-11-20,2026-11-04,recommended model,$250 risk,FN Legacy
+PASS,12,2026-11-20,2026-11-05,recommended model,$250 risk,FN Legacy
+PASS,11,2026-11-20,2026-11-06,recommended model,$250 risk,FN Legacy
+PASS,19,2026-12-04,2026-11-09,recommended model,$250 risk,FN Legacy
+PASS,18,2026-12-04,2026-11-10,recommended model,$250 risk,FN Legacy
+PASS,17,2026-12-04,2026-11-11,recommended model,$250 risk,FN Legacy
+PASS,16,2026-12-04,2026-11-12,recommended model,$250 risk,FN Legacy
+PASS,15,2026-12-04,2026-11-13,recommended model,$250 risk,FN Legacy
+PASS,14,2026-12-04,2026-11-16,recommended model,$250 risk,FN Legacy
+PASS,13,2026-12-04,2026-11-17,recommended model,$250 risk,FN Legacy
+OPEN,12,,2026-11-18,recommended model,$250 risk,FN Legacy
+OPEN,11,,2026-11-19,recommended model,$250 risk,FN Legacy
+OPEN,10,,2026-11-20,recommended model,$250 risk,FN Legacy
+OPEN,9,,2026-11-23,recommended model,$250 risk,FN Legacy
+OPEN,8,,2026-11-24,recommended model,$250 risk,FN Legacy
+OPEN,7,,2026-11-25,recommended model,$250 risk,FN Legacy
+OPEN,6,,2026-11-27,recommended model,$250 risk,FN Legacy
+OPEN,5,,2026-11-30,recommended model,$250 risk,FN Legacy
+OPEN,4,,2026-12-01,recommended model,$250 risk,FN Legacy
+OPEN,3,,2026-12-02,recommended model,$250 risk,FN Legacy
+OPEN,2,,2026-12-03,recommended model,$250 risk,FN Legacy
+OPEN,1,,2026-12-04,recommended model,$250 risk,FN Legacy
+PASS,55,2026-11-09,2026-08-11,recommended model,$250 risk,FN Flex
+PASS,40,2026-10-20,2026-08-12,recommended model,$250 risk,FN Flex
+PASS,39,2026-10-20,2026-08-13,recommended model,$250 risk,FN Flex
+PASS,38,2026-10-20,2026-08-14,recommended model,$250 risk,FN Flex
+PASS,42,2026-10-27,2026-08-17,recommended model,$250 risk,FN Flex
+PASS,41,2026-10-27,2026-08-18,recommended model,$250 risk,FN Flex
+PASS,50,2026-11-10,2026-08-19,recommended model,$250 risk,FN Flex
+PASS,49,2026-11-10,2026-08-20,recommended model,$250 risk,FN Flex
+PASS,48,2026-11-10,2026-08-21,recommended model,$250 risk,FN Flex
+PASS,46,2026-11-09,2026-08-24,recommended model,$250 risk,FN Flex
+PASS,45,2026-11-09,2026-08-25,recommended model,$250 risk,FN Flex
+PASS,44,2026-11-09,2026-08-26,recommended model,$250 risk,FN Flex
+PASS,44,2026-11-10,2026-08-27,recommended model,$250 risk,FN Flex
+PASS,42,2026-11-09,2026-08-28,recommended model,$250 risk,FN Flex
+PASS,27,2026-10-20,2026-08-31,recommended model,$250 risk,FN Flex
+PASS,26,2026-10-20,2026-09-08,recommended model,$250 risk,FN Flex
+PASS,25,2026-10-20,2026-09-09,recommended model,$250 risk,FN Flex
+PASS,29,2026-10-27,2026-09-10,recommended model,$250 risk,FN Flex
+PASS,28,2026-10-27,2026-09-11,recommended model,$250 risk,FN Flex
+PASS,27,2026-10-27,2026-09-18,recommended model,$250 risk,FN Flex
+PASS,21,2026-10-20,2026-09-21,recommended model,$250 risk,FN Flex
+PASS,25,2026-10-27,2026-09-22,recommended model,$250 risk,FN Flex
+PASS,24,2026-10-27,2026-09-23,recommended model,$250 risk,FN Flex
+PASS,32,2026-11-09,2026-09-24,recommended model,$250 risk,FN Flex
+PASS,31,2026-11-09,2026-09-25,recommended model,$250 risk,FN Flex
+PASS,30,2026-11-09,2026-09-28,recommended model,$250 risk,FN Flex
+PASS,30,2026-11-10,2026-09-29,recommended model,$250 risk,FN Flex
+PASS,30,2026-11-11,2026-09-30,recommended model,$250 risk,FN Flex
+PASS,27,2026-11-09,2026-10-01,recommended model,$250 risk,FN Flex
+PASS,26,2026-11-09,2026-10-05,recommended model,$250 risk,FN Flex
+PASS,26,2026-11-10,2026-10-06,recommended model,$250 risk,FN Flex
+PASS,28,2026-11-13,2026-10-07,recommended model,$250 risk,FN Flex
+PASS,27,2026-11-13,2026-10-08,recommended model,$250 risk,FN Flex
+PASS,26,2026-11-13,2026-10-09,recommended model,$250 risk,FN Flex
+PASS,27,2026-11-17,2026-10-12,recommended model,$250 risk,FN Flex
+PASS,26,2026-11-17,2026-10-13,recommended model,$250 risk,FN Flex
+PASS,23,2026-11-13,2026-10-14,recommended model,$250 risk,FN Flex
+PASS,20,2026-11-11,2026-10-15,recommended model,$250 risk,FN Flex
+PASS,21,2026-11-13,2026-10-16,recommended model,$250 risk,FN Flex
+PASS,20,2026-11-13,2026-10-19,recommended model,$250 risk,FN Flex
+PASS,22,2026-11-18,2026-10-20,recommended model,$250 risk,FN Flex
+PASS,23,2026-11-20,2026-10-21,recommended model,$250 risk,FN Flex
+PASS,19,2026-11-17,2026-10-22,recommended model,$250 risk,FN Flex
+PASS,18,2026-11-17,2026-10-23,recommended model,$250 risk,FN Flex
+PASS,17,2026-11-17,2026-10-26,recommended model,$250 risk,FN Flex
+PASS,19,2026-11-20,2026-10-27,recommended model,$250 risk,FN Flex
+PASS,21,2026-11-25,2026-10-28,recommended model,$250 risk,FN Flex
+PASS,17,2026-11-20,2026-10-29,recommended model,$250 risk,FN Flex
+PASS,16,2026-11-20,2026-10-30,recommended model,$250 risk,FN Flex
+PASS,15,2026-11-20,2026-11-02,recommended model,$250 risk,FN Flex
+PASS,12,2026-11-18,2026-11-03,recommended model,$250 risk,FN Flex
+PASS,13,2026-11-20,2026-11-04,recommended model,$250 risk,FN Flex
+PASS,12,2026-11-20,2026-11-05,recommended model,$250 risk,FN Flex
+PASS,11,2026-11-20,2026-11-06,recommended model,$250 risk,FN Flex
+PASS,19,2026-12-04,2026-11-09,recommended model,$250 risk,FN Flex
+PASS,18,2026-12-04,2026-11-10,recommended model,$250 risk,FN Flex
+PASS,17,2026-12-04,2026-11-11,recommended model,$250 risk,FN Flex
+PASS,16,2026-12-04,2026-11-12,recommended model,$250 risk,FN Flex
+PASS,15,2026-12-04,2026-11-13,recommended model,$250 risk,FN Flex
+PASS,14,2026-12-04,2026-11-16,recommended model,$250 risk,FN Flex
+PASS,13,2026-12-04,2026-11-17,recommended model,$250 risk,FN Flex
+OPEN,12,,2026-11-18,recommended model,$250 risk,FN Flex
+OPEN,11,,2026-11-19,recommended model,$250 risk,FN Flex
+OPEN,10,,2026-11-20,recommended model,$250 risk,FN Flex
+OPEN,9,,2026-11-23,recommended model,$250 risk,FN Flex
+OPEN,8,,2026-11-24,recommended model,$250 risk,FN Flex
+OPEN,7,,2026-11-25,recommended model,$250 risk,FN Flex
+OPEN,6,,2026-11-27,recommended model,$250 risk,FN Flex
+OPEN,5,,2026-11-30,recommended model,$250 risk,FN Flex
+OPEN,4,,2026-12-01,recommended model,$250 risk,FN Flex
+OPEN,3,,2026-12-02,recommended model,$250 risk,FN Flex
+OPEN,2,,2026-12-03,recommended model,$250 risk,FN Flex
+OPEN,1,,2026-12-04,recommended model,$250 risk,FN Flex
+PASS,54,2026-11-06,2026-08-11,recommended model,$250 risk,FN Rapid Pro
+PASS,53,2026-11-06,2026-08-12,recommended model,$250 risk,FN Rapid Pro
+PASS,44,2026-10-27,2026-08-13,recommended model,$250 risk,FN Rapid Pro
+PASS,43,2026-10-27,2026-08-14,recommended model,$250 risk,FN Rapid Pro
+PASS,50,2026-11-06,2026-08-17,recommended model,$250 risk,FN Rapid Pro
+PASS,49,2026-11-06,2026-08-18,recommended model,$250 risk,FN Rapid Pro
+PASS,48,2026-11-06,2026-08-19,recommended model,$250 risk,FN Rapid Pro
+PASS,47,2026-11-06,2026-08-20,recommended model,$250 risk,FN Rapid Pro
+PASS,46,2026-11-06,2026-08-21,recommended model,$250 risk,FN Rapid Pro
+PASS,45,2026-11-06,2026-08-24,recommended model,$250 risk,FN Rapid Pro
+PASS,44,2026-11-06,2026-08-25,recommended model,$250 risk,FN Rapid Pro
+PASS,43,2026-11-06,2026-08-26,recommended model,$250 risk,FN Rapid Pro
+PASS,42,2026-11-06,2026-08-27,recommended model,$250 risk,FN Rapid Pro
+PASS,41,2026-11-06,2026-08-28,recommended model,$250 risk,FN Rapid Pro
+PASS,40,2026-11-06,2026-08-31,recommended model,$250 risk,FN Rapid Pro
+PASS,39,2026-11-06,2026-09-08,recommended model,$250 risk,FN Rapid Pro
+PASS,38,2026-11-06,2026-09-09,recommended model,$250 risk,FN Rapid Pro
+PASS,37,2026-11-06,2026-09-10,recommended model,$250 risk,FN Rapid Pro
+PASS,36,2026-11-06,2026-09-11,recommended model,$250 risk,FN Rapid Pro
+PASS,35,2026-11-06,2026-09-18,recommended model,$250 risk,FN Rapid Pro
+PASS,34,2026-11-06,2026-09-21,recommended model,$250 risk,FN Rapid Pro
+PASS,33,2026-11-06,2026-09-22,recommended model,$250 risk,FN Rapid Pro
+PASS,32,2026-11-06,2026-09-23,recommended model,$250 risk,FN Rapid Pro
+PASS,31,2026-11-06,2026-09-24,recommended model,$250 risk,FN Rapid Pro
+PASS,30,2026-11-06,2026-09-25,recommended model,$250 risk,FN Rapid Pro
+PASS,29,2026-11-06,2026-09-28,recommended model,$250 risk,FN Rapid Pro
+PASS,28,2026-11-06,2026-09-29,recommended model,$250 risk,FN Rapid Pro
+PASS,27,2026-11-06,2026-09-30,recommended model,$250 risk,FN Rapid Pro
+PASS,26,2026-11-06,2026-10-01,recommended model,$250 risk,FN Rapid Pro
+PASS,25,2026-11-06,2026-10-05,recommended model,$250 risk,FN Rapid Pro
+PASS,24,2026-11-06,2026-10-06,recommended model,$250 risk,FN Rapid Pro
+PASS,24,2026-11-09,2026-10-07,recommended model,$250 risk,FN Rapid Pro
+PASS,23,2026-11-09,2026-10-08,recommended model,$250 risk,FN Rapid Pro
+PASS,22,2026-11-09,2026-10-09,recommended model,$250 risk,FN Rapid Pro
+PASS,23,2026-11-11,2026-10-12,recommended model,$250 risk,FN Rapid Pro
+PASS,22,2026-11-11,2026-10-13,recommended model,$250 risk,FN Rapid Pro
+PASS,19,2026-11-09,2026-10-14,recommended model,$250 risk,FN Rapid Pro
+PASS,17,2026-11-06,2026-10-15,recommended model,$250 risk,FN Rapid Pro
+PASS,17,2026-11-09,2026-10-16,recommended model,$250 risk,FN Rapid Pro
+PASS,16,2026-11-09,2026-10-19,recommended model,$250 risk,FN Rapid Pro
+PASS,19,2026-11-13,2026-10-20,recommended model,$250 risk,FN Rapid Pro
+PASS,20,2026-11-17,2026-10-21,recommended model,$250 risk,FN Rapid Pro
+PASS,15,2026-11-11,2026-10-22,recommended model,$250 risk,FN Rapid Pro
+PASS,14,2026-11-11,2026-10-23,recommended model,$250 risk,FN Rapid Pro
+PASS,12,2026-11-10,2026-10-26,recommended model,$250 risk,FN Rapid Pro
+PASS,16,2026-11-17,2026-10-27,recommended model,$250 risk,FN Rapid Pro
+PASS,15,2026-11-17,2026-10-28,recommended model,$250 risk,FN Rapid Pro
+PASS,14,2026-11-17,2026-10-29,recommended model,$250 risk,FN Rapid Pro
+PASS,13,2026-11-17,2026-10-30,recommended model,$250 risk,FN Rapid Pro
+PASS,12,2026-11-17,2026-11-02,recommended model,$250 risk,FN Rapid Pro
+PASS,7,2026-11-11,2026-11-03,recommended model,$250 risk,FN Rapid Pro
+PASS,8,2026-11-13,2026-11-04,recommended model,$250 risk,FN Rapid Pro
+PASS,9,2026-11-17,2026-11-05,recommended model,$250 risk,FN Rapid Pro
+PASS,8,2026-11-17,2026-11-06,recommended model,$250 risk,FN Rapid Pro
+PASS,9,2026-11-19,2026-11-09,recommended model,$250 risk,FN Rapid Pro
+PASS,8,2026-11-19,2026-11-10,recommended model,$250 risk,FN Rapid Pro
+PASS,7,2026-11-19,2026-11-11,recommended model,$250 risk,FN Rapid Pro
+PASS,6,2026-11-19,2026-11-12,recommended model,$250 risk,FN Rapid Pro
+PASS,5,2026-11-19,2026-11-13,recommended model,$250 risk,FN Rapid Pro
+PASS,4,2026-11-19,2026-11-16,recommended model,$250 risk,FN Rapid Pro
+PASS,3,2026-11-19,2026-11-17,recommended model,$250 risk,FN Rapid Pro
+PASS,3,2026-11-20,2026-11-18,recommended model,$250 risk,FN Rapid Pro
+PASS,2,2026-11-20,2026-11-19,recommended model,$250 risk,FN Rapid Pro
+PASS,10,2026-12-04,2026-11-20,recommended model,$250 risk,FN Rapid Pro
+OPEN,9,,2026-11-23,recommended model,$250 risk,FN Rapid Pro
+PASS,8,2026-12-04,2026-11-24,recommended model,$250 risk,FN Rapid Pro
+PASS,7,2026-12-04,2026-11-25,recommended model,$250 risk,FN Rapid Pro
+OPEN,6,,2026-11-27,recommended model,$250 risk,FN Rapid Pro
+OPEN,5,,2026-11-30,recommended model,$250 risk,FN Rapid Pro
+OPEN,4,,2026-12-01,recommended model,$250 risk,FN Rapid Pro
+OPEN,3,,2026-12-02,recommended model,$250 risk,FN Rapid Pro
+OPEN,2,,2026-12-03,recommended model,$250 risk,FN Rapid Pro
+OPEN,1,,2026-12-04,recommended model,$250 risk,FN Rapid Pro
+PASS,54,2026-11-06,2026-08-11,recommended model,$250 risk,Lucid Flex
+PASS,53,2026-11-06,2026-08-12,recommended model,$250 risk,Lucid Flex
+PASS,44,2026-10-27,2026-08-13,recommended model,$250 risk,Lucid Flex
+PASS,43,2026-10-27,2026-08-14,recommended model,$250 risk,Lucid Flex
+PASS,50,2026-11-06,2026-08-17,recommended model,$250 risk,Lucid Flex
+PASS,49,2026-11-06,2026-08-18,recommended model,$250 risk,Lucid Flex
+PASS,49,2026-11-09,2026-08-19,recommended model,$250 risk,Lucid Flex
+PASS,48,2026-11-09,2026-08-20,recommended model,$250 risk,Lucid Flex
+PASS,46,2026-11-06,2026-08-21,recommended model,$250 risk,Lucid Flex
+PASS,45,2026-11-06,2026-08-24,recommended model,$250 risk,Lucid Flex
+PASS,44,2026-11-06,2026-08-25,recommended model,$250 risk,Lucid Flex
+PASS,43,2026-11-06,2026-08-26,recommended model,$250 risk,Lucid Flex
+PASS,42,2026-11-06,2026-08-27,recommended model,$250 risk,Lucid Flex
+PASS,41,2026-11-06,2026-08-28,recommended model,$250 risk,Lucid Flex
+PASS,40,2026-11-06,2026-08-31,recommended model,$250 risk,Lucid Flex
+PASS,39,2026-11-06,2026-09-08,recommended model,$250 risk,Lucid Flex
+PASS,38,2026-11-06,2026-09-09,recommended model,$250 risk,Lucid Flex
+PASS,37,2026-11-06,2026-09-10,recommended model,$250 risk,Lucid Flex
+PASS,36,2026-11-06,2026-09-11,recommended model,$250 risk,Lucid Flex
+PASS,35,2026-11-06,2026-09-18,recommended model,$250 risk,Lucid Flex
+PASS,34,2026-11-06,2026-09-21,recommended model,$250 risk,Lucid Flex
+PASS,33,2026-11-06,2026-09-22,recommended model,$250 risk,Lucid Flex
+PASS,32,2026-11-06,2026-09-23,recommended model,$250 risk,Lucid Flex
+PASS,31,2026-11-06,2026-09-24,recommended model,$250 risk,Lucid Flex
+PASS,30,2026-11-06,2026-09-25,recommended model,$250 risk,Lucid Flex
+PASS,29,2026-11-06,2026-09-28,recommended model,$250 risk,Lucid Flex
+PASS,28,2026-11-06,2026-09-29,recommended model,$250 risk,Lucid Flex
+PASS,28,2026-11-09,2026-09-30,recommended model,$250 risk,Lucid Flex
+PASS,26,2026-11-06,2026-10-01,recommended model,$250 risk,Lucid Flex
+PASS,25,2026-11-06,2026-10-05,recommended model,$250 risk,Lucid Flex
+PASS,24,2026-11-06,2026-10-06,recommended model,$250 risk,Lucid Flex
+PASS,24,2026-11-09,2026-10-07,recommended model,$250 risk,Lucid Flex
+PASS,23,2026-11-09,2026-10-08,recommended model,$250 risk,Lucid Flex
+PASS,22,2026-11-09,2026-10-09,recommended model,$250 risk,Lucid Flex
+PASS,23,2026-11-11,2026-10-12,recommended model,$250 risk,Lucid Flex
+PASS,22,2026-11-11,2026-10-13,recommended model,$250 risk,Lucid Flex
+PASS,20,2026-11-10,2026-10-14,recommended model,$250 risk,Lucid Flex
+PASS,18,2026-11-09,2026-10-15,recommended model,$250 risk,Lucid Flex
+PASS,17,2026-11-09,2026-10-16,recommended model,$250 risk,Lucid Flex
+PASS,16,2026-11-09,2026-10-19,recommended model,$250 risk,Lucid Flex
+PASS,19,2026-11-13,2026-10-20,recommended model,$250 risk,Lucid Flex
+PASS,20,2026-11-17,2026-10-21,recommended model,$250 risk,Lucid Flex
+PASS,15,2026-11-11,2026-10-22,recommended model,$250 risk,Lucid Flex
+PASS,14,2026-11-11,2026-10-23,recommended model,$250 risk,Lucid Flex
+PASS,12,2026-11-10,2026-10-26,recommended model,$250 risk,Lucid Flex
+PASS,16,2026-11-17,2026-10-27,recommended model,$250 risk,Lucid Flex
+PASS,16,2026-11-18,2026-10-28,recommended model,$250 risk,Lucid Flex
+PASS,14,2026-11-17,2026-10-29,recommended model,$250 risk,Lucid Flex
+PASS,13,2026-11-17,2026-10-30,recommended model,$250 risk,Lucid Flex
+PASS,12,2026-11-17,2026-11-02,recommended model,$250 risk,Lucid Flex
+PASS,9,2026-11-13,2026-11-03,recommended model,$250 risk,Lucid Flex
+PASS,8,2026-11-13,2026-11-04,recommended model,$250 risk,Lucid Flex
+PASS,9,2026-11-17,2026-11-05,recommended model,$250 risk,Lucid Flex
+PASS,8,2026-11-17,2026-11-06,recommended model,$250 risk,Lucid Flex
+PASS,10,2026-11-20,2026-11-09,recommended model,$250 risk,Lucid Flex
+PASS,13,2026-11-27,2026-11-10,recommended model,$250 risk,Lucid Flex
+PASS,14,2026-12-01,2026-11-11,recommended model,$250 risk,Lucid Flex
+PASS,16,2026-12-04,2026-11-12,recommended model,$250 risk,Lucid Flex
+PASS,12,2026-12-01,2026-11-13,recommended model,$250 risk,Lucid Flex
+PASS,14,2026-12-04,2026-11-16,recommended model,$250 risk,Lucid Flex
+PASS,13,2026-12-04,2026-11-17,recommended model,$250 risk,Lucid Flex
+PASS,12,2026-12-04,2026-11-18,recommended model,$250 risk,Lucid Flex
+PASS,11,2026-12-04,2026-11-19,recommended model,$250 risk,Lucid Flex
+OPEN,10,,2026-11-20,recommended model,$250 risk,Lucid Flex
+OPEN,9,,2026-11-23,recommended model,$250 risk,Lucid Flex
+OPEN,8,,2026-11-24,recommended model,$250 risk,Lucid Flex
+OPEN,7,,2026-11-25,recommended model,$250 risk,Lucid Flex
+OPEN,6,,2026-11-27,recommended model,$250 risk,Lucid Flex
+OPEN,5,,2026-11-30,recommended model,$250 risk,Lucid Flex
+OPEN,4,,2026-12-01,recommended model,$250 risk,Lucid Flex
+OPEN,3,,2026-12-02,recommended model,$250 risk,Lucid Flex
+OPEN,2,,2026-12-03,recommended model,$250 risk,Lucid Flex
+OPEN,1,,2026-12-04,recommended model,$250 risk,Lucid Flex
+PASS,54,2026-11-06,2026-08-11,recommended model,$250 risk,Lucid Pro
+PASS,53,2026-11-06,2026-08-12,recommended model,$250 risk,Lucid Pro
+PASS,44,2026-10-27,2026-08-13,recommended model,$250 risk,Lucid Pro
+PASS,43,2026-10-27,2026-08-14,recommended model,$250 risk,Lucid Pro
+PASS,50,2026-11-06,2026-08-17,recommended model,$250 risk,Lucid Pro
+PASS,49,2026-11-06,2026-08-18,recommended model,$250 risk,Lucid Pro
+PASS,48,2026-11-06,2026-08-19,recommended model,$250 risk,Lucid Pro
+PASS,47,2026-11-06,2026-08-20,recommended model,$250 risk,Lucid Pro
+PASS,46,2026-11-06,2026-08-21,recommended model,$250 risk,Lucid Pro
+PASS,45,2026-11-06,2026-08-24,recommended model,$250 risk,Lucid Pro
+PASS,44,2026-11-06,2026-08-25,recommended model,$250 risk,Lucid Pro
+PASS,43,2026-11-06,2026-08-26,recommended model,$250 risk,Lucid Pro
+PASS,42,2026-11-06,2026-08-27,recommended model,$250 risk,Lucid Pro
+PASS,41,2026-11-06,2026-08-28,recommended model,$250 risk,Lucid Pro
+PASS,40,2026-11-06,2026-08-31,recommended model,$250 risk,Lucid Pro
+PASS,39,2026-11-06,2026-09-08,recommended model,$250 risk,Lucid Pro
+PASS,38,2026-11-06,2026-09-09,recommended model,$250 risk,Lucid Pro
+PASS,37,2026-11-06,2026-09-10,recommended model,$250 risk,Lucid Pro
+PASS,36,2026-11-06,2026-09-11,recommended model,$250 risk,Lucid Pro
+PASS,35,2026-11-06,2026-09-18,recommended model,$250 risk,Lucid Pro
+PASS,34,2026-11-06,2026-09-21,recommended model,$250 risk,Lucid Pro
+PASS,33,2026-11-06,2026-09-22,recommended model,$250 risk,Lucid Pro
+PASS,32,2026-11-06,2026-09-23,recommended model,$250 risk,Lucid Pro
+PASS,31,2026-11-06,2026-09-24,recommended model,$250 risk,Lucid Pro
+PASS,30,2026-11-06,2026-09-25,recommended model,$250 risk,Lucid Pro
+PASS,29,2026-11-06,2026-09-28,recommended model,$250 risk,Lucid Pro
+PASS,28,2026-11-06,2026-09-29,recommended model,$250 risk,Lucid Pro
+PASS,27,2026-11-06,2026-09-30,recommended model,$250 risk,Lucid Pro
+PASS,26,2026-11-06,2026-10-01,recommended model,$250 risk,Lucid Pro
+PASS,25,2026-11-06,2026-10-05,recommended model,$250 risk,Lucid Pro
+PASS,24,2026-11-06,2026-10-06,recommended model,$250 risk,Lucid Pro
+PASS,24,2026-11-09,2026-10-07,recommended model,$250 risk,Lucid Pro
+PASS,23,2026-11-09,2026-10-08,recommended model,$250 risk,Lucid Pro
+PASS,22,2026-11-09,2026-10-09,recommended model,$250 risk,Lucid Pro
+PASS,23,2026-11-11,2026-10-12,recommended model,$250 risk,Lucid Pro
+PASS,22,2026-11-11,2026-10-13,recommended model,$250 risk,Lucid Pro
+PASS,19,2026-11-09,2026-10-14,recommended model,$250 risk,Lucid Pro
+PASS,17,2026-11-06,2026-10-15,recommended model,$250 risk,Lucid Pro
+PASS,17,2026-11-09,2026-10-16,recommended model,$250 risk,Lucid Pro
+PASS,16,2026-11-09,2026-10-19,recommended model,$250 risk,Lucid Pro
+PASS,19,2026-11-13,2026-10-20,recommended model,$250 risk,Lucid Pro
+PASS,20,2026-11-17,2026-10-21,recommended model,$250 risk,Lucid Pro
+PASS,15,2026-11-11,2026-10-22,recommended model,$250 risk,Lucid Pro
+PASS,14,2026-11-11,2026-10-23,recommended model,$250 risk,Lucid Pro
+PASS,12,2026-11-10,2026-10-26,recommended model,$250 risk,Lucid Pro
+PASS,16,2026-11-17,2026-10-27,recommended model,$250 risk,Lucid Pro
+PASS,15,2026-11-17,2026-10-28,recommended model,$250 risk,Lucid Pro
+PASS,14,2026-11-17,2026-10-29,recommended model,$250 risk,Lucid Pro
+PASS,13,2026-11-17,2026-10-30,recommended model,$250 risk,Lucid Pro
+PASS,12,2026-11-17,2026-11-02,recommended model,$250 risk,Lucid Pro
+PASS,7,2026-11-11,2026-11-03,recommended model,$250 risk,Lucid Pro
+PASS,8,2026-11-13,2026-11-04,recommended model,$250 risk,Lucid Pro
+PASS,9,2026-11-17,2026-11-05,recommended model,$250 risk,Lucid Pro
+PASS,8,2026-11-17,2026-11-06,recommended model,$250 risk,Lucid Pro
+PASS,9,2026-11-19,2026-11-09,recommended model,$250 risk,Lucid Pro
+PASS,8,2026-11-19,2026-11-10,recommended model,$250 risk,Lucid Pro
+PASS,7,2026-11-19,2026-11-11,recommended model,$250 risk,Lucid Pro
+PASS,6,2026-11-19,2026-11-12,recommended model,$250 risk,Lucid Pro
+PASS,5,2026-11-19,2026-11-13,recommended model,$250 risk,Lucid Pro
+PASS,4,2026-11-19,2026-11-16,recommended model,$250 risk,Lucid Pro
+PASS,3,2026-11-19,2026-11-17,recommended model,$250 risk,Lucid Pro
+PASS,3,2026-11-20,2026-11-18,recommended model,$250 risk,Lucid Pro
+PASS,2,2026-11-20,2026-11-19,recommended model,$250 risk,Lucid Pro
+PASS,10,2026-12-04,2026-11-20,recommended model,$250 risk,Lucid Pro
+OPEN,9,,2026-11-23,recommended model,$250 risk,Lucid Pro
+PASS,8,2026-12-04,2026-11-24,recommended model,$250 risk,Lucid Pro
+PASS,7,2026-12-04,2026-11-25,recommended model,$250 risk,Lucid Pro
+OPEN,6,,2026-11-27,recommended model,$250 risk,Lucid Pro
+OPEN,5,,2026-11-30,recommended model,$250 risk,Lucid Pro
+OPEN,4,,2026-12-01,recommended model,$250 risk,Lucid Pro
+OPEN,3,,2026-12-02,recommended model,$250 risk,Lucid Pro
+OPEN,2,,2026-12-03,recommended model,$250 risk,Lucid Pro
+OPEN,1,,2026-12-04,recommended model,$250 risk,Lucid Pro
+FAIL,21,2026-09-21,2026-08-11,recommended model,$500 risk,FN Legacy
+FAIL,20,2026-09-21,2026-08-12,recommended model,$500 risk,FN Legacy
+FAIL,19,2026-09-21,2026-08-13,recommended model,$500 risk,FN Legacy
+FAIL,18,2026-09-21,2026-08-14,recommended model,$500 risk,FN Legacy
+FAIL,17,2026-09-21,2026-08-17,recommended model,$500 risk,FN Legacy
+FAIL,16,2026-09-21,2026-08-18,recommended model,$500 risk,FN Legacy
+FAIL,15,2026-09-21,2026-08-19,recommended model,$500 risk,FN Legacy
+FAIL,14,2026-09-21,2026-08-20,recommended model,$500 risk,FN Legacy
+FAIL,13,2026-09-21,2026-08-21,recommended model,$500 risk,FN Legacy
+FAIL,12,2026-09-21,2026-08-24,recommended model,$500 risk,FN Legacy
+FAIL,11,2026-09-21,2026-08-25,recommended model,$500 risk,FN Legacy
+FAIL,10,2026-09-21,2026-08-26,recommended model,$500 risk,FN Legacy
+FAIL,9,2026-09-21,2026-08-27,recommended model,$500 risk,FN Legacy
+FAIL,25,2026-10-15,2026-08-28,recommended model,$500 risk,FN Legacy
+PASS,20,2026-10-09,2026-08-31,recommended model,$500 risk,FN Legacy
+PASS,19,2026-10-09,2026-09-08,recommended model,$500 risk,FN Legacy
+PASS,18,2026-10-09,2026-09-09,recommended model,$500 risk,FN Legacy
+FAIL,21,2026-10-15,2026-09-10,recommended model,$500 risk,FN Legacy
+FAIL,20,2026-10-15,2026-09-11,recommended model,$500 risk,FN Legacy
+FAIL,19,2026-10-15,2026-09-18,recommended model,$500 risk,FN Legacy
+PASS,14,2026-10-09,2026-09-21,recommended model,$500 risk,FN Legacy
+FAIL,17,2026-10-15,2026-09-22,recommended model,$500 risk,FN Legacy
+FAIL,16,2026-10-15,2026-09-23,recommended model,$500 risk,FN Legacy
+FAIL,15,2026-10-15,2026-09-24,recommended model,$500 risk,FN Legacy
+FAIL,14,2026-10-15,2026-09-25,recommended model,$500 risk,FN Legacy
+FAIL,13,2026-10-15,2026-09-28,recommended model,$500 risk,FN Legacy
+FAIL,12,2026-10-15,2026-09-29,recommended model,$500 risk,FN Legacy
+FAIL,11,2026-10-15,2026-09-30,recommended model,$500 risk,FN Legacy
+FAIL,10,2026-10-15,2026-10-01,recommended model,$500 risk,FN Legacy
+FAIL,9,2026-10-15,2026-10-05,recommended model,$500 risk,FN Legacy
+FAIL,8,2026-10-15,2026-10-06,recommended model,$500 risk,FN Legacy
+FAIL,7,2026-10-15,2026-10-07,recommended model,$500 risk,FN Legacy
+FAIL,6,2026-10-15,2026-10-08,recommended model,$500 risk,FN Legacy
+FAIL,5,2026-10-15,2026-10-09,recommended model,$500 risk,FN Legacy
+FAIL,4,2026-10-15,2026-10-12,recommended model,$500 risk,FN Legacy
+FAIL,3,2026-10-15,2026-10-13,recommended model,$500 risk,FN Legacy
+FAIL,16,2026-11-04,2026-10-14,recommended model,$500 risk,FN Legacy
+FAIL,15,2026-11-04,2026-10-15,recommended model,$500 risk,FN Legacy
+FAIL,14,2026-11-04,2026-10-16,recommended model,$500 risk,FN Legacy
+FAIL,13,2026-11-04,2026-10-19,recommended model,$500 risk,FN Legacy
+FAIL,12,2026-11-04,2026-10-20,recommended model,$500 risk,FN Legacy
+FAIL,11,2026-11-04,2026-10-21,recommended model,$500 risk,FN Legacy
+FAIL,10,2026-11-04,2026-10-22,recommended model,$500 risk,FN Legacy
+FAIL,9,2026-11-04,2026-10-23,recommended model,$500 risk,FN Legacy
+FAIL,8,2026-11-04,2026-10-26,recommended model,$500 risk,FN Legacy
+FAIL,7,2026-11-04,2026-10-27,recommended model,$500 risk,FN Legacy
+FAIL,6,2026-11-04,2026-10-28,recommended model,$500 risk,FN Legacy
+PASS,17,2026-11-20,2026-10-29,recommended model,$500 risk,FN Legacy
+PASS,16,2026-11-20,2026-10-30,recommended model,$500 risk,FN Legacy
+PASS,15,2026-11-20,2026-11-02,recommended model,$500 risk,FN Legacy
+PASS,12,2026-11-18,2026-11-03,recommended model,$500 risk,FN Legacy
+PASS,13,2026-11-20,2026-11-04,recommended model,$500 risk,FN Legacy
+PASS,12,2026-11-20,2026-11-05,recommended model,$500 risk,FN Legacy
+PASS,11,2026-11-20,2026-11-06,recommended model,$500 risk,FN Legacy
+PASS,8,2026-11-18,2026-11-09,recommended model,$500 risk,FN Legacy
+PASS,18,2026-12-04,2026-11-10,recommended model,$500 risk,FN Legacy
+PASS,17,2026-12-04,2026-11-11,recommended model,$500 risk,FN Legacy
+PASS,16,2026-12-04,2026-11-12,recommended model,$500 risk,FN Legacy
+PASS,15,2026-12-04,2026-11-13,recommended model,$500 risk,FN Legacy
+PASS,14,2026-12-04,2026-11-16,recommended model,$500 risk,FN Legacy
+PASS,13,2026-12-04,2026-11-17,recommended model,$500 risk,FN Legacy
+OPEN,12,,2026-11-18,recommended model,$500 risk,FN Legacy
+OPEN,11,,2026-11-19,recommended model,$500 risk,FN Legacy
+OPEN,10,,2026-11-20,recommended model,$500 risk,FN Legacy
+OPEN,9,,2026-11-23,recommended model,$500 risk,FN Legacy
+OPEN,8,,2026-11-24,recommended model,$500 risk,FN Legacy
+OPEN,7,,2026-11-25,recommended model,$500 risk,FN Legacy
+OPEN,6,,2026-11-27,recommended model,$500 risk,FN Legacy
+OPEN,5,,2026-11-30,recommended model,$500 risk,FN Legacy
+OPEN,4,,2026-12-01,recommended model,$500 risk,FN Legacy
+OPEN,3,,2026-12-02,recommended model,$500 risk,FN Legacy
+OPEN,2,,2026-12-03,recommended model,$500 risk,FN Legacy
+OPEN,1,,2026-12-04,recommended model,$500 risk,FN Legacy
+FAIL,2,2026-08-12,2026-08-11,recommended model,$500 risk,FN Flex
+FAIL,10,2026-08-25,2026-08-12,recommended model,$500 risk,FN Flex
+FAIL,9,2026-08-25,2026-08-13,recommended model,$500 risk,FN Flex
+FAIL,8,2026-08-25,2026-08-14,recommended model,$500 risk,FN Flex
+FAIL,7,2026-08-25,2026-08-17,recommended model,$500 risk,FN Flex
+FAIL,6,2026-08-25,2026-08-18,recommended model,$500 risk,FN Flex
+FAIL,5,2026-08-25,2026-08-19,recommended model,$500 risk,FN Flex
+FAIL,4,2026-08-25,2026-08-20,recommended model,$500 risk,FN Flex
+FAIL,6,2026-08-28,2026-08-21,recommended model,$500 risk,FN Flex
+FAIL,5,2026-08-28,2026-08-24,recommended model,$500 risk,FN Flex
+FAIL,4,2026-08-28,2026-08-25,recommended model,$500 risk,FN Flex
+FAIL,3,2026-08-28,2026-08-26,recommended model,$500 risk,FN Flex
+FAIL,2,2026-08-28,2026-08-27,recommended model,$500 risk,FN Flex
+FAIL,24,2026-10-14,2026-08-28,recommended model,$500 risk,FN Flex
+PASS,20,2026-10-09,2026-08-31,recommended model,$500 risk,FN Flex
+PASS,19,2026-10-09,2026-09-08,recommended model,$500 risk,FN Flex
+PASS,18,2026-10-09,2026-09-09,recommended model,$500 risk,FN Flex
+FAIL,20,2026-10-14,2026-09-10,recommended model,$500 risk,FN Flex
+FAIL,19,2026-10-14,2026-09-11,recommended model,$500 risk,FN Flex
+FAIL,18,2026-10-14,2026-09-18,recommended model,$500 risk,FN Flex
+PASS,14,2026-10-09,2026-09-21,recommended model,$500 risk,FN Flex
+FAIL,16,2026-10-14,2026-09-22,recommended model,$500 risk,FN Flex
+FAIL,15,2026-10-14,2026-09-23,recommended model,$500 risk,FN Flex
+FAIL,14,2026-10-14,2026-09-24,recommended model,$500 risk,FN Flex
+FAIL,13,2026-10-14,2026-09-25,recommended model,$500 risk,FN Flex
+FAIL,12,2026-10-14,2026-09-28,recommended model,$500 risk,FN Flex
+FAIL,11,2026-10-14,2026-09-29,recommended model,$500 risk,FN Flex
+FAIL,10,2026-10-14,2026-09-30,recommended model,$500 risk,FN Flex
+FAIL,9,2026-10-14,2026-10-01,recommended model,$500 risk,FN Flex
+FAIL,8,2026-10-14,2026-10-05,recommended model,$500 risk,FN Flex
+FAIL,7,2026-10-14,2026-10-06,recommended model,$500 risk,FN Flex
+FAIL,6,2026-10-14,2026-10-07,recommended model,$500 risk,FN Flex
+FAIL,5,2026-10-14,2026-10-08,recommended model,$500 risk,FN Flex
+FAIL,4,2026-10-14,2026-10-09,recommended model,$500 risk,FN Flex
+FAIL,3,2026-10-14,2026-10-12,recommended model,$500 risk,FN Flex
+FAIL,2,2026-10-14,2026-10-13,recommended model,$500 risk,FN Flex
+FAIL,8,2026-10-23,2026-10-14,recommended model,$500 risk,FN Flex
+FAIL,7,2026-10-23,2026-10-15,recommended model,$500 risk,FN Flex
+FAIL,6,2026-10-23,2026-10-16,recommended model,$500 risk,FN Flex
+FAIL,5,2026-10-23,2026-10-19,recommended model,$500 risk,FN Flex
+FAIL,4,2026-10-23,2026-10-20,recommended model,$500 risk,FN Flex
+FAIL,3,2026-10-23,2026-10-21,recommended model,$500 risk,FN Flex
+FAIL,8,2026-11-02,2026-10-22,recommended model,$500 risk,FN Flex
+FAIL,7,2026-11-02,2026-10-23,recommended model,$500 risk,FN Flex
+FAIL,6,2026-11-02,2026-10-26,recommended model,$500 risk,FN Flex
+FAIL,5,2026-11-02,2026-10-27,recommended model,$500 risk,FN Flex
+FAIL,4,2026-11-02,2026-10-28,recommended model,$500 risk,FN Flex
+FAIL,5,2026-11-04,2026-10-29,recommended model,$500 risk,FN Flex
+FAIL,4,2026-11-04,2026-10-30,recommended model,$500 risk,FN Flex
+FAIL,3,2026-11-04,2026-11-02,recommended model,$500 risk,FN Flex
+PASS,12,2026-11-18,2026-11-03,recommended model,$500 risk,FN Flex
+PASS,13,2026-11-20,2026-11-04,recommended model,$500 risk,FN Flex
+PASS,12,2026-11-20,2026-11-05,recommended model,$500 risk,FN Flex
+PASS,11,2026-11-20,2026-11-06,recommended model,$500 risk,FN Flex
+PASS,8,2026-11-18,2026-11-09,recommended model,$500 risk,FN Flex
+PASS,18,2026-12-04,2026-11-10,recommended model,$500 risk,FN Flex
+PASS,17,2026-12-04,2026-11-11,recommended model,$500 risk,FN Flex
+PASS,16,2026-12-04,2026-11-12,recommended model,$500 risk,FN Flex
+PASS,15,2026-12-04,2026-11-13,recommended model,$500 risk,FN Flex
+PASS,14,2026-12-04,2026-11-16,recommended model,$500 risk,FN Flex
+PASS,13,2026-12-04,2026-11-17,recommended model,$500 risk,FN Flex
+OPEN,12,,2026-11-18,recommended model,$500 risk,FN Flex
+OPEN,11,,2026-11-19,recommended model,$500 risk,FN Flex
+OPEN,10,,2026-11-20,recommended model,$500 risk,FN Flex
+OPEN,9,,2026-11-23,recommended model,$500 risk,FN Flex
+OPEN,8,,2026-11-24,recommended model,$500 risk,FN Flex
+OPEN,7,,2026-11-25,recommended model,$500 risk,FN Flex
+OPEN,6,,2026-11-27,recommended model,$500 risk,FN Flex
+OPEN,5,,2026-11-30,recommended model,$500 risk,FN Flex
+OPEN,4,,2026-12-01,recommended model,$500 risk,FN Flex
+OPEN,3,,2026-12-02,recommended model,$500 risk,FN Flex
+OPEN,2,,2026-12-03,recommended model,$500 risk,FN Flex
+OPEN,1,,2026-12-04,recommended model,$500 risk,FN Flex
+FAIL,21,2026-09-21,2026-08-11,recommended model,$500 risk,FN Rapid Pro
+FAIL,20,2026-09-21,2026-08-12,recommended model,$500 risk,FN Rapid Pro
+FAIL,19,2026-09-21,2026-08-13,recommended model,$500 risk,FN Rapid Pro
+FAIL,18,2026-09-21,2026-08-14,recommended model,$500 risk,FN Rapid Pro
+FAIL,17,2026-09-21,2026-08-17,recommended model,$500 risk,FN Rapid Pro
+FAIL,16,2026-09-21,2026-08-18,recommended model,$500 risk,FN Rapid Pro
+FAIL,15,2026-09-21,2026-08-19,recommended model,$500 risk,FN Rapid Pro
+FAIL,14,2026-09-21,2026-08-20,recommended model,$500 risk,FN Rapid Pro
+FAIL,13,2026-09-21,2026-08-21,recommended model,$500 risk,FN Rapid Pro
+FAIL,12,2026-09-21,2026-08-24,recommended model,$500 risk,FN Rapid Pro
+FAIL,11,2026-09-21,2026-08-25,recommended model,$500 risk,FN Rapid Pro
+FAIL,10,2026-09-21,2026-08-26,recommended model,$500 risk,FN Rapid Pro
+FAIL,9,2026-09-21,2026-08-27,recommended model,$500 risk,FN Rapid Pro
+PASS,21,2026-10-09,2026-08-28,recommended model,$500 risk,FN Rapid Pro
+PASS,20,2026-10-09,2026-08-31,recommended model,$500 risk,FN Rapid Pro
+PASS,19,2026-10-09,2026-09-08,recommended model,$500 risk,FN Rapid Pro
+PASS,18,2026-10-09,2026-09-09,recommended model,$500 risk,FN Rapid Pro
+PASS,17,2026-10-09,2026-09-10,recommended model,$500 risk,FN Rapid Pro
+PASS,16,2026-10-09,2026-09-11,recommended model,$500 risk,FN Rapid Pro
+PASS,15,2026-10-09,2026-09-18,recommended model,$500 risk,FN Rapid Pro
+PASS,14,2026-10-09,2026-09-21,recommended model,$500 risk,FN Rapid Pro
+PASS,13,2026-10-09,2026-09-22,recommended model,$500 risk,FN Rapid Pro
+PASS,12,2026-10-09,2026-09-23,recommended model,$500 risk,FN Rapid Pro
+PASS,11,2026-10-09,2026-09-24,recommended model,$500 risk,FN Rapid Pro
+FAIL,14,2026-10-15,2026-09-25,recommended model,$500 risk,FN Rapid Pro
+PASS,9,2026-10-09,2026-09-28,recommended model,$500 risk,FN Rapid Pro
+FAIL,12,2026-10-15,2026-09-29,recommended model,$500 risk,FN Rapid Pro
+FAIL,11,2026-10-15,2026-09-30,recommended model,$500 risk,FN Rapid Pro
+FAIL,10,2026-10-15,2026-10-01,recommended model,$500 risk,FN Rapid Pro
+FAIL,9,2026-10-15,2026-10-05,recommended model,$500 risk,FN Rapid Pro
+FAIL,8,2026-10-15,2026-10-06,recommended model,$500 risk,FN Rapid Pro
+FAIL,7,2026-10-15,2026-10-07,recommended model,$500 risk,FN Rapid Pro
+FAIL,6,2026-10-15,2026-10-08,recommended model,$500 risk,FN Rapid Pro
+FAIL,5,2026-10-15,2026-10-09,recommended model,$500 risk,FN Rapid Pro
+FAIL,4,2026-10-15,2026-10-12,recommended model,$500 risk,FN Rapid Pro
+FAIL,3,2026-10-15,2026-10-13,recommended model,$500 risk,FN Rapid Pro
+FAIL,16,2026-11-04,2026-10-14,recommended model,$500 risk,FN Rapid Pro
+PASS,4,2026-10-20,2026-10-15,recommended model,$500 risk,FN Rapid Pro
+PASS,8,2026-10-27,2026-10-16,recommended model,$500 risk,FN Rapid Pro
+FAIL,13,2026-11-04,2026-10-19,recommended model,$500 risk,FN Rapid Pro
+FAIL,12,2026-11-04,2026-10-20,recommended model,$500 risk,FN Rapid Pro
+FAIL,11,2026-11-04,2026-10-21,recommended model,$500 risk,FN Rapid Pro
+FAIL,10,2026-11-04,2026-10-22,recommended model,$500 risk,FN Rapid Pro
+FAIL,9,2026-11-04,2026-10-23,recommended model,$500 risk,FN Rapid Pro
+FAIL,8,2026-11-04,2026-10-26,recommended model,$500 risk,FN Rapid Pro
+FAIL,7,2026-11-04,2026-10-27,recommended model,$500 risk,FN Rapid Pro
+FAIL,6,2026-11-04,2026-10-28,recommended model,$500 risk,FN Rapid Pro
+PASS,8,2026-11-09,2026-10-29,recommended model,$500 risk,FN Rapid Pro
+PASS,6,2026-11-06,2026-10-30,recommended model,$500 risk,FN Rapid Pro
+PASS,5,2026-11-06,2026-11-02,recommended model,$500 risk,FN Rapid Pro
+PASS,4,2026-11-06,2026-11-03,recommended model,$500 risk,FN Rapid Pro
+PASS,3,2026-11-06,2026-11-04,recommended model,$500 risk,FN Rapid Pro
+PASS,3,2026-11-09,2026-11-05,recommended model,$500 risk,FN Rapid Pro
+PASS,1,2026-11-06,2026-11-06,recommended model,$500 risk,FN Rapid Pro
+PASS,7,2026-11-17,2026-11-09,recommended model,$500 risk,FN Rapid Pro
+PASS,8,2026-11-19,2026-11-10,recommended model,$500 risk,FN Rapid Pro
+PASS,7,2026-11-19,2026-11-11,recommended model,$500 risk,FN Rapid Pro
+PASS,6,2026-11-19,2026-11-12,recommended model,$500 risk,FN Rapid Pro
+PASS,5,2026-11-19,2026-11-13,recommended model,$500 risk,FN Rapid Pro
+PASS,4,2026-11-19,2026-11-16,recommended model,$500 risk,FN Rapid Pro
+PASS,3,2026-11-19,2026-11-17,recommended model,$500 risk,FN Rapid Pro
+PASS,2,2026-11-19,2026-11-18,recommended model,$500 risk,FN Rapid Pro
+PASS,1,2026-11-19,2026-11-19,recommended model,$500 risk,FN Rapid Pro
+PASS,10,2026-12-04,2026-11-20,recommended model,$500 risk,FN Rapid Pro
+PASS,9,2026-12-04,2026-11-23,recommended model,$500 risk,FN Rapid Pro
+PASS,8,2026-12-04,2026-11-24,recommended model,$500 risk,FN Rapid Pro
+PASS,7,2026-12-04,2026-11-25,recommended model,$500 risk,FN Rapid Pro
+PASS,6,2026-12-04,2026-11-27,recommended model,$500 risk,FN Rapid Pro
+PASS,5,2026-12-04,2026-11-30,recommended model,$500 risk,FN Rapid Pro
+PASS,4,2026-12-04,2026-12-01,recommended model,$500 risk,FN Rapid Pro
+PASS,3,2026-12-04,2026-12-02,recommended model,$500 risk,FN Rapid Pro
+PASS,2,2026-12-04,2026-12-03,recommended model,$500 risk,FN Rapid Pro
+PASS,1,2026-12-04,2026-12-04,recommended model,$500 risk,FN Rapid Pro
+FAIL,21,2026-09-21,2026-08-11,recommended model,$500 risk,Lucid Flex
+FAIL,20,2026-09-21,2026-08-12,recommended model,$500 risk,Lucid Flex
+FAIL,19,2026-09-21,2026-08-13,recommended model,$500 risk,Lucid Flex
+FAIL,18,2026-09-21,2026-08-14,recommended model,$500 risk,Lucid Flex
+FAIL,17,2026-09-21,2026-08-17,recommended model,$500 risk,Lucid Flex
+FAIL,16,2026-09-21,2026-08-18,recommended model,$500 risk,Lucid Flex
+FAIL,15,2026-09-21,2026-08-19,recommended model,$500 risk,Lucid Flex
+FAIL,14,2026-09-21,2026-08-20,recommended model,$500 risk,Lucid Flex
+FAIL,13,2026-09-21,2026-08-21,recommended model,$500 risk,Lucid Flex
+FAIL,12,2026-09-21,2026-08-24,recommended model,$500 risk,Lucid Flex
+FAIL,11,2026-09-21,2026-08-25,recommended model,$500 risk,Lucid Flex
+FAIL,10,2026-09-21,2026-08-26,recommended model,$500 risk,Lucid Flex
+FAIL,9,2026-09-21,2026-08-27,recommended model,$500 risk,Lucid Flex
+PASS,21,2026-10-09,2026-08-28,recommended model,$500 risk,Lucid Flex
+PASS,20,2026-10-09,2026-08-31,recommended model,$500 risk,Lucid Flex
+PASS,19,2026-10-09,2026-09-08,recommended model,$500 risk,Lucid Flex
+PASS,18,2026-10-09,2026-09-09,recommended model,$500 risk,Lucid Flex
+PASS,17,2026-10-09,2026-09-10,recommended model,$500 risk,Lucid Flex
+PASS,16,2026-10-09,2026-09-11,recommended model,$500 risk,Lucid Flex
+PASS,15,2026-10-09,2026-09-18,recommended model,$500 risk,Lucid Flex
+PASS,14,2026-10-09,2026-09-21,recommended model,$500 risk,Lucid Flex
+PASS,13,2026-10-09,2026-09-22,recommended model,$500 risk,Lucid Flex
+PASS,12,2026-10-09,2026-09-23,recommended model,$500 risk,Lucid Flex
+PASS,11,2026-10-09,2026-09-24,recommended model,$500 risk,Lucid Flex
+PASS,16,2026-10-19,2026-09-25,recommended model,$500 risk,Lucid Flex
+PASS,9,2026-10-09,2026-09-28,recommended model,$500 risk,Lucid Flex
+FAIL,12,2026-10-15,2026-09-29,recommended model,$500 risk,Lucid Flex
+FAIL,11,2026-10-15,2026-09-30,recommended model,$500 risk,Lucid Flex
+PASS,12,2026-10-19,2026-10-01,recommended model,$500 risk,Lucid Flex
+PASS,12,2026-10-20,2026-10-05,recommended model,$500 risk,Lucid Flex
+FAIL,8,2026-10-15,2026-10-06,recommended model,$500 risk,Lucid Flex
+FAIL,7,2026-10-15,2026-10-07,recommended model,$500 risk,Lucid Flex
+FAIL,6,2026-10-15,2026-10-08,recommended model,$500 risk,Lucid Flex
+FAIL,5,2026-10-15,2026-10-09,recommended model,$500 risk,Lucid Flex
+FAIL,4,2026-10-15,2026-10-12,recommended model,$500 risk,Lucid Flex
+FAIL,3,2026-10-15,2026-10-13,recommended model,$500 risk,Lucid Flex
+PASS,20,2026-11-10,2026-10-14,recommended model,$500 risk,Lucid Flex
+PASS,4,2026-10-20,2026-10-15,recommended model,$500 risk,Lucid Flex
+PASS,17,2026-11-09,2026-10-16,recommended model,$500 risk,Lucid Flex
+PASS,16,2026-11-09,2026-10-19,recommended model,$500 risk,Lucid Flex
+FAIL,12,2026-11-04,2026-10-20,recommended model,$500 risk,Lucid Flex
+FAIL,11,2026-11-04,2026-10-21,recommended model,$500 risk,Lucid Flex
+FAIL,10,2026-11-04,2026-10-22,recommended model,$500 risk,Lucid Flex
+FAIL,9,2026-11-04,2026-10-23,recommended model,$500 risk,Lucid Flex
+FAIL,8,2026-11-04,2026-10-26,recommended model,$500 risk,Lucid Flex
+FAIL,7,2026-11-04,2026-10-27,recommended model,$500 risk,Lucid Flex
+FAIL,6,2026-11-04,2026-10-28,recommended model,$500 risk,Lucid Flex
+PASS,14,2026-11-17,2026-10-29,recommended model,$500 risk,Lucid Flex
+PASS,13,2026-11-17,2026-10-30,recommended model,$500 risk,Lucid Flex
+PASS,12,2026-11-17,2026-11-02,recommended model,$500 risk,Lucid Flex
+PASS,9,2026-11-13,2026-11-03,recommended model,$500 risk,Lucid Flex
+PASS,8,2026-11-13,2026-11-04,recommended model,$500 risk,Lucid Flex
+PASS,9,2026-11-17,2026-11-05,recommended model,$500 risk,Lucid Flex
+PASS,8,2026-11-17,2026-11-06,recommended model,$500 risk,Lucid Flex
+PASS,7,2026-11-17,2026-11-09,recommended model,$500 risk,Lucid Flex
+PASS,13,2026-11-27,2026-11-10,recommended model,$500 risk,Lucid Flex
+PASS,14,2026-12-01,2026-11-11,recommended model,$500 risk,Lucid Flex
+PASS,16,2026-12-04,2026-11-12,recommended model,$500 risk,Lucid Flex
+PASS,12,2026-12-01,2026-11-13,recommended model,$500 risk,Lucid Flex
+PASS,14,2026-12-04,2026-11-16,recommended model,$500 risk,Lucid Flex
+PASS,13,2026-12-04,2026-11-17,recommended model,$500 risk,Lucid Flex
+PASS,12,2026-12-04,2026-11-18,recommended model,$500 risk,Lucid Flex
+PASS,11,2026-12-04,2026-11-19,recommended model,$500 risk,Lucid Flex
+OPEN,10,,2026-11-20,recommended model,$500 risk,Lucid Flex
+OPEN,9,,2026-11-23,recommended model,$500 risk,Lucid Flex
+OPEN,8,,2026-11-24,recommended model,$500 risk,Lucid Flex
+OPEN,7,,2026-11-25,recommended model,$500 risk,Lucid Flex
+OPEN,6,,2026-11-27,recommended model,$500 risk,Lucid Flex
+OPEN,5,,2026-11-30,recommended model,$500 risk,Lucid Flex
+OPEN,4,,2026-12-01,recommended model,$500 risk,Lucid Flex
+OPEN,3,,2026-12-02,recommended model,$500 risk,Lucid Flex
+OPEN,2,,2026-12-03,recommended model,$500 risk,Lucid Flex
+OPEN,1,,2026-12-04,recommended model,$500 risk,Lucid Flex
+FAIL,21,2026-09-21,2026-08-11,recommended model,$500 risk,Lucid Pro
+FAIL,20,2026-09-21,2026-08-12,recommended model,$500 risk,Lucid Pro
+FAIL,19,2026-09-21,2026-08-13,recommended model,$500 risk,Lucid Pro
+FAIL,18,2026-09-21,2026-08-14,recommended model,$500 risk,Lucid Pro
+FAIL,17,2026-09-21,2026-08-17,recommended model,$500 risk,Lucid Pro
+FAIL,16,2026-09-21,2026-08-18,recommended model,$500 risk,Lucid Pro
+FAIL,15,2026-09-21,2026-08-19,recommended model,$500 risk,Lucid Pro
+FAIL,14,2026-09-21,2026-08-20,recommended model,$500 risk,Lucid Pro
+FAIL,13,2026-09-21,2026-08-21,recommended model,$500 risk,Lucid Pro
+FAIL,12,2026-09-21,2026-08-24,recommended model,$500 risk,Lucid Pro
+FAIL,11,2026-09-21,2026-08-25,recommended model,$500 risk,Lucid Pro
+FAIL,10,2026-09-21,2026-08-26,recommended model,$500 risk,Lucid Pro
+FAIL,9,2026-09-21,2026-08-27,recommended model,$500 risk,Lucid Pro
+PASS,27,2026-10-19,2026-08-28,recommended model,$500 risk,Lucid Pro
+PASS,20,2026-10-09,2026-08-31,recommended model,$500 risk,Lucid Pro
+PASS,19,2026-10-09,2026-09-08,recommended model,$500 risk,Lucid Pro
+PASS,18,2026-10-09,2026-09-09,recommended model,$500 risk,Lucid Pro
+PASS,23,2026-10-19,2026-09-10,recommended model,$500 risk,Lucid Pro
+PASS,22,2026-10-19,2026-09-11,recommended model,$500 risk,Lucid Pro
+PASS,21,2026-10-19,2026-09-18,recommended model,$500 risk,Lucid Pro
+PASS,14,2026-10-09,2026-09-21,recommended model,$500 risk,Lucid Pro
+PASS,19,2026-10-19,2026-09-22,recommended model,$500 risk,Lucid Pro
+PASS,18,2026-10-19,2026-09-23,recommended model,$500 risk,Lucid Pro
+PASS,17,2026-10-19,2026-09-24,recommended model,$500 risk,Lucid Pro
+PASS,17,2026-10-20,2026-09-25,recommended model,$500 risk,Lucid Pro
+PASS,15,2026-10-19,2026-09-28,recommended model,$500 risk,Lucid Pro
+FAIL,12,2026-10-15,2026-09-29,recommended model,$500 risk,Lucid Pro
+FAIL,11,2026-10-15,2026-09-30,recommended model,$500 risk,Lucid Pro
+PASS,12,2026-10-19,2026-10-01,recommended model,$500 risk,Lucid Pro
+PASS,12,2026-10-20,2026-10-05,recommended model,$500 risk,Lucid Pro
+FAIL,8,2026-10-15,2026-10-06,recommended model,$500 risk,Lucid Pro
+FAIL,7,2026-10-15,2026-10-07,recommended model,$500 risk,Lucid Pro
+FAIL,6,2026-10-15,2026-10-08,recommended model,$500 risk,Lucid Pro
+FAIL,5,2026-10-15,2026-10-09,recommended model,$500 risk,Lucid Pro
+FAIL,4,2026-10-15,2026-10-12,recommended model,$500 risk,Lucid Pro
+FAIL,3,2026-10-15,2026-10-13,recommended model,$500 risk,Lucid Pro
+FAIL,17,2026-11-05,2026-10-14,recommended model,$500 risk,Lucid Pro
+PASS,4,2026-10-20,2026-10-15,recommended model,$500 risk,Lucid Pro
+PASS,8,2026-10-27,2026-10-16,recommended model,$500 risk,Lucid Pro
+FAIL,14,2026-11-05,2026-10-19,recommended model,$500 risk,Lucid Pro
+FAIL,12,2026-11-04,2026-10-20,recommended model,$500 risk,Lucid Pro
+FAIL,11,2026-11-04,2026-10-21,recommended model,$500 risk,Lucid Pro
+FAIL,10,2026-11-04,2026-10-22,recommended model,$500 risk,Lucid Pro
+FAIL,9,2026-11-04,2026-10-23,recommended model,$500 risk,Lucid Pro
+FAIL,8,2026-11-04,2026-10-26,recommended model,$500 risk,Lucid Pro
+FAIL,7,2026-11-04,2026-10-27,recommended model,$500 risk,Lucid Pro
+FAIL,6,2026-11-04,2026-10-28,recommended model,$500 risk,Lucid Pro
+FAIL,6,2026-11-05,2026-10-29,recommended model,$500 risk,Lucid Pro
+FAIL,5,2026-11-05,2026-10-30,recommended model,$500 risk,Lucid Pro
+FAIL,4,2026-11-05,2026-11-02,recommended model,$500 risk,Lucid Pro
+PASS,5,2026-11-09,2026-11-03,recommended model,$500 risk,Lucid Pro
+PASS,5,2026-11-10,2026-11-04,recommended model,$500 risk,Lucid Pro
+PASS,3,2026-11-09,2026-11-05,recommended model,$500 risk,Lucid Pro
+PASS,1,2026-11-06,2026-11-06,recommended model,$500 risk,Lucid Pro
+PASS,7,2026-11-17,2026-11-09,recommended model,$500 risk,Lucid Pro
+PASS,8,2026-11-19,2026-11-10,recommended model,$500 risk,Lucid Pro
+PASS,7,2026-11-19,2026-11-11,recommended model,$500 risk,Lucid Pro
+PASS,6,2026-11-19,2026-11-12,recommended model,$500 risk,Lucid Pro
+PASS,5,2026-11-19,2026-11-13,recommended model,$500 risk,Lucid Pro
+PASS,4,2026-11-19,2026-11-16,recommended model,$500 risk,Lucid Pro
+PASS,3,2026-11-19,2026-11-17,recommended model,$500 risk,Lucid Pro
+PASS,2,2026-11-19,2026-11-18,recommended model,$500 risk,Lucid Pro
+PASS,1,2026-11-19,2026-11-19,recommended model,$500 risk,Lucid Pro
+PASS,10,2026-12-04,2026-11-20,recommended model,$500 risk,Lucid Pro
+PASS,9,2026-12-04,2026-11-23,recommended model,$500 risk,Lucid Pro
+PASS,8,2026-12-04,2026-11-24,recommended model,$500 risk,Lucid Pro
+PASS,7,2026-12-04,2026-11-25,recommended model,$500 risk,Lucid Pro
+PASS,6,2026-12-04,2026-11-27,recommended model,$500 risk,Lucid Pro
+PASS,5,2026-12-04,2026-11-30,recommended model,$500 risk,Lucid Pro
+PASS,4,2026-12-04,2026-12-01,recommended model,$500 risk,Lucid Pro
+PASS,3,2026-12-04,2026-12-02,recommended model,$500 risk,Lucid Pro
+PASS,2,2026-12-04,2026-12-03,recommended model,$500 risk,Lucid Pro
+PASS,1,2026-12-04,2026-12-04,recommended model,$500 risk,Lucid Pro
+PASS,55,2026-11-09,2026-08-11,VIX>=18 days only,$250 risk,FN Legacy
+PASS,54,2026-11-09,2026-08-12,VIX>=18 days only,$250 risk,FN Legacy
+PASS,53,2026-11-09,2026-08-13,VIX>=18 days only,$250 risk,FN Legacy
+PASS,52,2026-11-09,2026-08-14,VIX>=18 days only,$250 risk,FN Legacy
+PASS,51,2026-11-09,2026-08-17,VIX>=18 days only,$250 risk,FN Legacy
+PASS,50,2026-11-09,2026-08-18,VIX>=18 days only,$250 risk,FN Legacy
+PASS,49,2026-11-09,2026-08-19,VIX>=18 days only,$250 risk,FN Legacy
+PASS,48,2026-11-09,2026-08-20,VIX>=18 days only,$250 risk,FN Legacy
+PASS,47,2026-11-09,2026-08-21,VIX>=18 days only,$250 risk,FN Legacy
+PASS,46,2026-11-09,2026-08-24,VIX>=18 days only,$250 risk,FN Legacy
+PASS,45,2026-11-09,2026-08-25,VIX>=18 days only,$250 risk,FN Legacy
+PASS,44,2026-11-09,2026-08-26,VIX>=18 days only,$250 risk,FN Legacy
+PASS,43,2026-11-09,2026-08-27,VIX>=18 days only,$250 risk,FN Legacy
+PASS,42,2026-11-09,2026-08-28,VIX>=18 days only,$250 risk,FN Legacy
+PASS,41,2026-11-09,2026-08-31,VIX>=18 days only,$250 risk,FN Legacy
+PASS,40,2026-11-09,2026-09-08,VIX>=18 days only,$250 risk,FN Legacy
+PASS,39,2026-11-09,2026-09-09,VIX>=18 days only,$250 risk,FN Legacy
+PASS,38,2026-11-09,2026-09-10,VIX>=18 days only,$250 risk,FN Legacy
+PASS,37,2026-11-09,2026-09-11,VIX>=18 days only,$250 risk,FN Legacy
+PASS,36,2026-11-09,2026-09-18,VIX>=18 days only,$250 risk,FN Legacy
+PASS,35,2026-11-09,2026-09-21,VIX>=18 days only,$250 risk,FN Legacy
+PASS,34,2026-11-09,2026-09-22,VIX>=18 days only,$250 risk,FN Legacy
+PASS,33,2026-11-09,2026-09-23,VIX>=18 days only,$250 risk,FN Legacy
+PASS,32,2026-11-09,2026-09-24,VIX>=18 days only,$250 risk,FN Legacy
+PASS,31,2026-11-09,2026-09-25,VIX>=18 days only,$250 risk,FN Legacy
+PASS,30,2026-11-09,2026-09-28,VIX>=18 days only,$250 risk,FN Legacy
+PASS,29,2026-11-09,2026-09-29,VIX>=18 days only,$250 risk,FN Legacy
+PASS,28,2026-11-09,2026-09-30,VIX>=18 days only,$250 risk,FN Legacy
+PASS,27,2026-11-09,2026-10-01,VIX>=18 days only,$250 risk,FN Legacy
+PASS,26,2026-11-09,2026-10-05,VIX>=18 days only,$250 risk,FN Legacy
+PASS,25,2026-11-09,2026-10-06,VIX>=18 days only,$250 risk,FN Legacy
+PASS,24,2026-11-09,2026-10-07,VIX>=18 days only,$250 risk,FN Legacy
+PASS,23,2026-11-09,2026-10-08,VIX>=18 days only,$250 risk,FN Legacy
+PASS,22,2026-11-09,2026-10-09,VIX>=18 days only,$250 risk,FN Legacy
+PASS,21,2026-11-09,2026-10-12,VIX>=18 days only,$250 risk,FN Legacy
+PASS,20,2026-11-09,2026-10-13,VIX>=18 days only,$250 risk,FN Legacy
+PASS,19,2026-11-09,2026-10-14,VIX>=18 days only,$250 risk,FN Legacy
+PASS,18,2026-11-09,2026-10-15,VIX>=18 days only,$250 risk,FN Legacy
+PASS,17,2026-11-09,2026-10-16,VIX>=18 days only,$250 risk,FN Legacy
+PASS,16,2026-11-09,2026-10-19,VIX>=18 days only,$250 risk,FN Legacy
+PASS,17,2026-11-11,2026-10-20,VIX>=18 days only,$250 risk,FN Legacy
+PASS,18,2026-11-13,2026-10-21,VIX>=18 days only,$250 risk,FN Legacy
+PASS,17,2026-11-13,2026-10-22,VIX>=18 days only,$250 risk,FN Legacy
+PASS,16,2026-11-13,2026-10-23,VIX>=18 days only,$250 risk,FN Legacy
+PASS,13,2026-11-11,2026-10-26,VIX>=18 days only,$250 risk,FN Legacy
+PASS,16,2026-11-17,2026-10-27,VIX>=18 days only,$250 risk,FN Legacy
+PASS,15,2026-11-17,2026-10-28,VIX>=18 days only,$250 risk,FN Legacy
+PASS,14,2026-11-17,2026-10-29,VIX>=18 days only,$250 risk,FN Legacy
+PASS,13,2026-11-17,2026-10-30,VIX>=18 days only,$250 risk,FN Legacy
+PASS,12,2026-11-17,2026-11-02,VIX>=18 days only,$250 risk,FN Legacy
+PASS,9,2026-11-13,2026-11-03,VIX>=18 days only,$250 risk,FN Legacy
+PASS,10,2026-11-17,2026-11-04,VIX>=18 days only,$250 risk,FN Legacy
+PASS,11,2026-11-19,2026-11-05,VIX>=18 days only,$250 risk,FN Legacy
+PASS,10,2026-11-19,2026-11-06,VIX>=18 days only,$250 risk,FN Legacy
+PASS,19,2026-12-04,2026-11-09,VIX>=18 days only,$250 risk,FN Legacy
+PASS,18,2026-12-04,2026-11-10,VIX>=18 days only,$250 risk,FN Legacy
+PASS,17,2026-12-04,2026-11-11,VIX>=18 days only,$250 risk,FN Legacy
+PASS,16,2026-12-04,2026-11-12,VIX>=18 days only,$250 risk,FN Legacy
+PASS,15,2026-12-04,2026-11-13,VIX>=18 days only,$250 risk,FN Legacy
+PASS,14,2026-12-04,2026-11-16,VIX>=18 days only,$250 risk,FN Legacy
+PASS,13,2026-12-04,2026-11-17,VIX>=18 days only,$250 risk,FN Legacy
+OPEN,12,,2026-11-18,VIX>=18 days only,$250 risk,FN Legacy
+OPEN,11,,2026-11-19,VIX>=18 days only,$250 risk,FN Legacy
+OPEN,10,,2026-11-20,VIX>=18 days only,$250 risk,FN Legacy
+OPEN,9,,2026-11-23,VIX>=18 days only,$250 risk,FN Legacy
+OPEN,8,,2026-11-24,VIX>=18 days only,$250 risk,FN Legacy
+OPEN,7,,2026-11-25,VIX>=18 days only,$250 risk,FN Legacy
+OPEN,6,,2026-11-27,VIX>=18 days only,$250 risk,FN Legacy
+OPEN,5,,2026-11-30,VIX>=18 days only,$250 risk,FN Legacy
+OPEN,4,,2026-12-01,VIX>=18 days only,$250 risk,FN Legacy
+OPEN,3,,2026-12-02,VIX>=18 days only,$250 risk,FN Legacy
+OPEN,2,,2026-12-03,VIX>=18 days only,$250 risk,FN Legacy
+OPEN,1,,2026-12-04,VIX>=18 days only,$250 risk,FN Legacy
+PASS,55,2026-11-09,2026-08-11,VIX>=18 days only,$250 risk,FN Flex
+PASS,54,2026-11-09,2026-08-12,VIX>=18 days only,$250 risk,FN Flex
+PASS,53,2026-11-09,2026-08-13,VIX>=18 days only,$250 risk,FN Flex
+PASS,52,2026-11-09,2026-08-14,VIX>=18 days only,$250 risk,FN Flex
+PASS,51,2026-11-09,2026-08-17,VIX>=18 days only,$250 risk,FN Flex
+PASS,50,2026-11-09,2026-08-18,VIX>=18 days only,$250 risk,FN Flex
+PASS,49,2026-11-09,2026-08-19,VIX>=18 days only,$250 risk,FN Flex
+PASS,48,2026-11-09,2026-08-20,VIX>=18 days only,$250 risk,FN Flex
+PASS,47,2026-11-09,2026-08-21,VIX>=18 days only,$250 risk,FN Flex
+PASS,46,2026-11-09,2026-08-24,VIX>=18 days only,$250 risk,FN Flex
+PASS,45,2026-11-09,2026-08-25,VIX>=18 days only,$250 risk,FN Flex
+PASS,44,2026-11-09,2026-08-26,VIX>=18 days only,$250 risk,FN Flex
+PASS,43,2026-11-09,2026-08-27,VIX>=18 days only,$250 risk,FN Flex
+PASS,42,2026-11-09,2026-08-28,VIX>=18 days only,$250 risk,FN Flex
+PASS,41,2026-11-09,2026-08-31,VIX>=18 days only,$250 risk,FN Flex
+PASS,40,2026-11-09,2026-09-08,VIX>=18 days only,$250 risk,FN Flex
+PASS,39,2026-11-09,2026-09-09,VIX>=18 days only,$250 risk,FN Flex
+PASS,38,2026-11-09,2026-09-10,VIX>=18 days only,$250 risk,FN Flex
+PASS,37,2026-11-09,2026-09-11,VIX>=18 days only,$250 risk,FN Flex
+PASS,36,2026-11-09,2026-09-18,VIX>=18 days only,$250 risk,FN Flex
+PASS,35,2026-11-09,2026-09-21,VIX>=18 days only,$250 risk,FN Flex
+PASS,34,2026-11-09,2026-09-22,VIX>=18 days only,$250 risk,FN Flex
+PASS,33,2026-11-09,2026-09-23,VIX>=18 days only,$250 risk,FN Flex
+PASS,32,2026-11-09,2026-09-24,VIX>=18 days only,$250 risk,FN Flex
+PASS,31,2026-11-09,2026-09-25,VIX>=18 days only,$250 risk,FN Flex
+PASS,30,2026-11-09,2026-09-28,VIX>=18 days only,$250 risk,FN Flex
+PASS,29,2026-11-09,2026-09-29,VIX>=18 days only,$250 risk,FN Flex
+PASS,28,2026-11-09,2026-09-30,VIX>=18 days only,$250 risk,FN Flex
+PASS,27,2026-11-09,2026-10-01,VIX>=18 days only,$250 risk,FN Flex
+PASS,26,2026-11-09,2026-10-05,VIX>=18 days only,$250 risk,FN Flex
+PASS,25,2026-11-09,2026-10-06,VIX>=18 days only,$250 risk,FN Flex
+PASS,24,2026-11-09,2026-10-07,VIX>=18 days only,$250 risk,FN Flex
+PASS,23,2026-11-09,2026-10-08,VIX>=18 days only,$250 risk,FN Flex
+PASS,22,2026-11-09,2026-10-09,VIX>=18 days only,$250 risk,FN Flex
+PASS,21,2026-11-09,2026-10-12,VIX>=18 days only,$250 risk,FN Flex
+PASS,20,2026-11-09,2026-10-13,VIX>=18 days only,$250 risk,FN Flex
+PASS,19,2026-11-09,2026-10-14,VIX>=18 days only,$250 risk,FN Flex
+PASS,18,2026-11-09,2026-10-15,VIX>=18 days only,$250 risk,FN Flex
+PASS,17,2026-11-09,2026-10-16,VIX>=18 days only,$250 risk,FN Flex
+PASS,16,2026-11-09,2026-10-19,VIX>=18 days only,$250 risk,FN Flex
+PASS,17,2026-11-11,2026-10-20,VIX>=18 days only,$250 risk,FN Flex
+PASS,18,2026-11-13,2026-10-21,VIX>=18 days only,$250 risk,FN Flex
+PASS,17,2026-11-13,2026-10-22,VIX>=18 days only,$250 risk,FN Flex
+PASS,16,2026-11-13,2026-10-23,VIX>=18 days only,$250 risk,FN Flex
+PASS,13,2026-11-11,2026-10-26,VIX>=18 days only,$250 risk,FN Flex
+PASS,16,2026-11-17,2026-10-27,VIX>=18 days only,$250 risk,FN Flex
+PASS,15,2026-11-17,2026-10-28,VIX>=18 days only,$250 risk,FN Flex
+PASS,14,2026-11-17,2026-10-29,VIX>=18 days only,$250 risk,FN Flex
+PASS,13,2026-11-17,2026-10-30,VIX>=18 days only,$250 risk,FN Flex
+PASS,12,2026-11-17,2026-11-02,VIX>=18 days only,$250 risk,FN Flex
+PASS,9,2026-11-13,2026-11-03,VIX>=18 days only,$250 risk,FN Flex
+PASS,10,2026-11-17,2026-11-04,VIX>=18 days only,$250 risk,FN Flex
+PASS,11,2026-11-19,2026-11-05,VIX>=18 days only,$250 risk,FN Flex
+PASS,10,2026-11-19,2026-11-06,VIX>=18 days only,$250 risk,FN Flex
+PASS,19,2026-12-04,2026-11-09,VIX>=18 days only,$250 risk,FN Flex
+PASS,18,2026-12-04,2026-11-10,VIX>=18 days only,$250 risk,FN Flex
+PASS,17,2026-12-04,2026-11-11,VIX>=18 days only,$250 risk,FN Flex
+PASS,16,2026-12-04,2026-11-12,VIX>=18 days only,$250 risk,FN Flex
+PASS,15,2026-12-04,2026-11-13,VIX>=18 days only,$250 risk,FN Flex
+PASS,14,2026-12-04,2026-11-16,VIX>=18 days only,$250 risk,FN Flex
+PASS,13,2026-12-04,2026-11-17,VIX>=18 days only,$250 risk,FN Flex
+OPEN,12,,2026-11-18,VIX>=18 days only,$250 risk,FN Flex
+OPEN,11,,2026-11-19,VIX>=18 days only,$250 risk,FN Flex
+OPEN,10,,2026-11-20,VIX>=18 days only,$250 risk,FN Flex
+OPEN,9,,2026-11-23,VIX>=18 days only,$250 risk,FN Flex
+OPEN,8,,2026-11-24,VIX>=18 days only,$250 risk,FN Flex
+OPEN,7,,2026-11-25,VIX>=18 days only,$250 risk,FN Flex
+OPEN,6,,2026-11-27,VIX>=18 days only,$250 risk,FN Flex
+OPEN,5,,2026-11-30,VIX>=18 days only,$250 risk,FN Flex
+OPEN,4,,2026-12-01,VIX>=18 days only,$250 risk,FN Flex
+OPEN,3,,2026-12-02,VIX>=18 days only,$250 risk,FN Flex
+OPEN,2,,2026-12-03,VIX>=18 days only,$250 risk,FN Flex
+OPEN,1,,2026-12-04,VIX>=18 days only,$250 risk,FN Flex
+PASS,54,2026-11-06,2026-08-11,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,53,2026-11-06,2026-08-12,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,52,2026-11-06,2026-08-13,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,51,2026-11-06,2026-08-14,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,50,2026-11-06,2026-08-17,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,49,2026-11-06,2026-08-18,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,48,2026-11-06,2026-08-19,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,47,2026-11-06,2026-08-20,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,46,2026-11-06,2026-08-21,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,45,2026-11-06,2026-08-24,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,44,2026-11-06,2026-08-25,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,43,2026-11-06,2026-08-26,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,42,2026-11-06,2026-08-27,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,41,2026-11-06,2026-08-28,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,40,2026-11-06,2026-08-31,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,39,2026-11-06,2026-09-08,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,38,2026-11-06,2026-09-09,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,37,2026-11-06,2026-09-10,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,36,2026-11-06,2026-09-11,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,35,2026-11-06,2026-09-18,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,34,2026-11-06,2026-09-21,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,33,2026-11-06,2026-09-22,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,32,2026-11-06,2026-09-23,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,31,2026-11-06,2026-09-24,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,30,2026-11-06,2026-09-25,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,29,2026-11-06,2026-09-28,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,28,2026-11-06,2026-09-29,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,27,2026-11-06,2026-09-30,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,26,2026-11-06,2026-10-01,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,25,2026-11-06,2026-10-05,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,24,2026-11-06,2026-10-06,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,23,2026-11-06,2026-10-07,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,22,2026-11-06,2026-10-08,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,21,2026-11-06,2026-10-09,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,20,2026-11-06,2026-10-12,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,19,2026-11-06,2026-10-13,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,18,2026-11-06,2026-10-14,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,17,2026-11-06,2026-10-15,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,16,2026-11-06,2026-10-16,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,15,2026-11-06,2026-10-19,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,14,2026-11-06,2026-10-20,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,14,2026-11-09,2026-10-21,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,13,2026-11-09,2026-10-22,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,12,2026-11-09,2026-10-23,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,11,2026-11-09,2026-10-26,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,12,2026-11-11,2026-10-27,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,13,2026-11-13,2026-10-28,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,12,2026-11-13,2026-10-29,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,11,2026-11-13,2026-10-30,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,10,2026-11-13,2026-11-02,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,6,2026-11-10,2026-11-03,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,6,2026-11-11,2026-11-04,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,7,2026-11-13,2026-11-05,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,6,2026-11-13,2026-11-06,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,9,2026-11-19,2026-11-09,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,8,2026-11-19,2026-11-10,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,7,2026-11-19,2026-11-11,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,6,2026-11-19,2026-11-12,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,5,2026-11-19,2026-11-13,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,4,2026-11-19,2026-11-16,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,3,2026-11-19,2026-11-17,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,3,2026-11-20,2026-11-18,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,2,2026-11-20,2026-11-19,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,10,2026-12-04,2026-11-20,VIX>=18 days only,$250 risk,FN Rapid Pro
+OPEN,9,,2026-11-23,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,8,2026-12-04,2026-11-24,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,7,2026-12-04,2026-11-25,VIX>=18 days only,$250 risk,FN Rapid Pro
+OPEN,6,,2026-11-27,VIX>=18 days only,$250 risk,FN Rapid Pro
+OPEN,5,,2026-11-30,VIX>=18 days only,$250 risk,FN Rapid Pro
+OPEN,4,,2026-12-01,VIX>=18 days only,$250 risk,FN Rapid Pro
+OPEN,3,,2026-12-02,VIX>=18 days only,$250 risk,FN Rapid Pro
+OPEN,2,,2026-12-03,VIX>=18 days only,$250 risk,FN Rapid Pro
+OPEN,1,,2026-12-04,VIX>=18 days only,$250 risk,FN Rapid Pro
+PASS,54,2026-11-06,2026-08-11,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,53,2026-11-06,2026-08-12,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,52,2026-11-06,2026-08-13,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,51,2026-11-06,2026-08-14,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,50,2026-11-06,2026-08-17,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,49,2026-11-06,2026-08-18,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,48,2026-11-06,2026-08-19,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,47,2026-11-06,2026-08-20,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,46,2026-11-06,2026-08-21,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,45,2026-11-06,2026-08-24,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,44,2026-11-06,2026-08-25,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,43,2026-11-06,2026-08-26,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,42,2026-11-06,2026-08-27,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,41,2026-11-06,2026-08-28,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,40,2026-11-06,2026-08-31,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,39,2026-11-06,2026-09-08,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,38,2026-11-06,2026-09-09,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,37,2026-11-06,2026-09-10,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,36,2026-11-06,2026-09-11,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,35,2026-11-06,2026-09-18,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,34,2026-11-06,2026-09-21,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,33,2026-11-06,2026-09-22,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,32,2026-11-06,2026-09-23,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,31,2026-11-06,2026-09-24,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,30,2026-11-06,2026-09-25,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,29,2026-11-06,2026-09-28,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,28,2026-11-06,2026-09-29,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,27,2026-11-06,2026-09-30,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,26,2026-11-06,2026-10-01,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,25,2026-11-06,2026-10-05,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,24,2026-11-06,2026-10-06,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,23,2026-11-06,2026-10-07,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,22,2026-11-06,2026-10-08,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,21,2026-11-06,2026-10-09,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,20,2026-11-06,2026-10-12,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,19,2026-11-06,2026-10-13,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,18,2026-11-06,2026-10-14,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,17,2026-11-06,2026-10-15,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,16,2026-11-06,2026-10-16,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,15,2026-11-06,2026-10-19,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,15,2026-11-09,2026-10-20,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,14,2026-11-09,2026-10-21,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,13,2026-11-09,2026-10-22,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,12,2026-11-09,2026-10-23,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,11,2026-11-09,2026-10-26,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,14,2026-11-13,2026-10-27,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,13,2026-11-13,2026-10-28,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,12,2026-11-13,2026-10-29,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,11,2026-11-13,2026-10-30,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,10,2026-11-13,2026-11-02,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,7,2026-11-11,2026-11-03,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,8,2026-11-13,2026-11-04,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,7,2026-11-13,2026-11-05,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,6,2026-11-13,2026-11-06,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,10,2026-11-20,2026-11-09,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,12,2026-11-25,2026-11-10,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,12,2026-11-27,2026-11-11,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,13,2026-12-01,2026-11-12,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,12,2026-12-01,2026-11-13,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,14,2026-12-04,2026-11-16,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,13,2026-12-04,2026-11-17,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,12,2026-12-04,2026-11-18,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,11,2026-12-04,2026-11-19,VIX>=18 days only,$250 risk,Lucid Flex
+OPEN,10,,2026-11-20,VIX>=18 days only,$250 risk,Lucid Flex
+OPEN,9,,2026-11-23,VIX>=18 days only,$250 risk,Lucid Flex
+OPEN,8,,2026-11-24,VIX>=18 days only,$250 risk,Lucid Flex
+OPEN,7,,2026-11-25,VIX>=18 days only,$250 risk,Lucid Flex
+OPEN,6,,2026-11-27,VIX>=18 days only,$250 risk,Lucid Flex
+OPEN,5,,2026-11-30,VIX>=18 days only,$250 risk,Lucid Flex
+OPEN,4,,2026-12-01,VIX>=18 days only,$250 risk,Lucid Flex
+OPEN,3,,2026-12-02,VIX>=18 days only,$250 risk,Lucid Flex
+OPEN,2,,2026-12-03,VIX>=18 days only,$250 risk,Lucid Flex
+OPEN,1,,2026-12-04,VIX>=18 days only,$250 risk,Lucid Flex
+PASS,54,2026-11-06,2026-08-11,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,53,2026-11-06,2026-08-12,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,52,2026-11-06,2026-08-13,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,51,2026-11-06,2026-08-14,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,50,2026-11-06,2026-08-17,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,49,2026-11-06,2026-08-18,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,48,2026-11-06,2026-08-19,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,47,2026-11-06,2026-08-20,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,46,2026-11-06,2026-08-21,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,45,2026-11-06,2026-08-24,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,44,2026-11-06,2026-08-25,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,43,2026-11-06,2026-08-26,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,42,2026-11-06,2026-08-27,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,41,2026-11-06,2026-08-28,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,40,2026-11-06,2026-08-31,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,39,2026-11-06,2026-09-08,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,38,2026-11-06,2026-09-09,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,37,2026-11-06,2026-09-10,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,36,2026-11-06,2026-09-11,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,35,2026-11-06,2026-09-18,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,34,2026-11-06,2026-09-21,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,33,2026-11-06,2026-09-22,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,32,2026-11-06,2026-09-23,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,31,2026-11-06,2026-09-24,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,30,2026-11-06,2026-09-25,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,29,2026-11-06,2026-09-28,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,28,2026-11-06,2026-09-29,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,27,2026-11-06,2026-09-30,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,26,2026-11-06,2026-10-01,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,25,2026-11-06,2026-10-05,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,24,2026-11-06,2026-10-06,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,23,2026-11-06,2026-10-07,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,22,2026-11-06,2026-10-08,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,21,2026-11-06,2026-10-09,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,20,2026-11-06,2026-10-12,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,19,2026-11-06,2026-10-13,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,18,2026-11-06,2026-10-14,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,17,2026-11-06,2026-10-15,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,16,2026-11-06,2026-10-16,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,15,2026-11-06,2026-10-19,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,14,2026-11-06,2026-10-20,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,14,2026-11-09,2026-10-21,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,13,2026-11-09,2026-10-22,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,12,2026-11-09,2026-10-23,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,11,2026-11-09,2026-10-26,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,12,2026-11-11,2026-10-27,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,13,2026-11-13,2026-10-28,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,12,2026-11-13,2026-10-29,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,11,2026-11-13,2026-10-30,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,10,2026-11-13,2026-11-02,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,6,2026-11-10,2026-11-03,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,6,2026-11-11,2026-11-04,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,7,2026-11-13,2026-11-05,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,6,2026-11-13,2026-11-06,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,9,2026-11-19,2026-11-09,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,8,2026-11-19,2026-11-10,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,7,2026-11-19,2026-11-11,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,6,2026-11-19,2026-11-12,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,5,2026-11-19,2026-11-13,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,4,2026-11-19,2026-11-16,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,3,2026-11-19,2026-11-17,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,3,2026-11-20,2026-11-18,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,2,2026-11-20,2026-11-19,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,10,2026-12-04,2026-11-20,VIX>=18 days only,$250 risk,Lucid Pro
+OPEN,9,,2026-11-23,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,8,2026-12-04,2026-11-24,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,7,2026-12-04,2026-11-25,VIX>=18 days only,$250 risk,Lucid Pro
+OPEN,6,,2026-11-27,VIX>=18 days only,$250 risk,Lucid Pro
+OPEN,5,,2026-11-30,VIX>=18 days only,$250 risk,Lucid Pro
+OPEN,4,,2026-12-01,VIX>=18 days only,$250 risk,Lucid Pro
+OPEN,3,,2026-12-02,VIX>=18 days only,$250 risk,Lucid Pro
+OPEN,2,,2026-12-03,VIX>=18 days only,$250 risk,Lucid Pro
+OPEN,1,,2026-12-04,VIX>=18 days only,$250 risk,Lucid Pro
+PASS,55,2026-11-09,2026-08-11,VIX>=18 days only,$500 risk,FN Legacy
+PASS,54,2026-11-09,2026-08-12,VIX>=18 days only,$500 risk,FN Legacy
+PASS,53,2026-11-09,2026-08-13,VIX>=18 days only,$500 risk,FN Legacy
+PASS,52,2026-11-09,2026-08-14,VIX>=18 days only,$500 risk,FN Legacy
+PASS,51,2026-11-09,2026-08-17,VIX>=18 days only,$500 risk,FN Legacy
+PASS,50,2026-11-09,2026-08-18,VIX>=18 days only,$500 risk,FN Legacy
+PASS,49,2026-11-09,2026-08-19,VIX>=18 days only,$500 risk,FN Legacy
+PASS,48,2026-11-09,2026-08-20,VIX>=18 days only,$500 risk,FN Legacy
+PASS,47,2026-11-09,2026-08-21,VIX>=18 days only,$500 risk,FN Legacy
+PASS,46,2026-11-09,2026-08-24,VIX>=18 days only,$500 risk,FN Legacy
+PASS,45,2026-11-09,2026-08-25,VIX>=18 days only,$500 risk,FN Legacy
+PASS,44,2026-11-09,2026-08-26,VIX>=18 days only,$500 risk,FN Legacy
+PASS,43,2026-11-09,2026-08-27,VIX>=18 days only,$500 risk,FN Legacy
+PASS,42,2026-11-09,2026-08-28,VIX>=18 days only,$500 risk,FN Legacy
+PASS,41,2026-11-09,2026-08-31,VIX>=18 days only,$500 risk,FN Legacy
+PASS,40,2026-11-09,2026-09-08,VIX>=18 days only,$500 risk,FN Legacy
+PASS,39,2026-11-09,2026-09-09,VIX>=18 days only,$500 risk,FN Legacy
+PASS,38,2026-11-09,2026-09-10,VIX>=18 days only,$500 risk,FN Legacy
+PASS,37,2026-11-09,2026-09-11,VIX>=18 days only,$500 risk,FN Legacy
+PASS,36,2026-11-09,2026-09-18,VIX>=18 days only,$500 risk,FN Legacy
+PASS,35,2026-11-09,2026-09-21,VIX>=18 days only,$500 risk,FN Legacy
+PASS,34,2026-11-09,2026-09-22,VIX>=18 days only,$500 risk,FN Legacy
+PASS,33,2026-11-09,2026-09-23,VIX>=18 days only,$500 risk,FN Legacy
+PASS,32,2026-11-09,2026-09-24,VIX>=18 days only,$500 risk,FN Legacy
+PASS,31,2026-11-09,2026-09-25,VIX>=18 days only,$500 risk,FN Legacy
+PASS,30,2026-11-09,2026-09-28,VIX>=18 days only,$500 risk,FN Legacy
+PASS,29,2026-11-09,2026-09-29,VIX>=18 days only,$500 risk,FN Legacy
+PASS,28,2026-11-09,2026-09-30,VIX>=18 days only,$500 risk,FN Legacy
+PASS,27,2026-11-09,2026-10-01,VIX>=18 days only,$500 risk,FN Legacy
+PASS,26,2026-11-09,2026-10-05,VIX>=18 days only,$500 risk,FN Legacy
+PASS,25,2026-11-09,2026-10-06,VIX>=18 days only,$500 risk,FN Legacy
+PASS,24,2026-11-09,2026-10-07,VIX>=18 days only,$500 risk,FN Legacy
+PASS,23,2026-11-09,2026-10-08,VIX>=18 days only,$500 risk,FN Legacy
+PASS,22,2026-11-09,2026-10-09,VIX>=18 days only,$500 risk,FN Legacy
+PASS,21,2026-11-09,2026-10-12,VIX>=18 days only,$500 risk,FN Legacy
+PASS,20,2026-11-09,2026-10-13,VIX>=18 days only,$500 risk,FN Legacy
+PASS,19,2026-11-09,2026-10-14,VIX>=18 days only,$500 risk,FN Legacy
+PASS,18,2026-11-09,2026-10-15,VIX>=18 days only,$500 risk,FN Legacy
+PASS,17,2026-11-09,2026-10-16,VIX>=18 days only,$500 risk,FN Legacy
+PASS,16,2026-11-09,2026-10-19,VIX>=18 days only,$500 risk,FN Legacy
+PASS,17,2026-11-11,2026-10-20,VIX>=18 days only,$500 risk,FN Legacy
+PASS,18,2026-11-13,2026-10-21,VIX>=18 days only,$500 risk,FN Legacy
+PASS,17,2026-11-13,2026-10-22,VIX>=18 days only,$500 risk,FN Legacy
+PASS,16,2026-11-13,2026-10-23,VIX>=18 days only,$500 risk,FN Legacy
+PASS,13,2026-11-11,2026-10-26,VIX>=18 days only,$500 risk,FN Legacy
+PASS,16,2026-11-17,2026-10-27,VIX>=18 days only,$500 risk,FN Legacy
+PASS,15,2026-11-17,2026-10-28,VIX>=18 days only,$500 risk,FN Legacy
+PASS,14,2026-11-17,2026-10-29,VIX>=18 days only,$500 risk,FN Legacy
+PASS,13,2026-11-17,2026-10-30,VIX>=18 days only,$500 risk,FN Legacy
+PASS,12,2026-11-17,2026-11-02,VIX>=18 days only,$500 risk,FN Legacy
+PASS,9,2026-11-13,2026-11-03,VIX>=18 days only,$500 risk,FN Legacy
+PASS,10,2026-11-17,2026-11-04,VIX>=18 days only,$500 risk,FN Legacy
+PASS,11,2026-11-19,2026-11-05,VIX>=18 days only,$500 risk,FN Legacy
+PASS,10,2026-11-19,2026-11-06,VIX>=18 days only,$500 risk,FN Legacy
+PASS,5,2026-11-13,2026-11-09,VIX>=18 days only,$500 risk,FN Legacy
+PASS,18,2026-12-04,2026-11-10,VIX>=18 days only,$500 risk,FN Legacy
+PASS,17,2026-12-04,2026-11-11,VIX>=18 days only,$500 risk,FN Legacy
+PASS,16,2026-12-04,2026-11-12,VIX>=18 days only,$500 risk,FN Legacy
+PASS,15,2026-12-04,2026-11-13,VIX>=18 days only,$500 risk,FN Legacy
+PASS,14,2026-12-04,2026-11-16,VIX>=18 days only,$500 risk,FN Legacy
+PASS,13,2026-12-04,2026-11-17,VIX>=18 days only,$500 risk,FN Legacy
+OPEN,12,,2026-11-18,VIX>=18 days only,$500 risk,FN Legacy
+OPEN,11,,2026-11-19,VIX>=18 days only,$500 risk,FN Legacy
+OPEN,10,,2026-11-20,VIX>=18 days only,$500 risk,FN Legacy
+OPEN,9,,2026-11-23,VIX>=18 days only,$500 risk,FN Legacy
+OPEN,8,,2026-11-24,VIX>=18 days only,$500 risk,FN Legacy
+OPEN,7,,2026-11-25,VIX>=18 days only,$500 risk,FN Legacy
+OPEN,6,,2026-11-27,VIX>=18 days only,$500 risk,FN Legacy
+OPEN,5,,2026-11-30,VIX>=18 days only,$500 risk,FN Legacy
+OPEN,4,,2026-12-01,VIX>=18 days only,$500 risk,FN Legacy
+OPEN,3,,2026-12-02,VIX>=18 days only,$500 risk,FN Legacy
+OPEN,2,,2026-12-03,VIX>=18 days only,$500 risk,FN Legacy
+OPEN,1,,2026-12-04,VIX>=18 days only,$500 risk,FN Legacy
+FAIL,52,2026-11-04,2026-08-11,VIX>=18 days only,$500 risk,FN Flex
+FAIL,51,2026-11-04,2026-08-12,VIX>=18 days only,$500 risk,FN Flex
+FAIL,50,2026-11-04,2026-08-13,VIX>=18 days only,$500 risk,FN Flex
+FAIL,49,2026-11-04,2026-08-14,VIX>=18 days only,$500 risk,FN Flex
+FAIL,48,2026-11-04,2026-08-17,VIX>=18 days only,$500 risk,FN Flex
+FAIL,47,2026-11-04,2026-08-18,VIX>=18 days only,$500 risk,FN Flex
+FAIL,46,2026-11-04,2026-08-19,VIX>=18 days only,$500 risk,FN Flex
+FAIL,45,2026-11-04,2026-08-20,VIX>=18 days only,$500 risk,FN Flex
+FAIL,44,2026-11-04,2026-08-21,VIX>=18 days only,$500 risk,FN Flex
+FAIL,43,2026-11-04,2026-08-24,VIX>=18 days only,$500 risk,FN Flex
+FAIL,42,2026-11-04,2026-08-25,VIX>=18 days only,$500 risk,FN Flex
+FAIL,41,2026-11-04,2026-08-26,VIX>=18 days only,$500 risk,FN Flex
+FAIL,40,2026-11-04,2026-08-27,VIX>=18 days only,$500 risk,FN Flex
+FAIL,39,2026-11-04,2026-08-28,VIX>=18 days only,$500 risk,FN Flex
+FAIL,38,2026-11-04,2026-08-31,VIX>=18 days only,$500 risk,FN Flex
+FAIL,37,2026-11-04,2026-09-08,VIX>=18 days only,$500 risk,FN Flex
+FAIL,36,2026-11-04,2026-09-09,VIX>=18 days only,$500 risk,FN Flex
+FAIL,35,2026-11-04,2026-09-10,VIX>=18 days only,$500 risk,FN Flex
+FAIL,34,2026-11-04,2026-09-11,VIX>=18 days only,$500 risk,FN Flex
+FAIL,33,2026-11-04,2026-09-18,VIX>=18 days only,$500 risk,FN Flex
+FAIL,32,2026-11-04,2026-09-21,VIX>=18 days only,$500 risk,FN Flex
+FAIL,31,2026-11-04,2026-09-22,VIX>=18 days only,$500 risk,FN Flex
+FAIL,30,2026-11-04,2026-09-23,VIX>=18 days only,$500 risk,FN Flex
+FAIL,29,2026-11-04,2026-09-24,VIX>=18 days only,$500 risk,FN Flex
+FAIL,28,2026-11-04,2026-09-25,VIX>=18 days only,$500 risk,FN Flex
+FAIL,27,2026-11-04,2026-09-28,VIX>=18 days only,$500 risk,FN Flex
+FAIL,26,2026-11-04,2026-09-29,VIX>=18 days only,$500 risk,FN Flex
+FAIL,25,2026-11-04,2026-09-30,VIX>=18 days only,$500 risk,FN Flex
+FAIL,24,2026-11-04,2026-10-01,VIX>=18 days only,$500 risk,FN Flex
+FAIL,23,2026-11-04,2026-10-05,VIX>=18 days only,$500 risk,FN Flex
+FAIL,22,2026-11-04,2026-10-06,VIX>=18 days only,$500 risk,FN Flex
+FAIL,21,2026-11-04,2026-10-07,VIX>=18 days only,$500 risk,FN Flex
+FAIL,20,2026-11-04,2026-10-08,VIX>=18 days only,$500 risk,FN Flex
+FAIL,19,2026-11-04,2026-10-09,VIX>=18 days only,$500 risk,FN Flex
+FAIL,18,2026-11-04,2026-10-12,VIX>=18 days only,$500 risk,FN Flex
+FAIL,17,2026-11-04,2026-10-13,VIX>=18 days only,$500 risk,FN Flex
+FAIL,16,2026-11-04,2026-10-14,VIX>=18 days only,$500 risk,FN Flex
+FAIL,15,2026-11-04,2026-10-15,VIX>=18 days only,$500 risk,FN Flex
+FAIL,14,2026-11-04,2026-10-16,VIX>=18 days only,$500 risk,FN Flex
+FAIL,13,2026-11-04,2026-10-19,VIX>=18 days only,$500 risk,FN Flex
+FAIL,12,2026-11-04,2026-10-20,VIX>=18 days only,$500 risk,FN Flex
+FAIL,11,2026-11-04,2026-10-21,VIX>=18 days only,$500 risk,FN Flex
+FAIL,10,2026-11-04,2026-10-22,VIX>=18 days only,$500 risk,FN Flex
+FAIL,9,2026-11-04,2026-10-23,VIX>=18 days only,$500 risk,FN Flex
+FAIL,8,2026-11-04,2026-10-26,VIX>=18 days only,$500 risk,FN Flex
+FAIL,7,2026-11-04,2026-10-27,VIX>=18 days only,$500 risk,FN Flex
+FAIL,6,2026-11-04,2026-10-28,VIX>=18 days only,$500 risk,FN Flex
+FAIL,5,2026-11-04,2026-10-29,VIX>=18 days only,$500 risk,FN Flex
+FAIL,4,2026-11-04,2026-10-30,VIX>=18 days only,$500 risk,FN Flex
+FAIL,3,2026-11-04,2026-11-02,VIX>=18 days only,$500 risk,FN Flex
+PASS,9,2026-11-13,2026-11-03,VIX>=18 days only,$500 risk,FN Flex
+PASS,10,2026-11-17,2026-11-04,VIX>=18 days only,$500 risk,FN Flex
+PASS,11,2026-11-19,2026-11-05,VIX>=18 days only,$500 risk,FN Flex
+PASS,10,2026-11-19,2026-11-06,VIX>=18 days only,$500 risk,FN Flex
+PASS,5,2026-11-13,2026-11-09,VIX>=18 days only,$500 risk,FN Flex
+PASS,18,2026-12-04,2026-11-10,VIX>=18 days only,$500 risk,FN Flex
+PASS,17,2026-12-04,2026-11-11,VIX>=18 days only,$500 risk,FN Flex
+PASS,16,2026-12-04,2026-11-12,VIX>=18 days only,$500 risk,FN Flex
+PASS,15,2026-12-04,2026-11-13,VIX>=18 days only,$500 risk,FN Flex
+PASS,14,2026-12-04,2026-11-16,VIX>=18 days only,$500 risk,FN Flex
+PASS,13,2026-12-04,2026-11-17,VIX>=18 days only,$500 risk,FN Flex
+OPEN,12,,2026-11-18,VIX>=18 days only,$500 risk,FN Flex
+OPEN,11,,2026-11-19,VIX>=18 days only,$500 risk,FN Flex
+OPEN,10,,2026-11-20,VIX>=18 days only,$500 risk,FN Flex
+OPEN,9,,2026-11-23,VIX>=18 days only,$500 risk,FN Flex
+OPEN,8,,2026-11-24,VIX>=18 days only,$500 risk,FN Flex
+OPEN,7,,2026-11-25,VIX>=18 days only,$500 risk,FN Flex
+OPEN,6,,2026-11-27,VIX>=18 days only,$500 risk,FN Flex
+OPEN,5,,2026-11-30,VIX>=18 days only,$500 risk,FN Flex
+OPEN,4,,2026-12-01,VIX>=18 days only,$500 risk,FN Flex
+OPEN,3,,2026-12-02,VIX>=18 days only,$500 risk,FN Flex
+OPEN,2,,2026-12-03,VIX>=18 days only,$500 risk,FN Flex
+OPEN,1,,2026-12-04,VIX>=18 days only,$500 risk,FN Flex
+PASS,45,2026-10-26,2026-08-11,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,44,2026-10-26,2026-08-12,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,43,2026-10-26,2026-08-13,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,42,2026-10-26,2026-08-14,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,41,2026-10-26,2026-08-17,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,40,2026-10-26,2026-08-18,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,39,2026-10-26,2026-08-19,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,38,2026-10-26,2026-08-20,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,37,2026-10-26,2026-08-21,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,36,2026-10-26,2026-08-24,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,35,2026-10-26,2026-08-25,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,34,2026-10-26,2026-08-26,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,33,2026-10-26,2026-08-27,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,32,2026-10-26,2026-08-28,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,31,2026-10-26,2026-08-31,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,30,2026-10-26,2026-09-08,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,29,2026-10-26,2026-09-09,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,28,2026-10-26,2026-09-10,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,27,2026-10-26,2026-09-11,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,26,2026-10-26,2026-09-18,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,25,2026-10-26,2026-09-21,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,24,2026-10-26,2026-09-22,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,23,2026-10-26,2026-09-23,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,22,2026-10-26,2026-09-24,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,21,2026-10-26,2026-09-25,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,20,2026-10-26,2026-09-28,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,19,2026-10-26,2026-09-29,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,18,2026-10-26,2026-09-30,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,17,2026-10-26,2026-10-01,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,16,2026-10-26,2026-10-05,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,15,2026-10-26,2026-10-06,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,14,2026-10-26,2026-10-07,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,13,2026-10-26,2026-10-08,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,12,2026-10-26,2026-10-09,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,11,2026-10-26,2026-10-12,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,10,2026-10-26,2026-10-13,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,9,2026-10-26,2026-10-14,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,8,2026-10-26,2026-10-15,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,7,2026-10-26,2026-10-16,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,6,2026-10-26,2026-10-19,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,14,2026-11-06,2026-10-20,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,13,2026-11-06,2026-10-21,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,12,2026-11-06,2026-10-22,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,11,2026-11-06,2026-10-23,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,10,2026-11-06,2026-10-26,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,9,2026-11-06,2026-10-27,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,8,2026-11-06,2026-10-28,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,7,2026-11-06,2026-10-29,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,6,2026-11-06,2026-10-30,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,5,2026-11-06,2026-11-02,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,4,2026-11-06,2026-11-03,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,3,2026-11-06,2026-11-04,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,2,2026-11-06,2026-11-05,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,1,2026-11-06,2026-11-06,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,5,2026-11-13,2026-11-09,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,6,2026-11-17,2026-11-10,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,7,2026-11-19,2026-11-11,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,6,2026-11-19,2026-11-12,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,5,2026-11-19,2026-11-13,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,4,2026-11-19,2026-11-16,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,3,2026-11-19,2026-11-17,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,2,2026-11-19,2026-11-18,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,1,2026-11-19,2026-11-19,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,10,2026-12-04,2026-11-20,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,9,2026-12-04,2026-11-23,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,8,2026-12-04,2026-11-24,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,7,2026-12-04,2026-11-25,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,6,2026-12-04,2026-11-27,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,5,2026-12-04,2026-11-30,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,4,2026-12-04,2026-12-01,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,3,2026-12-04,2026-12-02,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,2,2026-12-04,2026-12-03,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,1,2026-12-04,2026-12-04,VIX>=18 days only,$500 risk,FN Rapid Pro
+PASS,46,2026-10-27,2026-08-11,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,45,2026-10-27,2026-08-12,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,44,2026-10-27,2026-08-13,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,43,2026-10-27,2026-08-14,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,42,2026-10-27,2026-08-17,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,41,2026-10-27,2026-08-18,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,40,2026-10-27,2026-08-19,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,39,2026-10-27,2026-08-20,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,38,2026-10-27,2026-08-21,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,37,2026-10-27,2026-08-24,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,36,2026-10-27,2026-08-25,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,35,2026-10-27,2026-08-26,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,34,2026-10-27,2026-08-27,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,33,2026-10-27,2026-08-28,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,32,2026-10-27,2026-08-31,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,31,2026-10-27,2026-09-08,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,30,2026-10-27,2026-09-09,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,29,2026-10-27,2026-09-10,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,28,2026-10-27,2026-09-11,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,27,2026-10-27,2026-09-18,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,26,2026-10-27,2026-09-21,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,25,2026-10-27,2026-09-22,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,24,2026-10-27,2026-09-23,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,23,2026-10-27,2026-09-24,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,22,2026-10-27,2026-09-25,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,21,2026-10-27,2026-09-28,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,20,2026-10-27,2026-09-29,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,19,2026-10-27,2026-09-30,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,18,2026-10-27,2026-10-01,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,17,2026-10-27,2026-10-05,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,16,2026-10-27,2026-10-06,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,15,2026-10-27,2026-10-07,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,14,2026-10-27,2026-10-08,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,13,2026-10-27,2026-10-09,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,12,2026-10-27,2026-10-12,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,11,2026-10-27,2026-10-13,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,10,2026-10-27,2026-10-14,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,9,2026-10-27,2026-10-15,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,8,2026-10-27,2026-10-16,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,7,2026-10-27,2026-10-19,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,15,2026-11-09,2026-10-20,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,14,2026-11-09,2026-10-21,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,13,2026-11-09,2026-10-22,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,12,2026-11-09,2026-10-23,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,11,2026-11-09,2026-10-26,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,14,2026-11-13,2026-10-27,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,13,2026-11-13,2026-10-28,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,12,2026-11-13,2026-10-29,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,11,2026-11-13,2026-10-30,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,10,2026-11-13,2026-11-02,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,7,2026-11-11,2026-11-03,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,8,2026-11-13,2026-11-04,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,7,2026-11-13,2026-11-05,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,6,2026-11-13,2026-11-06,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,5,2026-11-13,2026-11-09,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,6,2026-11-17,2026-11-10,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,12,2026-11-27,2026-11-11,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,13,2026-12-01,2026-11-12,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,12,2026-12-01,2026-11-13,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,14,2026-12-04,2026-11-16,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,13,2026-12-04,2026-11-17,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,12,2026-12-04,2026-11-18,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,11,2026-12-04,2026-11-19,VIX>=18 days only,$500 risk,Lucid Flex
+OPEN,10,,2026-11-20,VIX>=18 days only,$500 risk,Lucid Flex
+OPEN,9,,2026-11-23,VIX>=18 days only,$500 risk,Lucid Flex
+OPEN,8,,2026-11-24,VIX>=18 days only,$500 risk,Lucid Flex
+OPEN,7,,2026-11-25,VIX>=18 days only,$500 risk,Lucid Flex
+OPEN,6,,2026-11-27,VIX>=18 days only,$500 risk,Lucid Flex
+OPEN,5,,2026-11-30,VIX>=18 days only,$500 risk,Lucid Flex
+OPEN,4,,2026-12-01,VIX>=18 days only,$500 risk,Lucid Flex
+OPEN,3,,2026-12-02,VIX>=18 days only,$500 risk,Lucid Flex
+OPEN,2,,2026-12-03,VIX>=18 days only,$500 risk,Lucid Flex
+OPEN,1,,2026-12-04,VIX>=18 days only,$500 risk,Lucid Flex
+PASS,45,2026-10-26,2026-08-11,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,44,2026-10-26,2026-08-12,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,43,2026-10-26,2026-08-13,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,42,2026-10-26,2026-08-14,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,41,2026-10-26,2026-08-17,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,40,2026-10-26,2026-08-18,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,39,2026-10-26,2026-08-19,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,38,2026-10-26,2026-08-20,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,37,2026-10-26,2026-08-21,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,36,2026-10-26,2026-08-24,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,35,2026-10-26,2026-08-25,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,34,2026-10-26,2026-08-26,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,33,2026-10-26,2026-08-27,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,32,2026-10-26,2026-08-28,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,31,2026-10-26,2026-08-31,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,30,2026-10-26,2026-09-08,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,29,2026-10-26,2026-09-09,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,28,2026-10-26,2026-09-10,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,27,2026-10-26,2026-09-11,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,26,2026-10-26,2026-09-18,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,25,2026-10-26,2026-09-21,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,24,2026-10-26,2026-09-22,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,23,2026-10-26,2026-09-23,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,22,2026-10-26,2026-09-24,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,21,2026-10-26,2026-09-25,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,20,2026-10-26,2026-09-28,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,19,2026-10-26,2026-09-29,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,18,2026-10-26,2026-09-30,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,17,2026-10-26,2026-10-01,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,16,2026-10-26,2026-10-05,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,15,2026-10-26,2026-10-06,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,14,2026-10-26,2026-10-07,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,13,2026-10-26,2026-10-08,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,12,2026-10-26,2026-10-09,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,11,2026-10-26,2026-10-12,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,10,2026-10-26,2026-10-13,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,9,2026-10-26,2026-10-14,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,8,2026-10-26,2026-10-15,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,7,2026-10-26,2026-10-16,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,6,2026-10-26,2026-10-19,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,14,2026-11-06,2026-10-20,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,13,2026-11-06,2026-10-21,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,12,2026-11-06,2026-10-22,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,11,2026-11-06,2026-10-23,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,10,2026-11-06,2026-10-26,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,10,2026-11-09,2026-10-27,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,10,2026-11-10,2026-10-28,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,9,2026-11-10,2026-10-29,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,8,2026-11-10,2026-10-30,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,7,2026-11-10,2026-11-02,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,5,2026-11-09,2026-11-03,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,5,2026-11-10,2026-11-04,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,2,2026-11-06,2026-11-05,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,1,2026-11-06,2026-11-06,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,5,2026-11-13,2026-11-09,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,7,2026-11-18,2026-11-10,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,7,2026-11-19,2026-11-11,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,6,2026-11-19,2026-11-12,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,5,2026-11-19,2026-11-13,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,4,2026-11-19,2026-11-16,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,3,2026-11-19,2026-11-17,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,2,2026-11-19,2026-11-18,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,1,2026-11-19,2026-11-19,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,10,2026-12-04,2026-11-20,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,9,2026-12-04,2026-11-23,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,8,2026-12-04,2026-11-24,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,7,2026-12-04,2026-11-25,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,6,2026-12-04,2026-11-27,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,5,2026-12-04,2026-11-30,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,4,2026-12-04,2026-12-01,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,3,2026-12-04,2026-12-02,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,2,2026-12-04,2026-12-03,VIX>=18 days only,$500 risk,Lucid Pro
+PASS,1,2026-12-04,2026-12-04,VIX>=18 days only,$500 risk,Lucid Pro
