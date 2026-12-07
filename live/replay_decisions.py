@@ -15,6 +15,10 @@ exec(SRC)
 import functools
 CFG = dict(loc=False, cap=False, sexit=False, calm_night=True)      # = 'recommended now' = struct_00
 FULLDF, FULLBIG = S.df.copy(), BIG.copy()
+# live fix: flip_setup scanned bars up to n-3 (fine on full-day data, but live the newest closed bar is n-2,
+# so a FLIP would be seen one bar late).  Live, scan up to the newest closed bar.
+_fs = ('def flip_setup' + open('orderflow_knife_manage.py').read().split('def flip_setup')[1].split('\ndef ')[0]).replace('min(n - 2, k + 40)', 'min(n - 1, k + 40)'); assert 'n - 1, k + 40' in _fs
+exec(_fs)
 # the 'at least 30 bars' guard only skips short sessions in the backtest; live, the session is short at its start
 _src = inspect.getsource(R.simulate).split('    tests = []')[0].replace('    if len(b) < 30: return [], b\n', '') + '    return names, L, b, st\n'
 assert 'len(b) < 30' not in _src

@@ -1,0 +1,2 @@
+sessions,backtest_trades,live_trades,matched,only_backtest,only_live,entries_not_on_time,phantom_entries,backtest_usd,live_usd,diff_e,diff_stop,diff_tgt,diff_risk,diff_mnq,diff_pts,diff_usd,diff_why,diff_exit
+73,162,162,162,0,0,0,0,11692.98,11692.98,0,0,44,0,0,0,0,0,0
