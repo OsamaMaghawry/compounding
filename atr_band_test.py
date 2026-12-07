@@ -24,12 +24,12 @@ B['brk'] = (B.ses != B.ses.shift())                                          # f
 m1 = d.set_index('time')
 
 
-def run(sessions, mode, rth=False):
+def run(sessions, mode, rth=False, start=570):
     out, busy_until = [], 0
     for i, r in B[B.ses.isin(sessions)].iterrows():
         if r.brk or np.isnan(r.ap) or r.b5 < busy_until: continue
         hm = r.ts.hour * 60 + r.ts.minute
-        if rth and not (570 <= hm < 955): continue
+        if rth and not (start <= hm < 955): continue
         side = None
         if mode in ('long', 'both') and r.l <= r.lb: side, e = 1, min(r.o, r.lb)
         elif mode in ('short', 'both') and r.h >= r.ub: side, e = -1, max(r.o, r.ub)
