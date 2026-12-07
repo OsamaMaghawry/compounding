@@ -1,0 +1,19 @@
+plan,risk,pass_,fail,median_days_to_pass,funded_blown_2m,median_paid_2m,edge
+MFFU Pro 100K,$250,100%,0%,24.0,0%,4756,half (realistic)
+MFFU Pro 100K,$375,97%,3%,19.0,0%,7865,half (realistic)
+MFFU Pro 100K,$500,94%,6%,15.0,0%,11447,half (realistic)
+MFFU Rapid 100K,$250,100%,0%,24.0,1%,5899,half (realistic)
+MFFU Rapid 100K,$375,98%,2%,19.0,12%,8976,half (realistic)
+MFFU Rapid 100K,$500,94%,6%,16.0,60%,2863,half (realistic)
+MFFU Builder 100K,$250,100%,0%,25.0,0%,3483,half (realistic)
+MFFU Builder 100K,$375,97%,3%,17.0,2%,4386,half (realistic)
+MFFU Builder 100K,$500,94%,6%,12.0,7%,4800,half (realistic)
+MFFU Pro 100K,$250,100%,0%,14.0,0%,11111,full
+MFFU Pro 100K,$375,100%,0%,11.0,0%,17332,full
+MFFU Pro 100K,$500,100%,0%,9.0,0%,24226,full
+MFFU Rapid 100K,$250,100%,0%,14.0,0%,13274,full
+MFFU Rapid 100K,$375,100%,0%,11.0,0%,18870,full
+MFFU Rapid 100K,$500,100%,0%,9.0,17%,28189,full
+MFFU Builder 100K,$250,100%,0%,14.0,0%,8402,full
+MFFU Builder 100K,$375,100%,0%,10.0,0%,9600,full
+MFFU Builder 100K,$500,100%,0%,7.0,0%,9600,full
