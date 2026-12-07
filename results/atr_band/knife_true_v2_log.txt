@@ -1,0 +1,36 @@
+{'model': 'current model (old knife)', 'trades': 232, 'win': '50%', 'usd': 9092, 'max_dd': 4495, 'knife_n': 39, 'knife_usd': 1258, 'knife_win': '38%', 'Jun': -2465, 'Jul': -75, 'Aug': -421, 'Sep': 572, 'Oct': 1880, 'Nov': 6984, 'Dec': 2617}
+{'model': 'left empty/equal: 60 min', 'trades': 200, 'win': '52%', 'usd': 6137, 'max_dd': 4079, 'knife_n': 16, 'knife_usd': -1079, 'knife_win': '44%', 'Jun': -1635, 'Jul': -429, 'Aug': -1144, 'Sep': 556, 'Oct': 2843, 'Nov': 5188, 'Dec': 758}
+{'model': 'left empty/equal: 2 hours', 'trades': 197, 'win': '52%', 'usd': 6405, 'max_dd': 3811, 'knife_n': 14, 'knife_usd': -690, 'knife_win': '50%', 'Jun': -1610, 'Jul': -429, 'Aug': -901, 'Sep': 556, 'Oct': 2843, 'Nov': 5188, 'Dec': 758}
+{'model': 'left empty/equal: whole session', 'trades': 190, 'win': '52%', 'usd': 7117, 'max_dd': 3529, 'knife_n': 10, 'knife_usd': 36, 'knife_win': '60%', 'Jun': -1610, 'Jul': -223, 'Aug': -825, 'Sep': 556, 'Oct': 3052, 'Nov': 5410, 'Dec': 758}
+{'model': 'left empty/equal: 2 hours + delta extreme', 'trades': 191, 'win': '51%', 'usd': 6102, 'max_dd': 3811, 'knife_n': 11, 'knife_usd': -750, 'knife_win': '45%', 'Jun': -1610, 'Jul': -429, 'Aug': -901, 'Sep': 556, 'Oct': 2124, 'Nov': 5605, 'Dec': 758}
+{'model': 'left empty/equal: whole session + delta extreme', 'trades': 188, 'win': '52%', 'usd': 6968, 'max_dd': 3678, 'knife_n': 9, 'knife_usd': 255, 'knife_win': '67%', 'Jun': -1760, 'Jul': -223, 'Aug': -825, 'Sep': 556, 'Oct': 3052, 'Nov': 5410, 'Dec': 758}
+                                          model  trades win  usd  max_dd  knife_n  knife_usd knife_win   Jun  Jul   Aug  Sep  Oct  Nov  Dec
+                      current model (old knife)     232 50% 9092    4495       39       1258       38% -2465  -75  -421  572 1880 6984 2617
+                       left empty/equal: 60 min     200 52% 6137    4079       16      -1079       44% -1635 -429 -1144  556 2843 5188  758
+                      left empty/equal: 2 hours     197 52% 6405    3811       14       -690       50% -1610 -429  -901  556 2843 5188  758
+                left empty/equal: whole session     190 52% 7117    3529       10         36       60% -1610 -223  -825  556 3052 5410  758
+      left empty/equal: 2 hours + delta extreme     191 51% 6102    3811       11       -750       45% -1610 -429  -901  556 2124 5605  758
+left empty/equal: whole session + delta extreme     188 52% 6968    3678        9        255       67% -1760 -223  -825  556 3052 5410  758
+Traceback (most recent call last):
+  File "/home/user/compounding/knife_true_test.py", line 57, in <module>
+    old['true_knife'] = old.apply(chk, axis=1); old.to_csv(OUT2 + 'old_knives_checked.csv', index=False)
+                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/frame.py", line 12437, in apply
+    return op.apply().__finalize__(self, method="apply")
+           ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/apply.py", line 1015, in apply
+    return self.apply_standard()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/apply.py", line 1167, in apply_standard
+    results, res_index = self.apply_series_generator()
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/apply.py", line 1183, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/compounding/knife_true_test.py", line 56, in chk
+    P = PP[r.session]; i = int(np.nonzero((P['b'].ts == pd.Timestamp(r.entry)).values)[0][0]); return is_top(P, dict(i=i, side=int(r.side)))
+                                                                                                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/compounding/knife_true_test.py", line 23, in is_top
+    tol = MODE['tol'] * s['atr']; a = 0 if N >= 9999 else a              # N >= 9999: everything to the left in the session
+                        ~^^^^^^^
+KeyError: 'atr'

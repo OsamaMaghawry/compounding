@@ -14,10 +14,15 @@ plt.rcParams['text.parse_math'] = False
 
 T = pd.read_csv('results/atr_band/june/orderflow_june_trades.csv')
 T['k'] = pd.to_datetime(T.entry).dt.strftime('%Y-%m-%d %H:%M')
-PICK = [('W', '2026-06-08 11:54'), ('W', '2026-06-24 16:22'), ('W', '2026-06-24 11:40'),
+KF = os.environ.get('KNIFE_FILE')
+PICK0 = [('W', '2026-06-08 11:54'), ('W', '2026-06-24 16:22'), ('W', '2026-06-24 11:40'),
         ('L', '2026-06-18 16:12'), ('L', '2026-06-29 12:14'), ('L', '2026-06-10 09:00')]
+if KF:
+    T = pd.read_csv(KF); T = T[T.setup == 'KNIFE'].copy(); T['k'] = T.entry.str[:16]
+    PICK = [('W' if u > 0 else 'L', k) for u, k in zip(T.usd, T.k)]
+else: PICK = PICK0
 INK, MUTE, GRID, UP, DN, BUY, SELL, VW, BAND = '#1a1a1a', '#6b6b6b', '#e6e6e6', '#1d7a3a', '#c8371e', '#00a888', '#e24d8b', '#257de0', '#7aa7e6'
-OUTD = 'results/atr_band/june/'
+OUTD = 'results/atr_band/knife_true/charts/knife_' if KF else 'results/atr_band/june/'
 PHONE = os.environ.get('PHONE') == '1'
 FIG, DPI = ((7.2, 12.5), 200) if PHONE else ((13, 10.2), 150)
 if PHONE: plt.rcParams['font.size'] = 9

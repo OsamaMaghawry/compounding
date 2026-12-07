@@ -1,0 +1,7 @@
+model,trades,win,usd,max_dd,knife_n,knife_usd,knife_win,Jun,Jul,Aug,Sep,Oct,Nov,Dec
+current model (old knife),232,50%,9092,4495,39,1258,38%,-2465,-75,-421,572,1880,6984,2617
+left empty/equal: 60 min,200,52%,6137,4079,16,-1079,44%,-1635,-429,-1144,556,2843,5188,758
+left empty/equal: 2 hours,197,52%,6405,3811,14,-690,50%,-1610,-429,-901,556,2843,5188,758
+left empty/equal: whole session,190,52%,7117,3529,10,36,60%,-1610,-223,-825,556,3052,5410,758
+left empty/equal: 2 hours + delta extreme,191,51%,6102,3811,11,-750,45%,-1610,-429,-901,556,2124,5605,758
+left empty/equal: whole session + delta extreme,188,52%,6968,3678,9,255,67%,-1760,-223,-825,556,3052,5410,758
