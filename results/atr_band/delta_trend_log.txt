@@ -1,0 +1,20 @@
+{'model': 'TREND only (with the delta)', 'trades': 331, 'win': '35%', 'usd': -9321, 'max_dd': 15633, 'Jun': -871, 'Jul': -2023, 'Aug': -2613, 'Sep': -2296, 'Oct': -5365, 'Nov': 3047, 'Dec': 799, 'TREND': '331 / -9321'}
+{'model': 'TREND only, target 2R', 'trades': 341, 'win': '37%', 'usd': -10636, 'max_dd': 12989, 'Jun': -2130, 'Jul': -2071, 'Aug': -2431, 'Sep': -1486, 'Oct': -3415, 'Nov': 1693, 'Dec': -796, 'TREND': '341 / -10636'}
+{'model': 'TREND only, price trend also up, target 2R', 'trades': 270, 'win': '34%', 'usd': -10931, 'max_dd': 12970, 'Jun': -2318, 'Jul': -2194, 'Aug': -2607, 'Sep': -1292, 'Oct': -3014, 'Nov': 1390, 'Dec': -896, 'TREND': '270 / -10931'}
+{'model': 'KNIFE only, run >= 2 ATR', 'trades': 235, 'win': '33%', 'usd': -12550, 'max_dd': 13068, 'Jun': -2499, 'Jul': -1404, 'Aug': -459, 'Sep': -410, 'Oct': -1752, 'Nov': -5408, 'Dec': -618, 'KNIFE2': '235 / -12550'}
+{'model': 'KNIFE only, run >= 3 ATR', 'trades': 234, 'win': '32%', 'usd': -12512, 'max_dd': 13030, 'Jun': -2499, 'Jul': -1358, 'Aug': -459, 'Sep': -410, 'Oct': -1752, 'Nov': -5408, 'Dec': -626, 'KNIFE2': '234 / -12512'}
+{'model': 'KNIFE only, run >= 4 ATR', 'trades': 228, 'win': '32%', 'usd': -13076, 'max_dd': 13594, 'Jun': -2324, 'Jul': -1507, 'Aug': -459, 'Sep': -410, 'Oct': -2737, 'Nov': -5013, 'Dec': -626, 'KNIFE2': '228 / -13076'}
+{'model': 'TREND + KNIFE 3 ATR', 'trades': 461, 'win': '32%', 'usd': -21944, 'max_dd': 22950, 'Jun': -4231, 'Jul': -2750, 'Aug': -3158, 'Sep': -2359, 'Oct': -6849, 'Nov': -1250, 'Dec': -1347, 'TREND': '264 / -11937', 'KNIFE2': '197 / -10007'}
+{'model': 'TREND + KNIFE 3 ATR + PUSHFAIL with delta only', 'trades': 485, 'win': '33%', 'usd': -18628, 'max_dd': 19635, 'Jun': -4320, 'Jul': -2140, 'Aug': -3131, 'Sep': -1894, 'Oct': -4841, 'Nov': -955, 'Dec': -1347, 'TREND': '258 / -10860', 'KNIFE2': '197 / -10007', 'PUSHFAIL': '30 / +2238'}
+{'model': 'PUSHFAIL with delta only', 'trades': 81, 'win': '43%', 'usd': 1485, 'max_dd': 2751, 'Jun': 217, 'Jul': -730, 'Aug': -1058, 'Sep': 358, 'Oct': 978, 'Nov': 1981, 'Dec': -261, 'PUSHFAIL': '81 / +1485'}
+                                         model  trades win    usd  max_dd   Jun   Jul   Aug   Sep   Oct   Nov   Dec    PUSHFAIL        TREND       KNIFE2
+                     current model (struct_00)     232 50%   9092    4495 -2465   -75  -421   572  1880  6984  2617 170 / +5863                          
+                   TREND only (with the delta)     331 35%  -9321   15633  -871 -2023 -2613 -2296 -5365  3047   799              331 / -9321             
+                         TREND only, target 2R     341 37% -10636   12989 -2130 -2071 -2431 -1486 -3415  1693  -796             341 / -10636             
+    TREND only, price trend also up, target 2R     270 34% -10931   12970 -2318 -2194 -2607 -1292 -3014  1390  -896             270 / -10931             
+                      KNIFE only, run >= 2 ATR     235 33% -12550   13068 -2499 -1404  -459  -410 -1752 -5408  -618                          235 / -12550
+                      KNIFE only, run >= 3 ATR     234 32% -12512   13030 -2499 -1358  -459  -410 -1752 -5408  -626                          234 / -12512
+                      KNIFE only, run >= 4 ATR     228 32% -13076   13594 -2324 -1507  -459  -410 -2737 -5013  -626                          228 / -13076
+                           TREND + KNIFE 3 ATR     461 32% -21944   22950 -4231 -2750 -3158 -2359 -6849 -1250 -1347             264 / -11937 197 / -10007
+TREND + KNIFE 3 ATR + PUSHFAIL with delta only     485 33% -18628   19635 -4320 -2140 -3131 -1894 -4841  -955 -1347  30 / +2238 258 / -10860 197 / -10007
+                      PUSHFAIL with delta only      81 43%   1485    2751   217  -730 -1058   358   978  1981  -261  81 / +1485                          
