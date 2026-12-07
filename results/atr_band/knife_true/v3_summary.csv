@@ -1,0 +1,7 @@
+model,trades,win,usd,max_dd,knife_n,knife_usd,knife_win,Jun,Jul,Aug,Sep,Oct,Nov,Dec
+current model (old knife),232,50%,9092,4495,39,1258,38%,-2465,-75,-421,572,1880,6984,2617
+"session top, no delta rule (last test)",190,52%,7117,3529,10,36,60%,-1610,-223,-825,556,3052,5410,758
+top + delta trend NOT with the move,178,51%,6516,3735,3,174,67%,-1297,-223,-1344,556,3052,5015,758
+top + delta trend not with move + red delta candle,177,51%,6639,3613,2,296,100%,-1297,-223,-1222,556,3052,5015,758
+top + delta divergence (lower delta high),187,52%,7091,3651,8,378,75%,-1760,-223,-702,556,3052,5410,758
+top + (divergence OR trend-not-with + red),187,52%,7091,3651,8,378,75%,-1760,-223,-702,556,3052,5410,758
