@@ -1,0 +1,15 @@
+,all days,NY closed DOWN,NY closed UP,strong DOWN (bottom third),strong UP (top third)
+days,45,22,23,15,15
+outside NY moved AGAINST the NY day,47%,45%,48%,33%,33%
+median move vs NY close (pts),-2,-20,1,-51,54
+"median give-back (% of NY move, + = against)",-1%,-16%,-0%,-36%,-33%
+"max counter-move (% of NY range, median)",36%,32%,40%,27%,22%
+stayed inside NY range (outside session),31%,32%,30%,33%,33%
+outside range / NY range (median),68%,69%,65%,68%,60%
+back at NY close after 18:00,84%,91%,78%,87%,73%
+back at NY VWAP after 18:00,51%,50%,52%,47%,33%
+POST 16-17 against NY,42%,41%,43%,47%,40%
+ASIA 18-02 against NY,53%,64%,43%,53%,40%
+LONDON 02-08 against NY,40%,41%,39%,47%,27%
+PRE 08-09:30 against NY,47%,41%,52%,40%,33%
+next NY day same direction as yesterday,49%,45%,52%,33%,47%

@@ -1,0 +1,7 @@
+level,days,ext_touched,ext_broke,ext_broke_if_touched,ext_break_back_inside_by_0930,nextNY_touched,nextNY_broke,nextNY_broke_if_touched,nextNY_broke_if_intact_and_touched
+NY high (today),45,58%,42%,73%,47%,58%,40%,69%,60%
+NY low (today),45,36%,29%,81%,38%,58%,49%,85%,79%
+previous day high,45,56%,49%,88%,18%,56%,49%,88%,75%
+previous day low,45,44%,36%,80%,25%,58%,56%,96%,100%
+overnight high (for next NY),45,,,,,53%,40%,,
+overnight low (for next NY),45,,,,,76%,60%,,
