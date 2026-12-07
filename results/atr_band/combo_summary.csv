@@ -1,0 +1,7 @@
+system,size,trades,win_pct,usd,maxDD,ret_dd,worst_day,best_day,green_days_pct,days_traded
+ATR-band long 9:30-10,1,77,49,1525,-640,2.38,-326,305,61,59
+Shooting-star short 10-16,1,163,44,2368,-414,5.73,-162,694,54,70
+Combined,1,221,45,3610,-669,5.4,-326,712,60,83
+Combined,2,221,45,7220,-1338,5.4,-652,1424,60,83
+Combined,3,221,45,10830,-2007,5.4,-978,2136,60,83
+Combined,4,221,45,14440,-2676,5.4,-1305,2848,60,83
