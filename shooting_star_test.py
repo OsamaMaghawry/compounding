@@ -4,7 +4,7 @@ bar's close (1-bar hold).  Stop = shooting-star high + BUF points (filled at the
 Filters: none / previous bar red / previous day red (CME session close < open) / both / star at a 1-hour high (after a
 move up).  P&L per 1 MNQ ($2/pt) minus $1.50 round-trip fees."""
 import pandas as pd, numpy as np
-d = pd.read_csv('results/orderflow/nq_flow_1m_ext2.csv.gz').sort_values('time')
+d = pd.read_csv(__import__('os').environ.get('NQ_1M', 'results/orderflow/nq_flow_1m_ext2.csv.gz')).sort_values('time')
 d['ts'] = pd.to_datetime(d.time, unit='s', utc=True).dt.tz_convert('America/New_York')
 d['ses'] = (d.ts + pd.Timedelta(hours=7)).dt.strftime('%Y-%m-%d')
 d['b5'] = d.time // 300 * 300

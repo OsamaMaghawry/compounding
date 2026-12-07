@@ -9,7 +9,7 @@ import sys, pandas as pd, numpy as np
 K = float(sys.argv[1]) if len(sys.argv) > 1 else 3.1
 TP, SL, N = 2.0, 1.5, 14
 TAG = "" if K == 3.1 else f"_k{K}"
-d = pd.read_csv('results/orderflow/nq_flow_1m_ext2.csv.gz')
+d = pd.read_csv(__import__('os').environ.get('NQ_1M', 'results/orderflow/nq_flow_1m_ext2.csv.gz'))
 d['ts'] = pd.to_datetime(d.time, unit='s', utc=True).dt.tz_convert('America/New_York')
 d = d.sort_values('time').reset_index(drop=True)
 d['ses'] = (d.ts + pd.Timedelta(hours=7)).dt.strftime('%Y-%m-%d')          # CME day: 18:00 ET -> next date

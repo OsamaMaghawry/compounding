@@ -1,0 +1,11 @@
+system,Q,trades,win_pct,usd,maxDD,ret_dd,worst_day,best_day,green_days_pct
+Order-flow model alone,1,30,50,-137,-1101,-0.12,-660,595,50
+ATR-band long alone,1,21,33,-739,-1314,-0.56,-254,226,31
+Shooting-star short alone,1,47,47,537,-411,1.31,-200,354,60
+"All three, 1 position",1,93,45,-72,-1366,-0.05,-475,524,57
+ATR-band long alone,2,21,33,-1478,-2629,-0.56,-507,452,31
+Shooting-star short alone,2,47,47,1074,-822,1.31,-399,709,60
+"All three, 1 position",2,93,45,-227,-2194,-0.1,-542,709,52
+ATR-band long alone,3,21,33,-2217,-3943,-0.56,-761,678,31
+Shooting-star short alone,3,47,47,1611,-1233,1.31,-598,1064,60
+"All three, 1 position",3,93,45,-381,-3168,-0.12,-731,1064,52

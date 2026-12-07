@@ -3,10 +3,10 @@
   2. ATR-band 2x long, entries 9:30-10:00
   3. shooting-star short at a 1-hour high, entries 10:00-16:00, 3-bar hold
 Strategies 2 and 3 at a fixed Q MNQ.  Outputs results/atr_band/combo3_*."""
-import sys, numpy as np, pandas as pd
+import os, sys, numpy as np, pandas as pd
 src = open('combo_band_star.py').read().split('keep, busy = [], None')[0]
 exec(src)                                   # -> L, S (raw trade lists, $ per 1 MNQ in .usd, .points)
-M = pd.read_csv('results/orderflow/rejection/vwap_cross/struct_00_trades.csv')
+M = pd.read_csv(os.environ.get('MAIN_TRADES', 'results/orderflow/rejection/vwap_cross/struct_00_trades.csv'))
 M['t_in'] = pd.to_datetime(M.entry, utc=True).dt.tz_convert(tz); M['t_out'] = pd.to_datetime(M.exit, utc=True).dt.tz_convert(tz) + pd.Timedelta(minutes=2)
 M = M.assign(strategy='Order-flow model')[['session', 't_in', 't_out', 'strategy', 'usd', 'mnq']]
 
