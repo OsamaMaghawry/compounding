@@ -1,0 +1,11 @@
+edge,firm,pass_,fail,median_days_to_pass,funded_blown_in_2m,median_paid_2m,avg_paid_2m,median_payouts
+full edge,FundedNext Rapid Pro,100%,0%,7.0,0%,3240,3373,3.0
+full edge,Lucid Pro,100%,0%,7.0,0%,4050,4209,3.0
+full edge,Tradeify Growth,100%,0%,7.0,0%,4050,3480,3.0
+full edge,Tradeify Select Flex,100%,0%,12.0,0%,7398,7403,5.0
+full edge,IQ Capital Core,100%,0%,7.0,0%,2700,2737,2.0
+half edge (realistic),FundedNext Rapid Pro,98%,2%,12.0,2%,1080,1454,1.0
+half edge (realistic),Lucid Pro,98%,2%,12.0,2%,1350,1797,1.0
+half edge (realistic),Tradeify Growth,98%,2%,12.0,2%,1350,1478,1.0
+half edge (realistic),Tradeify Select Flex,98%,2%,21.0,10%,3895,3808,3.0
+half edge (realistic),IQ Capital Core,98%,2%,12.0,2%,1350,1182,1.0
