@@ -11,17 +11,18 @@ exec(open('orderflow_july_oos.py').read().split('\n')[6] + '\n' + open('orderflo
 SRC = open('orderflow_structure_layer.py').read().split("\nif __name__ == '__main__'")[0]
 SRC = SRC.replace("nq_flow_1m_ext2.csv.gz", "nq_flow_1m_ext4.csv.gz").replace("os.environ['OOS_DAYS'] = ','.join(AUG + SEP + REST)", "os.environ['OOS_DAYS'] = ','.join(JUN + JUL + AUG + SEP + REST)")
 exec(SRC)
-OUT2 = 'results/atr_band/knife_true/'; os.makedirs(OUT2, exist_ok=True)
+OUT2 = 'results/atr_band/knife_true/v2_'; os.makedirs('results/atr_band/knife_true/', exist_ok=True)
 _kn_base = knife_setups
-MODE = dict(n=0, delta=False)
+MODE = dict(n=0, delta=False, tol=0.0)
 
 
 def is_top(P, s):
     b = P['b']; t = s['i'] - 1; d = s['side']; N = MODE['n']; a = max(0, t - N + 1)
     h, l, ch, cl = b.h.values, b.l.values, b.ch.values, b.cl.values
     s3 = slice(t - 2, t + 1)
-    if d == -1: ok = h[s3].max() >= h[a:t + 1].max()                 # the 3-bar high IS the high of the area
-    else: ok = l[s3].min() <= l[a:t + 1].min()
+    tol = MODE['tol'] * s['atr']; a = 0 if N >= 9999 else a              # N >= 9999: everything to the left in the session
+    if d == -1: ok = h[s3].max() >= h[a:t + 1].max() - tol        # nothing to the LEFT higher than the knife high (equal = double top ok)
+    else: ok = l[s3].min() <= l[a:t + 1].min() + tol
     if ok and MODE['delta']:
         hi, lo = ch[a:t + 1].max(), cl[a:t + 1].min(); rg = max(hi - lo, 1e-9)
         ok = (ch[s3].max() >= hi - .25 * rg) if d == -1 else (cl[s3].min() <= lo + .25 * rg)
@@ -38,9 +39,10 @@ for P in PP.values(): add_bands(P); structure(P)
 CFG = dict(loc=False, cap=False, sexit=False, calm_night=True)
 MON = [('Jun', '2026-06'), ('Jul', '2026-07'), ('Aug', '2026-08'), ('Sep', '2026-09'), ('Oct', '2026-10'), ('Nov', '2026-11'), ('Dec', '2026-12')]
 res = []
-for name, n, dl in (('current model (old knife)', 0, False), ('knife = high/low of last 30 min', 15, False), ('knife = high/low of last 60 min', 30, False),
-                    ('knife = 60-min extreme + delta extreme', 30, True), ('knife = 2-hour extreme + delta extreme', 60, True)):
-    MODE.update(n=n, delta=dl)
+for name, n, dl, tol in (('current model (old knife)', 0, False, 0), ('left empty/equal: 60 min', 30, False, .25), ('left empty/equal: 2 hours', 60, False, .25),
+                         ('left empty/equal: whole session', 9999, False, .25), ('left empty/equal: 2 hours + delta extreme', 60, True, .25),
+                         ('left empty/equal: whole session + delta extreme', 9999, True, .25)):
+    MODE.update(n=n, delta=dl, tol=tol)
     t = run_s(); t['vix'] = t.session.map(VIX); t.to_csv(OUT2 + f'trades_{len(res)}.csv', index=False)
     x = t.assign(ent=pd.to_datetime(t.entry, utc=True)).sort_values('ent'); e = x.usd.cumsum(); k = x[x.setup == 'KNIFE']
     r = dict(model=name, trades=len(x), win=f'{(x.usd > 0).mean():.0%}', usd=round(x.usd.sum()), max_dd=round((e.cummax().clip(lower=0) - e).max()),
@@ -49,7 +51,7 @@ for name, n, dl in (('current model (old knife)', 0, False), ('knife = high/low 
     res.append(r); print(r, flush=True)
 R_ = pd.DataFrame(res); R_.to_csv(OUT2 + 'summary.csv', index=False); pd.set_option('display.width', 300); print(R_.to_string(index=False))
 # which old knives fail the new rule (60-min extreme + delta extreme)
-MODE.update(n=30, delta=True); old = pd.read_csv(OUT2 + 'trades_0.csv'); old = old[old.setup == 'KNIFE'].copy()
+MODE.update(n=60, delta=False, tol=.25); old = pd.read_csv(OUT2 + 'trades_0.csv'); old = old[old.setup == 'KNIFE'].copy()
 def chk(r):
     P = PP[r.session]; i = int(np.nonzero((P['b'].ts == pd.Timestamp(r.entry)).values)[0][0]); return is_top(P, dict(i=i, side=int(r.side)))
 old['true_knife'] = old.apply(chk, axis=1); old.to_csv(OUT2 + 'old_knives_checked.csv', index=False)
