@@ -1,0 +1,8 @@
+system,Q,trades,win_pct,usd,maxDD,ret_dd,worst_day,best_day,green_days_pct
+Order-flow model alone,-,162,54,11693,-1231,9.5,-607,2533,59
+Band + star alone,1,221,45,3610,-669,5.4,-326,712,60
+"All three, 1 position",1,361,50,14303,-1724,8.3,-660,2362,66
+Band + star alone,2,221,45,7220,-1338,5.4,-652,1424,60
+"All three, 1 position",2,361,50,18173,-1918,9.47,-858,2719,70
+Band + star alone,3,221,45,10830,-2007,5.4,-978,2136,60
+"All three, 1 position",3,361,50,22043,-2545,8.66,-1100,3076,67
