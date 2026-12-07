@@ -1,0 +1,16 @@
+,NY,POST,ASIA,LONDON,PRE
+swings,89.0,,186.0,143.0,32.0
+swings / hour,0.18,,0.31,0.32,0.28
+size pts (median),213.0,,82.0,98.0,131.0
+size ATR (median),6.5,,6.0,7.1,9.9
+minutes (median),103.0,,144.0,117.0,68.0
+speed ATR/hour,4.7,,2.9,3.9,9.6
+efficiency 1m,0.24,,0.2,0.21,0.26
+efficiency 5m,0.4,,0.39,0.38,0.37
+EMA20 touched 1m,30%,,26%,26%,32%
+EMA20 touched 5m,29%,,26%,31%,38%
+closes wrong side 1m,27%,,28%,31%,30%
+closes wrong side 5m,20%,,23%,29%,40%
+give-back (median),94%,,102%,120%,131%
+fully erased (>100%),33%,,48%,56%,62%
+clean swings (eff >= .5),18%,,8%,6%,12%
