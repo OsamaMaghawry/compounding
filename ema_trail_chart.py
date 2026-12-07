@@ -1,6 +1,7 @@
 """Same entries (3/9 EMAs, hit hard 3 ATR, 2x range + 1.5x volume, 2 losses/day, hold to 16:58) - trailing stop compared."""
 import pandas as pd, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
+plt.rcParams['text.parse_math'] = False
 import ema_runner as M
 M.END = 1018; B = M.bars(2)
 fig, ax = plt.subplots(figsize=(7.2, 7.5), dpi=200)
