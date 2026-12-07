@@ -22,11 +22,12 @@ def bands(K):
     return B.c.shift() - K * B.ap, B.c.shift() + K * B.ap
 
 
-def run(K, mode, stop_atr, tgt_atr, hours=(570, 960)):
+def run(K, mode, stop_atr, tgt_atr, hours=(570, 960), allow=None):
     lb, _ = bands(K); out, busy = [], 0
     for i in range(1, len(B) - 1):
         r = B.iloc[i]
         if r.brk or np.isnan(r.ap) or r.b5 < busy or r.ses < '2026-07-01': continue
+        if allow is not None and not allow[i]: continue
         if mode == 'touch':
             if not (hours[0] <= r.hm < hours[1]) or r.l > lb[i]: continue
             e = min(r.o, lb[i]); atr = r.ap; t0 = r.b5; stp = e - stop_atr * atr
