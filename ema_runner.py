@@ -14,7 +14,8 @@ DRAWDOWN CONTROL
   day limit : stop trading for the day after 2 losing trades"""
 import itertools, os, numpy as np, pandas as pd
 from ema_trend_model import bars, ema, TEST
-OUT = 'results/atr_band/ema_runner/'; os.makedirs(OUT, exist_ok=True)
+OUT = 'results/atr_band/ema_runner/'
+END = 958; os.makedirs(OUT, exist_ok=True)
 
 
 def run(B, fast, slow, loc, pb, act, ex, cap, daylim):
@@ -56,12 +57,15 @@ def run(B, fast, slow, loc, pb, act, ex, cap, daylim):
                     if mode == 'split': stop = e if (stop - e) * d < 0 else stop
                     if not legs: break
                 ext = max(ext, h[v]) if d == 1 else min(ext, l[v])
-                if rule == 'ch3':
-                    ns = ext - d * 3 * w[v]
+                if rule.startswith('ch') or rule == 'tight':
+                    if rule == 'tight':                      # tightens as the trend matures (profit in R)
+                        gain = (ext - e) * d / risk; m_ = 1.5 if gain < 2 else 1.0 if gain < 4 else .6
+                    else: m_ = float(rule[2:])
+                    ns = ext - d * m_ * w[v]
                     if (ns - stop) * d > 0: stop = ns
-                end = hm[v] >= 958 or v == n - 1
+                end = hm[v] >= END or v == n - 1
                 trend_over = {'cross': (pf[v] - ps[v]) * d < 0, 'both': (pf[v] - ps[v]) * d < 0 and (df[v] - ds[v]) * d < 0,
-                              'slow': (c[v] - ps[v]) * d < 0, 'ch3': False, '': False}[rule]
+                              'slow': (c[v] - ps[v]) * d < 0}.get(rule, False)
                 if 'R' in legs and (trend_over or end) and v + 1 < n and not end:
                     got += legs.pop('R') * (o[v + 1] - e) * d; why.append('trend over'); v += 1
                     if not legs: break
@@ -81,7 +85,7 @@ def stats(t):
     if not len(t): return dict(trades=0)
     t = t.sort_values('entry'); e = t.usd.cumsum(); mo = t.day.str[:7]; dd = (e.cummax().clip(lower=0) - e).max()
     r = dict(trades=len(t), win=f'{(t.R > 0).mean():.0%}', usd=round(t.usd.sum()), max_dd=round(dd), ret_dd=round(t.usd.sum() / max(dd, 1), 2),
-             avg_win_R=round(t.R[t.R > 0].mean(), 2), best_R=round(t.R.max(), 1), months_up=f'{int((t.groupby(mo).usd.sum() > 0).sum())}/7')
+             avg_win_R=round(t.R[t.R > 0].mean(), 2), without_top3=round(t.usd.sum() - t.nlargest(3, 'usd').usd.sum()), best_R=round(t.R.max(), 1), months_up=f'{int((t.groupby(mo).usd.sum() > 0).sum())}/7')
     for m in ('06', '07', '08', '09', '10', '11', '12'): r[m] = round(t.usd[mo == f'2026-{m}'].sum())
     return r
 
