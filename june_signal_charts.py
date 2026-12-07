@@ -18,6 +18,9 @@ PICK = [('W', '2026-06-08 11:54'), ('W', '2026-06-24 16:22'), ('W', '2026-06-24 
         ('L', '2026-06-18 16:12'), ('L', '2026-06-29 12:14'), ('L', '2026-06-10 09:00')]
 INK, MUTE, GRID, UP, DN, BUY, SELL, VW, BAND = '#1a1a1a', '#6b6b6b', '#e6e6e6', '#1d7a3a', '#c8371e', '#00a888', '#e24d8b', '#257de0', '#7aa7e6'
 OUTD = 'results/atr_band/june/'
+PHONE = os.environ.get('PHONE') == '1'
+FIG, DPI = ((7.2, 12.5), 200) if PHONE else ((13, 10.2), 150)
+if PHONE: plt.rcParams['font.size'] = 9
 NICE = {'vwap': 'VWAP', 'ma': 'MA cluster', 'ma200': '200 MA', 'pvah': "yesterday's value-area high", 'pval': "yesterday's value-area low",
         'ppoc': "yesterday's POC", 'dpoc': "today's POC", 'dvah': "today's value-area high", 'dval': "today's value-area low",
         'pclose': "yesterday's close", 'onh': 'overnight high', 'onl': 'overnight low', 'onpoc': 'overnight POC', 'r100up': 'round 100',
@@ -44,7 +47,9 @@ def candles(a, x, o, h, l, c, up=UP, dn=DN, w=.66):
 
 
 def box(a, xy, txt, at, n, col=INK):
-    a.annotate(f'{n}  {txt}', xy, xytext=at, textcoords='axes fraction', ha='left', va='center', fontsize=8.6, color=col, fontweight='bold',
+    if PHONE:
+        import textwrap; txt = '\n'.join(textwrap.fill(z, 36) for z in txt.split('\n')); at = (.01, at[1]) if at[0] == .30 else (.40, .78 if at[1] > .5 else .22) if at[0] >= .6 else at
+    a.annotate(f'{n}  {txt}', xy, xytext=at, textcoords='axes fraction', ha='left', va='center', fontsize=7.3 if PHONE else 8.6, color=col, fontweight='bold',
                bbox=dict(boxstyle='round,pad=.35', fc='white', ec=col, lw=.9), arrowprops=dict(arrowstyle='->', lw=1.1, color=col), zorder=9)
 
 
@@ -55,7 +60,7 @@ def chart(row, tag, num):
     ix = int(np.searchsorted(b.ts.values, pd.Timestamp(row.exit).to_datetime64(), side='right')) - 1
     ix = max(ix, i)
     lo_i, hi_i = max(1, u - 32), min(len(b) - 1, ix + 22); x = np.arange(lo_i, hi_i + 1); sl = slice(lo_i, hi_i + 1)
-    fig, (ax, ax2) = plt.subplots(2, 1, figsize=(13, 10.2), dpi=150, sharex=True, gridspec_kw=dict(height_ratios=[2.3, 1.25], hspace=.05))
+    fig, (ax, ax2) = plt.subplots(2, 1, figsize=FIG, dpi=DPI, sharex=True, gridspec_kw=dict(height_ratios=[2.3, 1.25], hspace=.05))
     # --- price: VWAP + bands (as known at each bar, the model's lines) ---
     for k_, lab in ((2, '±2 SD'), (1, '±1 SD')):
         for sg in (1, -1):
@@ -144,16 +149,18 @@ def chart(row, tag, num):
         a.spines['bottom'].set_color('#bdbdbd'); a.tick_params(colors=MUTE, length=0)
         a.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f'{v:,.0f}'))
     tk = [j for j in x if b.ts[j].minute % 20 == 0]; ax2.set_xticks(tk); ax2.set_xticklabels([f'{b.ts[j]:%H:%M}' for j in tk])
-    ax2.set_xlim(lo_i - 1, hi_i + 9)
+    ax2.set_xlim(lo_i - 1, hi_i + (14 if PHONE else 9))
     vis = np.r_[l[sl], h[sl], row.stop, row.tgt, A[sl]]; vis = vis[np.isfinite(vis)]; y0, y1 = vis.min(), vis.max(); pad = (y1 - y0) * .05
     ax.set_ylim(y0 - pad, y1 + pad)
     res = f'{"+" if row.usd > 0 else "−"}${abs(row.usd):,.0f}'
     ax.set_title(f'{"WIN" if row.usd > 0 else "LOSS"} {res}  ·  {row.setup} {"long" if d == 1 else "short"}  ·  {pd.Timestamp(row.entry):%a %b %-d, %H:%M} ET',
-                 loc='left', color=INK, fontsize=14, fontweight='bold', pad=34)
-    ax.legend(loc='lower left', bbox_to_anchor=(0, 1.0), ncol=4, frameon=False, fontsize=8, labelcolor=INK, handletextpad=.3, columnspacing=1, markerscale=.6)
-    fig.text(.06, .012, '\n'.join(['THE SIGNAL'] + lines), fontsize=9.2, family='monospace', va='bottom', color=INK)
-    fig.subplots_adjust(left=.07, right=.9, top=.9, bottom=.04 + .0175 * (len(lines) + 1))
-    p = f'{OUTD}signal_{num}_{tag}_{pd.Timestamp(row.entry):%m%d_%H%M}.png'; fig.savefig(p, facecolor='white'); plt.close(fig); return p
+                 loc='left', color=INK, fontsize=12.5 if PHONE else 14, fontweight='bold', pad=62 if PHONE else 34)
+    ax.legend(loc='lower left', bbox_to_anchor=(0, 1.0), ncol=2 if PHONE else 4, frameon=False, fontsize=7.5 if PHONE else 8, labelcolor=INK, handletextpad=.3, columnspacing=1, markerscale=.6)
+    import textwrap
+    lines = sum((textwrap.wrap(z, 58, subsequent_indent='   ') for z in lines), []) if PHONE else lines
+    fig.text(.03 if PHONE else .06, .012, '\n'.join(['THE SIGNAL'] + lines), fontsize=8.4 if PHONE else 9.2, family='monospace', va='bottom', color=INK)
+    fig.subplots_adjust(left=.13, right=.83, top=.85, bottom=.03 + .0118 * (len(lines) + 1)) if PHONE else fig.subplots_adjust(left=.07, right=.9, top=.9, bottom=.04 + .0175 * (len(lines) + 1))
+    p = f'{OUTD}{"phone_" if PHONE else ""}signal_{num}_{tag}_{pd.Timestamp(row.entry):%m%d_%H%M}.png'; fig.savefig(p, facecolor='white'); plt.close(fig); return p
 
 
 need = sorted({T[T.k == key].iloc[0].session for _, key in PICK})
