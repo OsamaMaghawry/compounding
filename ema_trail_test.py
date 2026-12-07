@@ -1,11 +1,11 @@
 """Tighter trailing stops for the EMA-trend runner (user, Dec 7: 3 ATR is too wide; 1.5 ATR at most, and the trail should get
-closer as the trend matures).  Trails: 1.0 / 1.5 ATR fixed, and 'tight' = 1.5 ATR until +2R, 1.0 ATR until +4R, 0.6 ATR after.
+closer as the trend matures).  Trails: 0.5 / 1.0 / 1.5 ATR fixed, and 'tight' = 1.5 ATR until +2R, 1.0 ATR until +4R, 0.6 ATR after.
 Full runner and split (half at 2R).  Also: hold the runner to 16:58 instead of 15:58.  Stop cap 1.5 ATR."""
 import itertools, pandas as pd
 import ema_runner as M
 B = M.bars(2); res = []
 for (fast, slow), loc, pb, act, ex, dl, end in itertools.product(((3, 9), (5, 20)), ('above', 'deep3', 'above|deep3'), ('fast', 'slow'), ('r2', 'r2+v'),
-                                                                 ('run:ch1.0', 'run:ch1.5', 'run:tight', 'split:ch1.0', 'split:ch1.5', 'split:tight', 'run:ch3', 'run:both'),
+                                                                 ('run:ch0.5', 'run:ch1.0', 'run:ch1.5', 'run:tight', 'split:ch0.5', 'split:ch1.0', 'split:ch1.5', 'split:tight', 'run:ch3', 'run:both'),
                                                                  (False, True), (958, 1018)):
     M.END = end
     t = M.run(B, fast, slow, loc, pb, act, ex, 1.5, dl)
