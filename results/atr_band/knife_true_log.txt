@@ -1,0 +1,12 @@
+{'model': 'current model (old knife)', 'trades': 232, 'win': '50%', 'usd': 9092, 'max_dd': 4495, 'knife_n': 39, 'knife_usd': 1258, 'knife_win': '38%', 'Jun': -2465, 'Jul': -75, 'Aug': -421, 'Sep': 572, 'Oct': 1880, 'Nov': 6984, 'Dec': 2617}
+{'model': 'knife = high/low of last 30 min', 'trades': 197, 'win': '51%', 'usd': 5241, 'max_dd': 4476, 'knife_n': 14, 'knife_usd': -1475, 'knife_win': '36%', 'Jun': -1635, 'Jul': -429, 'Aug': -1541, 'Sep': 556, 'Oct': 2843, 'Nov': 4689, 'Dec': 758}
+{'model': 'knife = high/low of last 60 min', 'trades': 193, 'win': '50%', 'usd': 4373, 'max_dd': 4476, 'knife_n': 12, 'knife_usd': -1580, 'knife_win': '33%', 'Jun': -1635, 'Jul': -429, 'Aug': -1541, 'Sep': 556, 'Oct': 2124, 'Nov': 4541, 'Dec': 758}
+{'model': 'knife = 60-min extreme + delta extreme', 'trades': 188, 'win': '51%', 'usd': 5033, 'max_dd': 4232, 'knife_n': 9, 'knife_usd': -1117, 'knife_win': '33%', 'Jun': -1635, 'Jul': -429, 'Aug': -1297, 'Sep': 556, 'Oct': 2124, 'Nov': 4957, 'Dec': 758}
+{'model': 'knife = 2-hour extreme + delta extreme', 'trades': 186, 'win': '51%', 'usd': 5057, 'max_dd': 4208, 'knife_n': 8, 'knife_usd': -972, 'knife_win': '38%', 'Jun': -1610, 'Jul': -429, 'Aug': -1297, 'Sep': 556, 'Oct': 2124, 'Nov': 4957, 'Dec': 758}
+                                 model  trades win  usd  max_dd  knife_n  knife_usd knife_win   Jun  Jul   Aug  Sep  Oct  Nov  Dec
+             current model (old knife)     232 50% 9092    4495       39       1258       38% -2465  -75  -421  572 1880 6984 2617
+       knife = high/low of last 30 min     197 51% 5241    4476       14      -1475       36% -1635 -429 -1541  556 2843 4689  758
+       knife = high/low of last 60 min     193 50% 4373    4476       12      -1580       33% -1635 -429 -1541  556 2124 4541  758
+knife = 60-min extreme + delta extreme     188 51% 5033    4232        9      -1117       33% -1635 -429 -1297  556 2124 4957  758
+knife = 2-hour extreme + delta extreme     186 51% 5057    4208        8       -972       38% -1610 -429 -1297  556 2124 4957  758
+old knives 39 pass 9 usd pass -1117 usd fail 2375

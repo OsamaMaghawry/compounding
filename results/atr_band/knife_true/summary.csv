@@ -1,0 +1,6 @@
+model,trades,win,usd,max_dd,knife_n,knife_usd,knife_win,Jun,Jul,Aug,Sep,Oct,Nov,Dec
+current model (old knife),232,50%,9092,4495,39,1258,38%,-2465,-75,-421,572,1880,6984,2617
+knife = high/low of last 30 min,197,51%,5241,4476,14,-1475,36%,-1635,-429,-1541,556,2843,4689,758
+knife = high/low of last 60 min,193,50%,4373,4476,12,-1580,33%,-1635,-429,-1541,556,2124,4541,758
+knife = 60-min extreme + delta extreme,188,51%,5033,4232,9,-1117,33%,-1635,-429,-1297,556,2124,4957,758
+knife = 2-hour extreme + delta extreme,186,51%,5057,4208,8,-972,38%,-1610,-429,-1297,556,2124,4957,758
