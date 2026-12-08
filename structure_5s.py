@@ -31,12 +31,17 @@ def zigzag(hi, lo, thr):
     """Alternating swings [(index, price, +1 high / -1 low)], confirmed after a reversal of thr (number or per-bar array)."""
     thr = np.broadcast_to(np.asarray(thr, float), (len(hi),)); S = []; d = 0; ei, ex = 0, hi[0]; li, lx = 0, lo[0]
     for i in range(1, len(hi)):
-        if d >= 0:
+        # a swing is confirmed only by LATER candles (never by the same 5-second candle that made the high/low)
+        if d == 1:
             if hi[i] > ex: ei, ex = i, hi[i]
-            if d == 1 and ex - lo[i] >= thr[i]: S.append((ei, ex, 1)); d = -1; li, lx = i, lo[i]; continue
-        if d <= 0:
+            elif ex - lo[i] >= thr[i]: S.append((ei, ex, 1)); d = -1; li, lx = i, lo[i]
+            continue
+        if d == -1:
             if lo[i] < lx: li, lx = i, lo[i]
-            if d == -1 and hi[i] - lx >= thr[i]: S.append((li, lx, -1)); d = 1; ei, ex = i, hi[i]; continue
+            elif hi[i] - lx >= thr[i]: S.append((li, lx, -1)); d = 1; ei, ex = i, hi[i]
+            continue
+        if hi[i] > ex: ei, ex = i, hi[i]
+        if lo[i] < lx: li, lx = i, lo[i]
         if d == 0:
             if ex - lo[i] >= thr[i]: S.append((ei, ex, 1)); d = -1; li, lx = i, lo[i]
             elif hi[i] - lx >= thr[i]: S.append((li, lx, -1)); d = 1; ei, ex = i, hi[i]
@@ -146,3 +151,63 @@ if __name__ == '__main__':
                 if 1: rows.append(dict(day=day, window=s, what='delta', time=f'{W.ts.iloc[i]:%H:%M:%S}', level=p, label=lab))
             print(fn)
     pd.DataFrame(rows).to_csv(OUT + 'swings.csv', index=False)
+
+
+def chart_all(D, Z, t0, t1, title, fn):
+    """Zoomed chart: EVERY swing high and low (H, L alternating), each labeled HH/LH or HL/LL against the previous one.
+    Swings are found once on the whole day (D, Z), so a swing never changes between charts."""
+    m = ((D.ts >= t0) & (D.ts < t1)).values; idx = np.nonzero(m)[0]; a0, a1 = idx[0], idx[-1]
+    W = D.iloc[a0:a1 + 1].reset_index(drop=True); x = np.arange(len(W)); o, h, l, c = W.o.values, W.h.values, W.l.values, W.c.values
+    cvd_all = D.cvd.values; L = label(Z, None) ; Ld = {q: v for (_, v, _, _, q) in label(Z, None, cvd_all)}
+    S = [(i - a0, p, k, lab, q) for (i, p, k, lab, q) in L if a0 <= i <= a1]
+    above = (W.c > W.vwap).values
+    fig, (a, b) = plt.subplots(2, 1, figsize=(7.2, 12.5), dpi=200, sharex=True, gridspec_kw=dict(height_ratios=[3, 1.25], hspace=.04))
+    up = c >= o
+    a.vlines(x, l, h, color=np.where(up, UP, DN), lw=.9, zorder=3)
+    a.bar(x, np.maximum(abs(c - o), .25), bottom=np.minimum(o, c), width=.7, color=np.where(up, UP, DN), zorder=4)
+    a.plot(x, W.vwap, color=VW, lw=2.2, zorder=5, label='VWAP (from 18:00 ET)')
+    b.plot(x, W.cvd, color=PUR, lw=1.3, zorder=4)
+    def col(lab): return UP if lab in ('HH', 'HL') else DN
+    # zigzag through all swings in view (plus the one before / after so the line reaches the edges)
+    xs = [s[0] for s in S]; ys = [s[1] for s in S]; a.plot(xs, ys, color='#555', lw=1, zorder=6)
+    ds = [Ld.get(s[4], np.nan) for s in S]; dx = [s[0] for s in S]
+    dxx = [s[0] for s in S]; dyy = [cvd_all[s[0] + a0] for s in S]; b.plot(dxx, dyy, color='#555', lw=1, zorder=6)
+    for (i, p, k, lab, q) in S:
+        a.scatter([i], [p], s=34, color=col(lab), zorder=8, edgecolor='white', lw=.7)
+        a.annotate(f"{'H' if k == 1 else 'L'}\n{lab}" if k == 1 else f"{lab}\n{'L'}", (i, p), xytext=(0, 8 if k == 1 else -9), textcoords='offset points',
+                   ha='center', va='bottom' if k == 1 else 'top', fontsize=7.5, fontweight='bold', color=col(lab), zorder=9, linespacing=.9)
+        dv = cvd_all[i + a0]; prev = [cvd_all[s2[0]] for s2 in Z if s2[2] == k and s2[0] < i + a0]
+        dlab = None if not prev else (('HH' if dv > prev[-1] else 'LH') if k == 1 else ('HL' if dv > prev[-1] else 'LL'))
+        if dlab:
+            b.scatter([i], [dv], s=26, color=col(dlab), zorder=8, edgecolor='white', lw=.6)
+            b.annotate(dlab, (i, dv), xytext=(0, 6 if k == 1 else -7), textcoords='offset points', ha='center', va='bottom' if k == 1 else 'top',
+                       fontsize=7, fontweight='bold', color=col(dlab), zorder=9)
+    for ax_ in (a, b):
+        ax_.fill_between(x, 0, 1, where=above, transform=ax_.get_xaxis_transform(), color=UP, alpha=.045, lw=0)
+        ax_.fill_between(x, 0, 1, where=~above, transform=ax_.get_xaxis_transform(), color=DN, alpha=.045, lw=0)
+        ax_.grid(axis='y', color=GRID, lw=.7); ax_.set_axisbelow(True); ax_.tick_params(colors=MUTE, length=0, labelsize=8)
+        for s in ('top', 'right', 'left'): ax_.spines[s].set_visible(False)
+    a.set_title(title, loc='left', fontsize=12, fontweight='bold', color=INK, pad=12); a.legend(loc='upper left', fontsize=8, frameon=False)
+    b.set_ylabel('cumulative delta', color=MUTE, fontsize=8)
+    tk = [j for j in x if W.ts[j].second == 0]; b.set_xticks(tk); b.set_xticklabels([f'{W.ts[j]:%H:%M}' if W.ts[j].minute % 2 == 0 else '' for j in tk])
+    b.set_xlim(-2, len(W) + 2)
+    note = ('5-second candles. EVERY swing high (H) and swing low (L) is marked, joined by the dark line. Each high is labeled against the high\n'
+            'before it (HH higher / LH lower), each low against the low before it (HL higher / LL lower). Green = HH/HL, red = LH/LL.\n'
+            'Delta (bottom) is read at the same swing candles and labeled the same way. Shading: green above VWAP, red below.\n'
+            'Swing = price turns 0.6 x the 1-minute ATR from the high/low. Swings are found once on the whole day, so they never move.')
+    fig.text(.03, .012, note, fontsize=7.2, color=INK, va='bottom')
+    fig.subplots_adjust(left=.13, right=.97, top=.95, bottom=.075); fig.savefig(OUT + fn, facecolor='white'); plt.close(fig)
+    return [(f'{W.ts[i]:%H:%M:%S}', 'high' if k == 1 else 'low', p, lab) for (i, p, k, lab, q) in S]
+
+
+def run_all(windows, kp=.6):
+    B = pd.read_csv(OUT + 'nq_5s_2026-06-01_02.csv.gz'); B['ts'] = pd.to_datetime(B.ts, utc=True).dt.tz_convert('America/New_York')
+    B['gday'] = (B.ts + pd.Timedelta(hours=6)).dt.date.astype(str); rows = []
+    for day, ws in windows.items():
+        D = B[B.gday == day].reset_index(drop=True); thr = np.maximum(6, kp * D.atr1m.fillna(D.atr1m.median()).values)
+        Z = zigzag(D.h.values, D.l.values, thr)
+        for s, e in ws:
+            fn = f'zoom_{day}_{s.replace(":", "")}.png'
+            for r in chart_all(D, Z, f'{day} {s}', f'{day} {e}', f'NQ 5-second · {pd.Timestamp(day):%a %b %-d} · {s}–{e} ET', fn): rows.append((day, *r))
+            print(fn)
+    pd.DataFrame(rows, columns=['day', 'time', 'swing', 'price', 'label']).to_csv(OUT + 'zoom_swings.csv', index=False)
