@@ -16,6 +16,19 @@ import fair_price as FP
 from fair_price_challenge import stats
 OUT = 'results/fair_price/structure/'; os.makedirs(OUT, exist_ok=True)
 o, h, l, c, dl, atr, ts, TPV, V = FP.o, FP.h, FP.l, FP.c, FP.dl, FP.atr, FP.ts, FP.TPV, FP.V
+BAR = int(os.environ.get('BAR', 1)); HOUR = 60 // BAR                       # bar size in minutes (1 or 2)
+if BAR > 1:                                                                  # rebuild every array on BAR-minute candles
+    g = (FP.F.time // (60 * BAR)).values
+    G = pd.DataFrame(dict(g=g, o=o, h=h, l=l, c=c, dl=dl, atr=atr, tpv=TPV, v=V, ts=ts)).groupby('g', sort=True).agg(
+        o=('o', 'first'), h=('h', 'max'), l=('l', 'min'), c=('c', 'last'), dl=('dl', 'sum'), atr=('atr', 'first'), tpv=('tpv', 'sum'), v=('v', 'sum'), ts=('ts', 'first'))
+    MAP = {k: j for j, k in enumerate(G.index)}; ONE2BAR = np.array([MAP[k] for k in g])
+    o, h, l, c, dl, atr, TPV, V = (G[k].values for k in ('o', 'h', 'l', 'c', 'dl', 'atr', 'tpv', 'v')); ts = G.ts.reset_index(drop=True)
+OUT = OUT if BAR == 1 else OUT.rstrip('/') + f'_{BAR}m/'; os.makedirs(OUT, exist_ok=True)
+
+
+def windows():
+    W = [w for w in FP.windows() if w[0] != 'NEWS_SURPRISE']
+    return W if BAR == 1 else [(nm, int(ONE2BAR[i]), L // BAR) for nm, i, L in W]
 
 
 def last_lower_pivot(s, a, b, n, top, ref):
@@ -34,8 +47,8 @@ def run(W, fair, K, n, cdm, stop_m, rr=1.5):
     for name, i0, L in W:
         a = atr[i0]
         if not np.isfinite(a): continue
-        fp = o[i0] if fair == 'open' else TPV[max(0, i0 - 60):i0].sum() / max(V[i0 - 60:i0].sum(), 1)
-        end, tend = min(i0 + L, len(o) - 1), min(i0 + L + 60, len(o) - 1)
+        fp = o[i0] if fair == 'open' else TPV[max(0, i0 - HOUR):i0].sum() / max(V[i0 - HOUR:i0].sum(), 1)
+        end, tend = min(i0 + L, len(o) - 1), min(i0 + L + HOUR, len(o) - 1)
         cd = np.cumsum(dl[i0:tend + 1]); sig = None
         for u in range(i0 + 2, end):
             for d in (-1, 1):                                                  # d = trade side, -1 = short a push up
@@ -75,11 +88,11 @@ def run(W, fair, K, n, cdm, stop_m, rr=1.5):
 
 if __name__ == '__main__':
     tag = os.environ['TAG']; months = ('06', '07', '08', '09', '10') if tag == 'tune' else ('11', '12')
-    W = [w for w in FP.windows() if w[0] != 'NEWS_SURPRISE']; res = []
+    W = windows(); res = []
     for fair, K, n, cdm, sm in itertools.product(('open', 'pre60'), (1.5, 2.0), (2, 3, 5), ('struct', 'below_ext', 'none'), ('lh', 'ext')):
         t = run(W, fair, K, n, cdm, sm)
         for s in ('TOKYO', 'LONDON', 'NY', 'NEWS_INLINE', 'ALL'):
-            z = t if s == 'ALL' else t[t.session == s]
+            z = t if (s == 'ALL' or not len(t)) else t[t.session == s]
             r = dict(session=s, fair=fair, K=K, pivot_n=n, delta=cdm, stop=sm); r.update(stats(z, months) if len(z) else dict(trades=0)); res.append(r)
     R = pd.DataFrame(res).drop(columns=['TOKYO', 'LONDON', 'NY', 'NEWS_INLINE'], errors='ignore'); R.to_csv(OUT + f'grid_{tag}.csv', index=False)
     print(R.groupby(['session', 'delta']).agg(pos=('usd', lambda x: (x > 0).mean()), usd=('usd', 'median'), win=('win', 'median'), trades=('trades', 'median')).round(2))
