@@ -4,15 +4,18 @@ import os, json, numpy as np, pandas as pd, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 plt.rcParams['text.parse_math'] = False
 import structure_levels as SL, structure_comp as S
+import sys
+SUF = sys.argv[1] if len(sys.argv) > 1 else 'medium'          # e.g. large_late = major trend, agreed item 10 entry
+MAJ = SUF.startswith('large')
 day = '2026-06-01'; D = S.all_days()[day]; YOU = '#c2185b'; BLU = '#1f6fd1'
-L = pd.read_csv('results/structure_5s/one/trades_2026-06-01_medium.csv')
+L = pd.read_csv('results/structure_5s/one/trades_2026-06-01_' + SUF + '.csv')
 for c_ in ('entry', 'exit'): L[c_] = pd.to_datetime(L[c_], utc=True).dt.tz_convert('America/New_York')
 T = L.groupby('entry').agg(side=('side', 'first'), entry_px=('entry_px', 'first'), stop=('stop', 'first'), risk=('risk_pts', 'first'), q=('contracts', 'first'),
                            usd=('usd', 'sum'), how=('why', lambda s: '/'.join(s))).reset_index(); T['n'] = np.arange(1, len(T) + 1)
 H = pd.read_csv('results/structure_5s/hand/hand_vs_structure.csv'); H = H[H.session == 'RTH']
 H['t'] = pd.to_datetime('2026-' + H.entry, format='%Y-%m-%d %H:%M').dt.tz_localize('America/New_York') - pd.Timedelta(seconds=1)  # fill at that 1-min candle close
 h, l, cv = D.h.values, D.l.values, D.cvd.values; LP = SL.levels(h, l, (D.c < D.o).values); LD = SL.levels(cv, cv)
-OUT = 'results/structure_5s/one/mark_2026-06-01/'; os.makedirs(OUT, exist_ok=True)
+OUT = 'results/structure_5s/one/mark_2026-06-01' + ('' if SUF == 'medium' else '_' + SUF) + '/'; os.makedirs(OUT, exist_ok=True)
 money = lambda v: f'{"+" if v > 0 else "-"}${abs(v):,.0f}'; paths = []
 for k in range(13):
     t0 = pd.Timestamp(f'{day} 09:30', tz='America/New_York') + pd.Timedelta(minutes=30 * k); t1 = t0 + pd.Timedelta(minutes=30)
@@ -23,7 +26,17 @@ for k in range(13):
     up = W.c >= W.o
     a.vlines(x, W.l, W.h, color=np.where(up, SL.UP, SL.DN), lw=.5, zorder=3); a.bar(x, np.maximum(abs(W.c - W.o), .25), bottom=np.minimum(W.o, W.c), width=.7, color=np.where(up, SL.UP, SL.DN), zorder=4)
     a.plot(x, W.vwap, color=SL.VW, lw=2, zorder=4); b.plot(x, W.cvd, color=SL.PUR, lw=1.1, zorder=4)
-    SL.draw(a, LP, h, l, a0, a1, False); SL.draw(b, LD, cv, cv, a0, a1, False)
+    if not MAJ: SL.draw(a, LP, h, l, a0, a1, False); SL.draw(b, LD, cv, cv, a0, a1, False)
+    else:                                                     # major trend only: its own points, bold, labelled
+        col = lambda lab: SL.UP if lab in ('HH', 'HL') else SL.DN if lab else SL.MUTE
+        for ax_, LV, hi, lo in ((a, LP, h, l), (b, LD, cv, cv)):
+            P, lab = LV[2]; V = [(i, hi[i] if kk == 1 else lo[i], kk) for i, kk in P if a0 - 2000 <= i <= a1 + 2000]
+            ax_.plot([v[0] - a0 for v in V], [v[1] for v in V], color=SL.INK, lw=2, zorder=6)
+            for i, y, kk in V:
+                if a0 <= i <= a1:
+                    ax_.scatter([i - a0], [y], s=80, facecolor='white', edgecolor=col(lab[(i, kk)]), lw=2, zorder=10)
+                    ax_.annotate(f"{lab[(i, kk)] or ''} {y:,.2f}" if ax_ is a else (lab[(i, kk)] or ''), (i - a0, y), xytext=(0, 6 if kk == 1 else -7), textcoords='offset points', ha='center',
+                                 va='bottom' if kk == 1 else 'top', fontsize=7.5, fontweight='bold', color=col(lab[(i, kk)]), zorder=11, bbox=dict(boxstyle='round,pad=.1', fc='white', ec='none', alpha=.8))
     ys = [W.l.min(), W.h.max()]
     for r in tr.itertuples():
         d = 1 if r.side == 'long' else -1; ie = X(r.entry); legs = L[L.entry == r.entry]; ix = min(X(legs.exit.max()), len(W) - 1)
@@ -46,7 +59,7 @@ for k in range(13):
         for s_ in ('top', 'right', 'left'): ax_.spines[s_].set_visible(False)
     b.set_ylabel('cumulative delta', color=SL.MUTE, fontsize=8); b.set_xlim(-2, len(W) + 2)
     tk = [j for j in x if W.ts[j].second == 0 and W.ts[j].minute % 2 == 0]; b.set_xticks(tk); b.set_xticklabels([f'{W.ts[j]:%H:%M}' for j in tk])
-    a.set_title(f'Jun 1  {t0:%H:%M}-{t1:%H:%M}  ·  test: {len(tr)} trades {money(tr.usd.sum()) if len(tr) else ""}  ·  you: {len(hy)}', loc='left', fontsize=12, fontweight='bold', color=SL.INK, pad=10)
+    a.set_title(('MAJOR TREND · ' if MAJ else '') + f'Jun 1  {t0:%H:%M}-{t1:%H:%M}  ·  test: {len(tr)} trades {money(tr.usd.sum()) if len(tr) else ""}  ·  you: {len(hy)}', loc='left', fontsize=12, fontweight='bold', color=SL.INK, pad=10)
     lines = ['#   time      side   stop pts  exits                  result'] + [f'{r.n:<3} {r.entry:%H:%M:%S}  {r.side:<5}  {r.risk:>7.2f}  {r.how:<22} {money(r.usd):>6}' for r in tr.itertuples()]
     lines += [f'YOU {r.t:%H:%M:%S}  {r.side:<5}  entry {r.entry_px:,.2f}  exit {r.exit} {r.exit_px:,.2f}  {money(r.usd)}' for r in hy.itertuples()]
     if not len(tr) and not len(hy): lines.append('no trades in this window')
