@@ -1,0 +1,90 @@
+"""Bollinger mean reversion: SAME entries as bollinger_test.py (close beyond a band, next candle of the reversing colour,
+enter next open), DIFFERENT EXITS. All exit rules listed below were fixed before running. 1 MNQ per trade unless the exit
+splits into 2 contracts (then 2 MNQ, results are the total). Stop and target in the same candle -> stop counted.
+Exits:
+  A  stop 2 ATR, target 2 ATR            (the original, for reference)
+  B  stop 1 ATR, target 1 ATR
+  C  stop 1 ATR, target 2 ATR
+  D  stop 1.5 ATR, target 1.5 ATR
+  E  stop 2 ATR, target 1 ATR
+  F  stop 2 ATR, target 3 ATR
+  G  stop 2 ATR, target = OPPOSITE band (buy -> upper band)
+  H  stop 2 ATR, exit on the first CLOSE beyond the middle band (not a touch)
+  I  stop beyond the setup's extreme (lowest low since the band close, 1 tick), target 1R
+  J  stop beyond the setup's extreme, target 2R
+  K  stop 2 ATR, then trail the stop 1 ATR behind the best close
+  L  stop 2 ATR, time exit after 10 candles
+  M  2 contracts, stop 2 ATR: contract 1 at the middle band, contract 2 at the opposite band (stop to entry after contract 1)"""
+import os, numpy as np, pandas as pd, bollinger_test as BT, structure_classic as C
+FEE, TICK = 1.5, .25; OUT = 'results/bollinger/'
+EXITS = 'ABCDEFGHIJKLM'
+
+
+def run(R, flt, X):
+    o, h, l, c = R.o.values, R.h.values, R.l.values, R.c.values; n = len(R); ts = R.index
+    mid = R.groupby('seg').c.transform(lambda v: v.rolling(20).mean()).values; sd = R.groupby('seg').c.transform(lambda v: v.rolling(20).std()).values
+    lo, up = mid - 2 * sd, mid + 2 * sd
+    pc = np.r_[np.nan, c[:-1]]; tr = np.nanmax(np.c_[h - l, abs(h - pc), abs(l - pc)], axis=1); atr = pd.Series(tr).rolling(14).mean().values
+    mins = (ts.hour * 60 + ts.minute).values; day = ts.date
+    T = []; arm = 0; i = 20; ext = None
+    while i < n - 1:
+        if mins[i] < 9 * 60 + 30 or mins[i] >= 15 * 60 + 50: arm = 0; i += 1; continue
+        if c[i] < lo[i]:
+            ext = l[i] if arm != 1 else min(ext, l[i]); arm = 1
+        elif c[i] > up[i]:
+            ext = h[i] if arm != -1 else max(ext, h[i]); arm = -1
+        elif arm and ((arm == 1 and c[i] > o[i]) or (arm == -1 and c[i] < o[i])):
+            d = arm; arm = 0; ext = min(ext, l[i]) if d == 1 else max(ext, h[i])
+            if flt is not None and flt[i] != d: i += 1; continue
+            e = o[i + 1]; A = atr[i]
+            if not A > 0: i += 1; continue
+            sm = {'B': 1, 'C': 1, 'D': 1.5}.get(X, 2)
+            stop = (ext - TICK) if d == 1 else (ext + TICK) if X in 'IJ' else e - d * sm * A
+            risk = (e - stop) * d
+            if risk <= 0: i += 1; continue
+            tpm = {'A': 2, 'B': 1, 'C': 2, 'D': 1.5, 'E': 1, 'F': 3}.get(X)
+            tp = e + d * tpm * A if tpm else e + d * risk if X == 'I' else e + d * 2 * risk if X == 'J' else None
+            legs = [None, None] if X == 'M' else [None]; best = e; j = i + 1; st = [stop, stop]
+            while j < n and any(v is None for v in legs):
+                eod = day[j] != day[i] or mins[j] >= 15 * 60 + 59
+                for k in range(len(legs)):
+                    if legs[k] is not None: continue
+                    if eod: legs[k] = (j, c[j - 1] if day[j] != day[i] else c[j], 'end of day'); continue
+                    if (l[j] <= st[k]) if d == 1 else (h[j] >= st[k]): legs[k] = (j, st[k], 'stop'); continue
+                    if X in 'ABCDEFIJ': tg = tp
+                    elif X == 'G' or (X == 'M' and k == 1): tg = up[j - 1] if d == 1 else lo[j - 1]
+                    elif X == 'M': tg = mid[j - 1]
+                    else: tg = None
+                    if tg is not None and ((h[j] >= tg) if d == 1 else (l[j] <= tg)):
+                        legs[k] = (j, max(tg, o[j]) if d == 1 else min(tg, o[j]), 'target')
+                        if X == 'M' and k == 0: st[1] = e                          # runner to break-even
+                        continue
+                    if X == 'H' and ((c[j] > mid[j]) if d == 1 else (c[j] < mid[j])) and j + 1 < n: legs[k] = (j + 1, o[j + 1], 'close past mid')
+                    elif X == 'L' and j - i >= 10 and j + 1 < n: legs[k] = (j + 1, o[j + 1], '10 candles')
+                if X == 'K':
+                    best = max(best, c[j]) if d == 1 else min(best, c[j]); ns = best - d * A
+                    st[0] = max(st[0], ns) if d == 1 else min(st[0], ns)
+                j += 1
+            if any(v is None for v in legs): break
+            for k, (xj, px, why) in enumerate(legs):
+                T.append(dict(day=str(day[i]), entry=ts[i + 1], side='long' if d == 1 else 'short', leg=k + 1, entry_px=e, exit=ts[xj], exit_px=px, why=why,
+                              pts=round((px - e) * d, 2), usd=round((px - e) * d * 2 - FEE, 2)))
+            i = max(v[0] for v in legs) + 1; continue
+        i += 1
+    return pd.DataFrame(T)
+
+
+if __name__ == '__main__':
+    B = BT.load(); rows = []
+    for tf in ('15s', '1min', '10s', '5s'):
+        R = BT.bars(B, BT.TFS[tf]); flts = {'none': None, '15min': BT.htf_filter(B, R, '15min'), '1h': BT.htf_filter(B, R, '1h')}
+        for fn, F in flts.items():
+            for X in EXITS:
+                T = run(R, F, X)
+                if not len(T): continue
+                g = T.groupby('entry').usd.sum(); dd = T.groupby('day').usd.sum(); a = g.sort_values(ascending=False).values
+                rows.append(dict(timeframe=tf, filter=fn, exit=X, trades=len(g), win=f'{(g > 0).mean():.0%}', usd=round(g.sum()), per_trade=round(g.mean(), 1),
+                                 no_top3=round(a[3:].sum()), green_days=f'{(dd > 0).sum()}/{len(C.DAYS)}'))
+                print(rows[-1], flush=True)
+        pd.DataFrame(rows).to_csv(OUT + 'exits_summary.csv', index=False)
+    S = pd.DataFrame(rows); print(S.sort_values('usd', ascending=False).head(25).to_string(index=False))
