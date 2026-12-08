@@ -1,0 +1,28 @@
+date,time,event,actual,forecast,label
+2025-07-03,08:30,NFP (Jun),147k,110k,surprise
+2025-07-15,08:30,CPI (Jun),hl 0.3% core 0.2%,hl 0.3% core 0.3%,inline
+2025-07-16,08:30,PPI (Jun),0.0%,0.2%,surprise
+2025-07-17,08:30,Retail sales (Jun),0.6%,0.1%,surprise
+2025-07-30,08:30,GDP Q2 adv,3.0%,2.4%,surprise
+2025-07-30,14:00,FOMC hold,hold,hold,inline
+2025-07-31,08:30,PCE (Jun),core 0.3%,core 0.3%,inline
+2025-08-01,08:30,NFP (Jul),73k,110k,surprise
+2025-08-12,08:30,CPI (Jul),hl 0.2% core 0.3%,hl 0.2% core 0.3%,inline
+2025-08-14,08:30,PPI (Jul),0.9%,0.2%,surprise
+2025-08-15,08:30,Retail sales (Jul),0.5%,0.5%,inline
+2025-08-29,08:30,PCE (Jul),core 0.3%,core 0.3%,inline
+2025-09-05,08:30,NFP (Aug),22k,75k,surprise
+2025-09-10,08:30,PPI (Aug),-0.1%,0.3%,surprise
+2025-09-11,08:30,CPI (Aug),hl 0.4% core 0.3%,hl 0.3% core 0.3%,inline
+2025-09-16,08:30,Retail sales (Aug),0.6%,0.3%,surprise
+2025-09-17,14:00,FOMC cut 25bp,cut,cut,inline
+2025-09-26,08:30,PCE (Aug),core 0.2%,core 0.2%,inline
+2025-10-24,08:30,CPI (Sep; shutdown-delayed),hl 0.3% core 0.2%,hl 0.4% core 0.3%,inline
+2025-10-29,14:00,FOMC cut 25bp,cut,cut,inline
+2025-11-20,08:30,NFP (Sep; delayed),119k,50k,surprise
+2025-11-25,08:30,PPI (Sep) + Retail sales (Sep),PPI 0.3% / RS 0.2%,PPI 0.3% / RS 0.4%,surprise
+2025-12-05,10:00,PCE (Sep; delayed),core 0.2%,core 0.2%,inline
+2025-12-10,14:00,FOMC cut 25bp,cut,cut,inline
+2025-12-16,08:30,NFP (Nov) + Retail sales (Oct),64k / RS 0.0%,50k / RS 0.1%,inline
+2025-12-18,08:30,CPI (Nov),2.7%y,3.1%y,surprise
+2025-12-23,08:30,GDP Q3 (delayed),4.3%,3.3%,surprise

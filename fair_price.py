@@ -52,7 +52,7 @@ def windows():
             if V[i] >= 3 * max(V[i - 1], 1) and (h[i:i + 5].max() - l[i:i + 5].min()) >= .5 * atr[i]: W.append(('NEWS', i, 60))
     if os.environ.get('CAL'):                                                 # use the dated calendar instead of volume detection
         W = [w for w in W if w[0] != 'NEWS']
-        C = pd.read_csv('results/fair_price/news_calendar.csv')
+        C = pd.read_csv(os.environ.get('CAL_FILE', 'results/fair_price/news_calendar.csv'))
         for r in C.itertuples():
             j = np.nonzero((ts.dt.strftime('%Y-%m-%d %H:%M') == f'{r.date} {r.time}').values)[0]
             if len(j): W.append(('NEWS_' + r.label.upper(), int(j[0]), 60))
