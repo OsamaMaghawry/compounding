@@ -49,6 +49,11 @@ No rule change is made in code without the user's OK.
 - It comes with many variations; items 3-8 are variations to understand, not separate strategies.
 - The words "black line" / "grey line" are mine (my chart drawing), not the user's instructions.
 
+## 10. When to act (user, on the Jun 1 10:12:15 test trade)
+- Sell: high, then a normal correction low (the FIRST low), then a high lower than the previous high.
+  Act once a candle CLOSES below that first low. Buy is the mirror.
+- The test acted much later (on the next low after the third high): "this is too late".
+
 ## Parked
 - Big-trade bubbles ("forget about the bubble for now").
 
