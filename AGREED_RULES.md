@@ -1,0 +1,56 @@
+# What the user agreed / told me (NQ 5-second market structure) — never drop any item
+
+Every new comment from the user is ADDED here. Nothing is removed or replaced without the user's explicit OK.
+No rule change is made in code without the user's OK.
+
+## 1. Swings (APPROVED: "Perfect. Now you start to understand.")
+- 5-second chart only. Price, VWAP, delta only.
+- Every turning point is marked: low, high, low, high, each labelled HH / LH / HL / LL.
+- Ranked Dow-theory style: minor (every turning point), intermediate, major. Code: `structure_levels.py`.
+- Delta has its own turning points, ranked the same way.
+- Charts always show every high and low.
+
+## 2. Strategy as the user gave it
+- Buy only above VWAP, sell only below VWAP.
+- Enter when the structure turns: double top or lower high / lower low (mirror for buys), with delta confirming.
+- Risk $100-150 per trade. Stop beyond the swing. 2 contracts if the stop is small, 1 if large.
+- Contract 1 exits at 1R. Contract 2 exits at 1.5R, or when the intermediate structure breaks.
+- The user trades by hand, about 6-7 trades a day, and is profitable.
+
+## 3. The user's marked entries ("this is the area we should act on; you start very far, very late")
+- June 1, sell about 10:24-10:25: break of the 30,410 shelf right after top 30,421.75, delta breaking about -1,000. Later entry crossed out.
+- June 1, buy about 13:36-13:37: the base break after bottom 30,569 (13:34). Later entry "NOT".
+
+## 4. The user's own trades (DeltaMint replay, June 1; read-only)
+- 9:53 short +$261, 10:49 long +$148, 12:54 long +$99, 13:41 long +$112, 14:51 short -$13, 15:50 short +$21
+  (plus overnight trades). File: `results/structure_5s/hand/`.
+
+## 5. When NOT to enter (user's reasons)
+- The bigger structure has not changed yet (still an uptrend with no LH / LL).
+- Sideways; no clear HH / HL or LL / LH; no clear penetration of the range.
+- Wide, choppy, extended, no clean pattern.
+
+## 6. VWAP
+- Best trades are prepared near VWAP.
+- A trade far from VWAP must be really clear, low risk, and a continuation of a clear trend.
+
+## 7. Continuation
+- Trend, then sideways accumulation, then it starts to continue: valid.
+- Delta does not have to make the same formation as price; it must do the normal thing (HH / HL in an uptrend, LH / LL in a downtrend).
+
+## 8. Managing the trade
+- If the stop is large, the user keeps it but watches the structure. If the structure changes before the stop hits,
+  the user flattens manually: closes on the very first candle that closes below the new structure's low
+  (when price and delta start turning the other way). About 50% of the time the stop is not hit when the entry was correct.
+- The user trades the move; the entries are not supposed to split one move into several trades.
+
+## 9. One rule
+- It is ONE rule: higher highs and higher lows (and the opposite) on the 5-second market structure.
+- It comes with many variations; items 3-8 are variations to understand, not separate strategies.
+- The words "black line" / "grey line" are mine (my chart drawing), not the user's instructions.
+
+## Parked
+- Big-trade bubbles ("forget about the bubble for now").
+
+## Standing
+- Report results as "our test", never "the strategy". 5-second candles only. Show all turning points.
