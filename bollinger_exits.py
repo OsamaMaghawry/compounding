@@ -1,4 +1,4 @@
-"""Bollinger mean reversion: SAME entries as bollinger_test.py (close beyond a band, next candle of the reversing colour,
+"""Bollinger mean reversion (bands 2.0 / 2.5 / 3.0 standard deviations: python bollinger_exits.py 2.5): SAME entries as bollinger_test.py (close beyond a band, next candle of the reversing colour,
 enter next open), DIFFERENT EXITS. All exit rules listed below were fixed before running. 1 MNQ per trade unless the exit
 splits into 2 contracts (then 2 MNQ, results are the total). Stop and target in the same candle -> stop counted.
 Exits:
@@ -20,10 +20,10 @@ FEE, TICK = 1.5, .25; OUT = 'results/bollinger/'
 EXITS = 'ABCDEFGHIJKLM'
 
 
-def run(R, flt, X):
+def run(R, flt, X, BW=2.0):
     o, h, l, c = R.o.values, R.h.values, R.l.values, R.c.values; n = len(R); ts = R.index
     mid = R.groupby('seg').c.transform(lambda v: v.rolling(20).mean()).values; sd = R.groupby('seg').c.transform(lambda v: v.rolling(20).std()).values
-    lo, up = mid - 2 * sd, mid + 2 * sd
+    lo, up = mid - BW * sd, mid + BW * sd
     pc = np.r_[np.nan, c[:-1]]; tr = np.nanmax(np.c_[h - l, abs(h - pc), abs(l - pc)], axis=1); atr = pd.Series(tr).rolling(14).mean().values
     mins = (ts.hour * 60 + ts.minute).values; day = ts.date
     T = []; arm = 0; i = 20; ext = None
@@ -75,16 +75,17 @@ def run(R, flt, X):
 
 
 if __name__ == '__main__':
+    import sys; BW = float(sys.argv[1]) if len(sys.argv) > 1 else 2.0; SUF = '' if BW == 2.0 else f'_bands{BW:g}'
     B = BT.load(); rows = []
     for tf in ('15s', '1min', '10s', '5s'):
         R = BT.bars(B, BT.TFS[tf]); flts = {'none': None, '15min': BT.htf_filter(B, R, '15min'), '1h': BT.htf_filter(B, R, '1h')}
         for fn, F in flts.items():
             for X in EXITS:
-                T = run(R, F, X)
+                T = run(R, F, X, BW)
                 if not len(T): continue
                 g = T.groupby('entry').usd.sum(); dd = T.groupby('day').usd.sum(); a = g.sort_values(ascending=False).values
-                rows.append(dict(timeframe=tf, filter=fn, exit=X, trades=len(g), win=f'{(g > 0).mean():.0%}', usd=round(g.sum()), per_trade=round(g.mean(), 1),
+                rows.append(dict(bands=BW, timeframe=tf, filter=fn, exit=X, trades=len(g), win=f'{(g > 0).mean():.0%}', usd=round(g.sum()), per_trade=round(g.mean(), 1),
                                  no_top3=round(a[3:].sum()), green_days=f'{(dd > 0).sum()}/{len(C.DAYS)}'))
                 print(rows[-1], flush=True)
-        pd.DataFrame(rows).to_csv(OUT + 'exits_summary.csv', index=False)
+        pd.DataFrame(rows).to_csv(OUT + f'exits_summary{SUF}.csv', index=False)
     S = pd.DataFrame(rows); print(S.sort_values('usd', ascending=False).head(25).to_string(index=False))
