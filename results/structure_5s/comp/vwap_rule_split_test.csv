@@ -1,0 +1,11 @@
+near VWAP = within (ATR),rules,first 8 days,last 5 days (unseen)
+0.5,VWAP rule only,"8.5/day 29% +1,390 (no top3 -746) green 4/8 best day +1,086",10.2/day 31% -192 (no top3 -920) green 2/5 best day +272
+0.5,VWAP rule + not extended + not deep,"4.5/day 33% +1,594 (no top3 -245) green 3/8 best day +1,315",6.2/day 35% +104 (no top3 -624) green 2/5 best day +438
+1.0,VWAP rule only,"10.6/day 27% +380 (no top3 -1,756) green 2/8 best day +1,086",11.6/day 34% +666 (no top3 -755) green 3/5 best day +572
+1.0,VWAP rule + not extended + not deep,"4.8/day 32% +1,378 (no top3 -461) green 3/8 best day +1,315",6.8/day 38% +768 (no top3 -544) green 3/5 best day +678
+1.5,VWAP rule only,"11.5/day 26% +168 (no top3 -1,968) green 2/8 best day +1,086","14.2/day 34% +342 (no top3 -1,080) green 3/5 best day +458"
+1.5,VWAP rule + not extended + not deep,"5.2/day 31% +1,262 (no top3 -578) green 3/8 best day +1,315",7.6/day 39% +918 (no top3 -394) green 3/5 best day +763
+2.0,VWAP rule only,"12.8/day 29% +699 (no top3 -1,437) green 3/8 best day +1,498",16.4/day 38% +868 (no top3 -622) green 4/5 best day +722
+2.0,VWAP rule + not extended + not deep,"5.8/day 33% +1,274 (no top3 -564) green 3/8 best day +1,460",8.4/day 40% +922 (no top3 -390) green 4/5 best day +763
+3.0,VWAP rule only,"14.9/day 34% +2,576 (no top3 +440) green 5/8 best day +1,693","21.0/day 33% +213 (no top3 -1,277) green 4/5 best day +480"
+3.0,VWAP rule + not extended + not deep,"7.0/day 41% +3,094 (no top3 +1,136) green 6/8 best day +1,681",10.2/day 35% +596 (no top3 -716) green 2/5 best day +737
