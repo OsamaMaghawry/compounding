@@ -37,7 +37,8 @@ for k in range(13):
                     ax_.scatter([i - a0], [y], s=80, facecolor='white', edgecolor=col(lab[(i, kk)]), lw=2, zorder=10)
                     ax_.annotate(f"{lab[(i, kk)] or ''} {y:,.2f}" if ax_ is a else (lab[(i, kk)] or ''), (i - a0, y), xytext=(0, 6 if kk == 1 else -7), textcoords='offset points', ha='center',
                                  va='bottom' if kk == 1 else 'top', fontsize=7.5, fontweight='bold', color=col(lab[(i, kk)]), zorder=11, bbox=dict(boxstyle='round,pad=.1', fc='white', ec='none', alpha=.8))
-    ys = [W.l.min(), W.h.max()]
+    ys = [W.l.min(), W.h.max(), W.vwap.min(), W.vwap.max()]                       # VWAP always on the chart
+    a.annotate(f'VWAP {W.vwap.iloc[-1]:,.2f}', (len(W) - 1, W.vwap.iloc[-1]), xytext=(-4, 5), textcoords='offset points', ha='right', fontsize=8.5, fontweight='bold', color=SL.VW, zorder=19, bbox=dict(boxstyle='round,pad=.12', fc='white', ec='none', alpha=.85))
     for r in tr.itertuples():
         d = 1 if r.side == 'long' else -1; ie = X(r.entry); legs = L[L.entry == r.entry]; ix = min(X(legs.exit.max()), len(W) - 1)
         a.hlines(r.stop, ie, max(ix, ie + 6), color=SL.DN, lw=1.3, ls=(0, (3, 2)), zorder=12); ys.append(r.stop)
@@ -60,7 +61,8 @@ for k in range(13):
     b.set_ylabel('cumulative delta', color=SL.MUTE, fontsize=8); b.set_xlim(-2, len(W) + 2)
     tk = [j for j in x if W.ts[j].second == 0 and W.ts[j].minute % 2 == 0]; b.set_xticks(tk); b.set_xticklabels([f'{W.ts[j]:%H:%M}' for j in tk])
     a.set_title(('MAJOR TREND · ' if MAJ else '') + f'Jun 1  {t0:%H:%M}-{t1:%H:%M}  ·  test: {len(tr)} trades {money(tr.usd.sum()) if len(tr) else ""}  ·  you: {len(hy)}', loc='left', fontsize=12, fontweight='bold', color=SL.INK, pad=10)
-    lines = ['#   time      side   stop pts  exits                  result'] + [f'{r.n:<3} {r.entry:%H:%M:%S}  {r.side:<5}  {r.risk:>7.2f}  {r.how:<22} {money(r.usd):>6}' for r in tr.itertuples()]
+    vat = lambda t: D.vwap.values[int(np.searchsorted(D.ts.values, t.to_datetime64()))]
+    lines = ['#   time      side   stop pts  from VWAP  exits                  result'] + [f'{r.n:<3} {r.entry:%H:%M:%S}  {r.side:<5}  {r.risk:>7.2f}  {r.entry_px - vat(r.entry):>+8.1f}   {r.how:<22} {money(r.usd):>6}' for r in tr.itertuples()]
     lines += [f'YOU {r.t:%H:%M:%S}  {r.side:<5}  entry {r.entry_px:,.2f}  exit {r.exit} {r.exit_px:,.2f}  {money(r.usd)}' for r in hy.itertuples()]
     if not len(tr) and not len(hy): lines.append('no trades in this window')
     lines.append('Blue number = test entry, X = exit, dashed red = stop. Pink star = YOUR entry. Yellow = VWAP.')
