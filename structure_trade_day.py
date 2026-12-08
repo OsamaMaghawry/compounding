@@ -4,11 +4,12 @@ import numpy as np, pandas as pd, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 plt.rcParams['text.parse_math'] = False
 import structure_levels as SL
-OUT = 'results/structure_5s/trades/day_2026-06-01/'; import os; os.makedirs(OUT, exist_ok=True)
-DAY = '2026-06-01'
+import os
+OUT = f"results/structure_5s/trades/day_{os.environ.get('DAY', '2026-06-01')}/"; os.makedirs(OUT, exist_ok=True)
+DAY = os.environ.get('DAY', '2026-06-01')
 B = pd.read_csv('results/structure_5s/nq_5s_2026-06-01_02.csv.gz'); B['ts'] = pd.to_datetime(B.ts, utc=True).dt.tz_convert('America/New_York')
 B['gday'] = (B.ts + pd.Timedelta(hours=6)).dt.date.astype(str); D = B[B.gday == DAY].reset_index(drop=True)
-T = pd.read_csv('results/structure_5s/trades/major_trades_2026-06-01_minor.csv')
+T = pd.read_csv(f'results/structure_5s/trades/major_trades_{DAY}_minor.csv')
 for col in ('entry', 'exit', 'swing_time'): T[col] = pd.to_datetime(T[col], utc=True).dt.tz_convert('America/New_York')
 G = T.groupby('entry').agg(side=('side', 'first'), q=('contracts', 'first'), e=('entry_px', 'first'), stop=('stop', 'first'), risk=('risk_pts', 'first'),
                            usd=('usd', 'sum'), swing=('swing_time', 'first')).reset_index(); G['n'] = np.arange(1, len(G) + 1)
@@ -51,13 +52,7 @@ def window(t0, t1, k):
     up = c >= o
     a.vlines(x, l, h, color=np.where(up, SL.UP, SL.DN), lw=.5, zorder=3); a.bar(x, np.maximum(abs(c - o), .25), bottom=np.minimum(o, c), width=.7, color=np.where(up, SL.UP, SL.DN), zorder=4)
     a.plot(x, W.vwap, color=SL.VW, lw=2.2, zorder=4)
-    P, lab = LVp[2]; V = [(i, D.h.values[i] if kk == 1 else D.l.values[i], kk) for i, kk in P if a0 - 800 <= i <= a1 + 800]   # MAJOR swings only
-    a.plot([v[0] - a0 for v in V], [v[1] for v in V], color=SL.INK, lw=1.6, alpha=.75, zorder=5)
-    for i, y, kk in V:
-        if a0 <= i <= a1:
-            L = lab[(i, kk)]; col = SL.UP if L in ('HH', 'HL') else SL.DN
-            a.scatter([i - a0], [y], s=40, facecolor='white', edgecolor=col, lw=1.6, zorder=6)
-            a.annotate(L or '', (i - a0, y), xytext=(0, 6 if kk == 1 else -7), textcoords='offset points', ha='center', va='bottom' if kk == 1 else 'top', fontsize=7, fontweight='bold', color=col, zorder=6)
+    SL.draw(a, LVp, D.h.values, D.l.values, a0, a1, False)                      # ALL turning points: minor, intermediate, major
     lines = []
     for _, r in G[(G.entry >= f'{DAY} {t0}') & (G.entry < f'{DAY} {t1}')].iterrows():
         d = 1 if r.side == 'long' else -1; ie = idx(r.entry) - a0; col = SL.UP if r.usd > 0 else SL.DN
@@ -81,16 +76,15 @@ def window(t0, t1, k):
     vv = W.vwap.values[-1]
     if not (lo_ - pad <= vv <= hi_ + pad): a.text(len(W), lo_ - pad * .6 if vv < lo_ else hi_ + pad * .6, f'VWAP {vv:,.0f} is {"below" if vv < lo_ else "above"} this chart', ha='right', fontsize=8, color=SL.VW, fontweight='bold')
     sub = G[(G.entry >= f'{DAY} {t0}') & (G.entry < f'{DAY} {t1}')]
-    a.set_title(f'June 1 · {t0}–{t1} · trades #{sub.n.min()}–#{sub.n.max()} · {money(sub.usd.sum())}', loc='left', fontsize=12, fontweight='bold', color=SL.INK, pad=10)
-    a.text(.01, .995, '5-second candles · black line = MAJOR swings · gold = VWAP\n▲/▼ entry, X exit, red dash = stop, green dash = 1R target', transform=a.transAxes, fontsize=7.5, color=SL.MUTE, va='top')
+    a.set_title(f'{pd.Timestamp(DAY):%B %-d} · {t0}–{t1} · trades #{sub.n.min()}–#{sub.n.max()} · {money(sub.usd.sum())}', loc='left', fontsize=12, fontweight='bold', color=SL.INK, pad=10)
+    a.text(.01, .995, '5-second candles · every turning point: dot = minor, ring = intermediate, big ring + black line = major\n▲/▼ entry, X exit, red dash = stop, green dash = 1R target', transform=a.transAxes, fontsize=7.5, color=SL.MUTE, va='top')
     fig.text(.03, .01, '\n'.join(lines), fontsize=6.9, family='monospace', color=SL.INK, va='bottom')
     fig.subplots_adjust(left=.12, right=.97, top=.95, bottom=.03 + .0108 * len(lines)); fig.savefig(OUT + f'{k:02d}_{t0.replace(":", "")}.png', facecolor='white'); plt.close(fig)
 
 
 if __name__ == '__main__':
-    overview()
     window.LV = SL.levels(D.h.values, D.l.values, (D.c < D.o).values)
-    for k, (t0, t1) in enumerate([('09:50', '10:20'), ('10:25', '11:00'), ('11:15', '11:45'), ('12:25', '12:55'), ('12:55', '13:20'),
-                                  ('13:25', '13:55'), ('14:55', '15:30')], 1):
-        window(t0, t1, k)
-    print(G.to_string())
+    starts = sorted({f"{t.hour:02d}:{(t.minute // 30) * 30:02d}" for t in G.entry})
+    for k, t0 in enumerate(starts, 1):
+        e = pd.Timestamp(f'{DAY} {t0}') + pd.Timedelta(minutes=30); window(t0, f'{e:%H:%M}', k)
+    print(G.usd.sum(), len(G))
