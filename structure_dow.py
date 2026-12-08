@@ -14,10 +14,13 @@ OUT = 'results/structure_5s/dow/'; os.makedirs(OUT, exist_ok=True)
 FEE, TICK, DT = 1.5, .25, 1.0
 
 
-def run(D, r2=1.5):
+def run(D, r2=1.5, big=False, pen=0.0, bub=0, bub_from='H2'):
     h, l, o, c, vw, cv = D.h.values, D.l.values, D.o.values, D.c.values, D.vwap.values, D.cvd.values
     n = len(D); mins = (D.ts.dt.hour * 60 + D.ts.dt.minute).values
     PM, PI, PJ, DI = TU.prep(D)
+    PK = sorted(TU.ST.upper_known(PJ, h, l))                                    # one level above major (the bigger structure)
+    atr = D.atr1m.fillna(D.atr1m.median()).values
+    net = (D.bigs.values - D.bigb.values) if 'bigs' in D else np.zeros(n)      # big sell minus big buy (contracts)
     used = set(); T = []
     t = np.nonzero(((D.ts.dt.date.astype(str) == D.gday) & (mins >= 9 * 60 + 30)).values)[0][0]
     while t < n - 2 and mins[t] < 15 * 60 + 50:
@@ -36,8 +39,19 @@ def run(D, r2=1.5):
             ok = (h[H2] <= h[H1] + DT) if d == -1 else (l[H2] >= l[H1] - DT)
             if not ok: continue
             lvl = l[L] if d == -1 else h[L]
-            if not ((c[t] < lvl and c[t - 1] >= lvl) if d == -1 else (c[t] > lvl and c[t - 1] <= lvl)): continue
+            if not ((c[t] < lvl and c[t - 1] >= lvl) if d == -1 else (c[t] > lvl and c[t - 1] <= lvl)) and not pen: continue
+            if pen and not (d * (c[t] - lvl) > 0 and d * (c[t - 1] - lvl) < pen * atr[t - 1] and t - L <= 120): continue
             if not ((cv[t] < cv[L]) if d == -1 else (cv[t] > cv[L])): continue
+            if pen and d * (c[t] - lvl) < pen * atr[t]: continue
+            if big:                                                           # bigger structure must have turned: a LH or LL (sell)
+                hs = [p for p in PK if p[1] == -d and p[2] <= t]; ls = [p for p in PK if p[1] == d and p[2] <= t]
+                if len(hs) < 2 or len(ls) < 2: continue
+                if d == -1: turned = h[hs[-1][0]] < h[hs[-2][0]] or l[ls[-1][0]] < l[ls[-2][0]] or c[t] < l[ls[-1][0]]
+                else: turned = l[hs[-1][0]] > l[hs[-2][0]] or h[ls[-1][0]] > h[ls[-2][0]] or c[t] > h[ls[-1][0]]
+                if not turned: continue
+            if bub:                                                           # bubbles confirm: net big aggression in trade direction
+                a0 = H2 if bub_from == 'H2' else max(t - bub // 5, 0)
+                if -d * net[a0:t + 1].sum() <= 0: continue
             sig, top, Lk, h1 = d, H2, L, H1; break
         if not sig: t += 1; continue
         used.add(Lk); stop = (h[top] + TICK) if sig == -1 else (l[top] - TICK); e = o[t + 1]; risk = (e - stop) * sig
