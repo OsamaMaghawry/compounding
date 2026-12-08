@@ -1,4 +1,4 @@
-"""Bollinger mean reversion (bands 2.0 / 2.5 / 3.0 standard deviations: python bollinger_exits.py 2.5): SAME entries as bollinger_test.py (close beyond a band, next candle of the reversing colour,
+"""Bollinger mean reversion (bands 2.0 / 2.5 / 3.0 standard deviations: python bollinger_exits.py 2.5 [20s,30s,45s]): SAME entries as bollinger_test.py (close beyond a band, next candle of the reversing colour,
 enter next open), DIFFERENT EXITS. All exit rules listed below were fixed before running. 1 MNQ per trade unless the exit
 splits into 2 contracts (then 2 MNQ, results are the total). Stop and target in the same candle -> stop counted.
 Exits:
@@ -77,8 +77,10 @@ def run(R, flt, X, BW=2.0):
 if __name__ == '__main__':
     import sys; BW = float(sys.argv[1]) if len(sys.argv) > 1 else 2.0; SUF = '' if BW == 2.0 else f'_bands{BW:g}'
     B = BT.load(); rows = []
-    for tf in ('15s', '1min', '10s', '5s'):
-        R = BT.bars(B, BT.TFS[tf]); flts = {'none': None, '15min': BT.htf_filter(B, R, '15min'), '1h': BT.htf_filter(B, R, '1h')}
+    TFL = sys.argv[2].split(',') if len(sys.argv) > 2 else ['15s', '1min', '10s', '5s']
+    if len(sys.argv) > 2: SUF += '_' + '_'.join(TFL)
+    for tf in TFL:
+        R = BT.bars(B, tf); flts = {'none': None, '15min': BT.htf_filter(B, R, '15min'), '1h': BT.htf_filter(B, R, '1h')}
         for fn, F in flts.items():
             for X in EXITS:
                 T = run(R, F, X, BW)
