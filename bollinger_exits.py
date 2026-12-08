@@ -20,7 +20,10 @@ FEE, TICK = 1.5, .25; OUT = 'results/bollinger/'
 EXITS = 'ABCDEFGHIJKLM'
 
 
-PATTERNS = ['any green', 'hammer', 'engulfing', 'close above prior high', 'pin bar at band', 'morning star', 'tweezer', 'any pattern']
+PATTERNS = ['any green', 'hammer', 'engulfing', 'close above prior high', 'pin bar at band', 'morning star', 'tweezer', 'any pattern',
+            'hanging man', 'three crows', 'any pattern+']
+# For SELLS every pattern is the mirror: hammer -> SHOOTING STAR, hanging man (sell) <-> inverted hammer (buy),
+# three black crows (sell) <-> three white soldiers (buy).
 
 
 def pattern(o, h, l, c, lo, up, i, d, name):
@@ -37,9 +40,17 @@ def pattern(o, h, l, c, lo, up, i, d, name):
         'close above prior high': c[i] > h[i - 1],
         'pin bar at band': l[i] < lo[i] and c[i] > lo[i] and lw >= 2 * body,
         'morning star': c[i - 2] < o[i - 2] and abs(c[i - 1] - o[i - 1]) <= abs(c[i - 2] - o[i - 2]) / 3 and c[i] > (o[i - 2] + c[i - 2]) / 2,
-        'tweezer': abs(l[i] - l[i - 1]) <= .25}
+        'tweezer': abs(l[i] - l[i - 1]) <= .25,
+        # hanging man (sell): long LOWER wick >= 2x body, close in the top third, at the top. Written here in buy space
+        # (prices flipped for sells), where it reads as an inverted hammer: upper wick >= 2x body, close in the bottom third.
+        'hanging man': rng > 0 and (h[i] - max(o[i], c[i])) >= 2 * body and c[i] <= l[i] + rng / 3,
+        # three black crows (sell): three red candles, each closing lower and opening inside the previous body.
+        # Buy space: three white soldiers.
+        'three crows': all(c[k] > o[k] for k in (i - 2, i - 1, i)) and c[i - 1] > c[i - 2] and c[i] > c[i - 1]
+                       and o[i - 2] < o[i - 1] <= c[i - 2] and o[i - 1] < o[i] <= c[i - 1]}
     if name == 'any green': return True
-    if name == 'any pattern': return any(pats.values())
+    if name == 'any pattern': return any(v for k, v in pats.items() if k not in ('hanging man', 'three crows'))
+    if name == 'any pattern+': return any(pats.values())
     return bool(pats[name])
 
 
@@ -57,7 +68,12 @@ def run(R, flt, X, BW=2.0, pat='any green'):
         elif c[i] > up[i]:
             ext = h[i] if arm != -1 else max(ext, h[i]); arm = -1
         elif arm and ((arm == 1 and c[i] > o[i]) or (arm == -1 and c[i] < o[i])):
-            d = arm; arm = 0; ext = min(ext, l[i]) if d == 1 else max(ext, h[i])
+            d = arm; ext = min(ext, l[i]) if d == 1 else max(ext, h[i])
+            if pat == 'three crows' and not pattern(o, h, l, c, lo, up, i, d, pat):
+                # three crows / soldiers need 3 candles: stay armed until the 3rd, cancel once price closes past the middle band
+                if (c[i] > mid[i]) if d == 1 else (c[i] < mid[i]): arm = 0
+                i += 1; continue
+            arm = 0
             if flt is not None and flt[i] != d: i += 1; continue
             if not pattern(o, h, l, c, lo, up, i, d, pat): i += 1; continue
             e = o[i + 1]; A = atr[i]

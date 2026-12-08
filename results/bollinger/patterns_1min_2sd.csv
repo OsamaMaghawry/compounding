@@ -1,73 +1,295 @@
-pattern,filter,exit,trades,win,usd,per_trade,no_top3,green_days
-any green,none,I,294,51%,1421,4.8,800,10/18
-any green,none,A,261,37%,-1579,-6.0,-2346,8/18
-any green,none,D,281,46%,925,3.3,278,10/18
-any green,15min,I,130,54%,822,6.3,336,11/18
-any green,15min,A,114,42%,-1373,-12.0,-2024,6/18
-any green,15min,D,121,46%,-871,-7.2,-1400,8/18
-any green,1h,I,138,55%,728,5.3,242,11/18
-any green,1h,A,121,40%,-1654,-13.7,-2307,6/18
-any green,1h,D,129,47%,-469,-3.6,-1070,8/18
-hammer,none,I,23,52%,184,8.0,-88,7/18
-hammer,none,A,23,43%,300,13.0,-313,6/18
-hammer,none,D,23,52%,412,17.9,-46,7/18
-hammer,15min,I,10,60%,105,10.5,-37,6/18
-hammer,15min,A,10,40%,13,1.3,-389,4/18
-hammer,15min,D,10,50%,141,14.1,-168,5/18
-hammer,1h,I,12,58%,94,7.8,-48,6/18
-hammer,1h,A,12,33%,-99,-8.3,-502,4/18
-hammer,1h,D,12,50%,155,12.9,-153,5/18
-engulfing,none,I,55,56%,314,5.7,-72,9/18
-engulfing,none,A,54,43%,-698,-12.9,-1384,7/18
-engulfing,none,D,55,53%,19,0.3,-556,9/18
-engulfing,15min,I,27,63%,468,17.3,120,11/18
-engulfing,15min,A,26,46%,-509,-19.6,-1082,7/18
-engulfing,15min,D,27,59%,185,6.8,-318,9/18
-engulfing,1h,I,30,63%,404,13.5,57,10/18
-engulfing,1h,A,29,52%,-322,-11.1,-895,7/18
-engulfing,1h,D,30,60%,195,6.5,-307,8/18
-close above prior high,none,I,81,54%,989,12.2,319,10/18
-close above prior high,none,A,80,48%,-23,-0.3,-771,11/18
-close above prior high,none,D,82,56%,805,9.8,240,8/18
-close above prior high,15min,I,35,51%,294,8.4,-150,7/18
-close above prior high,15min,A,34,50%,-264,-7.8,-738,6/18
-close above prior high,15min,D,35,54%,-250,-7.1,-604,6/18
-close above prior high,1h,I,35,51%,25,0.7,-374,6/18
-close above prior high,1h,A,34,47%,-643,-18.9,-1117,6/18
-close above prior high,1h,D,35,54%,-431,-12.3,-785,5/18
-pin bar at band,none,I,42,45%,92,2.2,-174,8/18
-pin bar at band,none,A,41,34%,-523,-12.8,-1061,7/18
-pin bar at band,none,D,41,41%,-147,-3.6,-596,8/18
-pin bar at band,15min,I,22,55%,161,7.3,-5,8/18
-pin bar at band,15min,A,22,36%,-472,-21.5,-932,5/18
-pin bar at band,15min,D,22,45%,-195,-8.9,-539,6/18
-pin bar at band,1h,I,22,55%,155,7.0,-11,8/18
-pin bar at band,1h,A,22,36%,-478,-21.7,-938,4/18
-pin bar at band,1h,D,22,45%,-201,-9.1,-545,5/18
-morning star,none,I,23,48%,446,19.4,-22,6/18
-morning star,none,A,23,48%,-141,-6.2,-575,6/18
-morning star,none,D,23,52%,72,3.1,-320,6/18
-morning star,15min,I,7,71%,350,49.9,-60,5/18
-morning star,15min,A,7,43%,-193,-27.5,-499,3/18
-morning star,15min,D,7,57%,-109,-15.5,-337,4/18
-morning star,1h,I,8,62%,194,24.3,-97,4/18
-morning star,1h,A,8,38%,-311,-38.9,-632,2/18
-morning star,1h,D,8,50%,-198,-24.8,-438,3/18
-tweezer,none,I,11,36%,-110,-10.0,-183,2/18
-tweezer,none,A,11,36%,-192,-17.5,-365,2/18
-tweezer,none,D,11,36%,-151,-13.7,-279,2/18
-tweezer,15min,I,3,33%,-44,-14.5,0,1/18
-tweezer,15min,A,3,33%,-89,-29.7,0,1/18
-tweezer,15min,D,3,33%,-68,-22.6,0,1/18
-tweezer,1h,I,4,50%,-4,-1.1,-26,2/18
-tweezer,1h,A,4,25%,-110,-27.6,-83,1/18
-tweezer,1h,D,4,50%,-20,-5.1,-63,2/18
-any pattern,none,I,145,53%,1468,10.1,798,12/18
-any pattern,none,A,137,42%,-629,-4.6,-1442,9/18
-any pattern,none,D,143,51%,924,6.5,315,9/18
-any pattern,15min,I,66,56%,631,9.6,180,11/18
-any pattern,15min,A,61,43%,-1072,-17.6,-1644,8/18
-any pattern,15min,D,65,51%,-288,-4.4,-793,9/18
-any pattern,1h,I,69,58%,466,6.8,47,11/18
-any pattern,1h,A,64,41%,-1441,-22.5,-2013,6/18
-any pattern,1h,D,68,53%,-274,-4.0,-779,9/18
+pattern,side,filter,exit,trades,win,usd,per_trade,no_top3,green_days
+any green,both,none,I,294,51%,1421,4.8,800,10/18
+any green,buys,none,I,153,52%,943,6.2,322,
+any green,sells,none,I,141,51%,478,3.4,76,
+any green,both,none,A,261,37%,-1579,-6.0,-2346,8/18
+any green,buys,none,A,145,30%,235,1.6,-507,
+any green,sells,none,A,116,47%,-1814,-15.6,-2486,
+any green,both,none,D,281,46%,925,3.3,278,10/18
+any green,buys,none,D,150,41%,1365,9.1,809,
+any green,sells,none,D,131,51%,-440,-3.4,-1033,
+any green,both,15min,I,130,54%,822,6.3,336,11/18
+any green,buys,15min,I,49,51%,211,4.3,-273,
+any green,sells,15min,I,81,56%,610,7.5,208,
+any green,both,15min,A,114,42%,-1373,-12.0,-2024,6/18
+any green,buys,15min,A,48,35%,207,4.3,-318,
+any green,sells,15min,A,66,47%,-1581,-24.0,-2194,
+any green,both,15min,D,121,46%,-871,-7.2,-1400,8/18
+any green,buys,15min,D,48,44%,139,2.9,-263,
+any green,sells,15min,D,73,48%,-1010,-13.8,-1520,
+any green,both,1h,I,138,55%,728,5.3,242,11/18
+any green,buys,1h,I,54,50%,-71,-1.3,-507,
+any green,sells,1h,I,84,58%,800,9.5,398,
+any green,both,1h,A,121,40%,-1654,-13.7,-2307,6/18
+any green,buys,1h,A,52,33%,-82,-1.6,-608,
+any green,sells,1h,A,69,46%,-1572,-22.8,-2199,
+any green,both,1h,D,129,47%,-469,-3.6,-1070,8/18
+any green,buys,1h,D,52,42%,-45,-0.9,-448,
+any green,sells,1h,D,77,49%,-424,-5.5,-1025,
+hammer,both,none,I,23,52%,184,8.0,-88,7/18
+hammer,buys,none,I,9,56%,139,15.4,-122,
+hammer,sells,none,I,14,50%,45,3.2,-94,
+hammer,both,none,A,23,43%,300,13.0,-313,6/18
+hammer,buys,none,A,9,33%,232,25.8,-254,
+hammer,sells,none,A,14,50%,67,4.8,-382,
+hammer,both,none,D,23,52%,412,17.9,-46,7/18
+hammer,buys,none,D,9,33%,110,12.2,-254,
+hammer,sells,none,D,14,64%,302,21.6,-33,
+hammer,both,15min,I,10,60%,105,10.5,-37,6/18
+hammer,buys,15min,I,3,67%,51,17.0,0,
+hammer,sells,15min,I,7,57%,54,7.7,-77,
+hammer,both,15min,A,10,40%,13,1.3,-389,4/18
+hammer,buys,15min,A,3,33%,-10,-3.2,0,
+hammer,sells,15min,A,7,43%,23,3.3,-380,
+hammer,both,15min,D,10,50%,141,14.1,-168,5/18
+hammer,buys,15min,D,3,33%,-22,-7.4,0,
+hammer,sells,15min,D,7,57%,163,23.3,-146,
+hammer,both,1h,I,12,58%,94,7.8,-48,6/18
+hammer,buys,1h,I,4,50%,12,3.1,-38,
+hammer,sells,1h,I,8,62%,81,10.1,-50,
+hammer,both,1h,A,12,33%,-99,-8.3,-502,4/18
+hammer,buys,1h,A,4,25%,-48,-12.0,-46,
+hammer,sells,1h,A,8,38%,-51,-6.4,-454,
+hammer,both,1h,D,12,50%,155,12.9,-153,5/18
+hammer,buys,1h,D,4,25%,-61,-15.2,-46,
+hammer,sells,1h,D,8,62%,216,27.0,-93,
+engulfing,both,none,I,55,56%,314,5.7,-72,9/18
+engulfing,buys,none,I,27,52%,-168,-6.2,-528,
+engulfing,sells,none,I,28,61%,482,17.2,134,
+engulfing,both,none,A,54,43%,-698,-12.9,-1384,7/18
+engulfing,buys,none,A,27,37%,-64,-2.4,-660,
+engulfing,sells,none,A,27,48%,-634,-23.5,-1207,
+engulfing,both,none,D,55,53%,19,0.3,-556,9/18
+engulfing,buys,none,D,27,48%,-54,-2.0,-500,
+engulfing,sells,none,D,28,57%,73,2.6,-429,
+engulfing,both,15min,I,27,63%,468,17.3,120,11/18
+engulfing,buys,15min,I,7,71%,144,20.6,-60,
+engulfing,sells,15min,I,20,60%,324,16.2,-24,
+engulfing,both,15min,A,26,46%,-509,-19.6,-1082,7/18
+engulfing,buys,15min,A,7,57%,208,29.7,-84,
+engulfing,sells,15min,A,19,42%,-717,-37.8,-1290,
+engulfing,both,15min,D,27,59%,185,6.8,-318,9/18
+engulfing,buys,15min,D,7,71%,171,24.4,-47,
+engulfing,sells,15min,D,20,55%,14,0.7,-489,
+engulfing,both,1h,I,30,63%,404,13.5,57,10/18
+engulfing,buys,1h,I,9,67%,-14,-1.6,-216,
+engulfing,sells,1h,I,21,62%,419,20.0,72,
+engulfing,both,1h,A,29,52%,-322,-11.1,-895,7/18
+engulfing,buys,1h,A,9,56%,102,11.3,-202,
+engulfing,sells,1h,A,20,50%,-424,-21.2,-997,
+engulfing,both,1h,D,30,60%,195,6.5,-307,8/18
+engulfing,buys,1h,D,9,67%,44,4.9,-183,
+engulfing,sells,1h,D,21,57%,151,7.2,-351,
+close above prior high,both,none,I,81,54%,989,12.2,319,10/18
+close above prior high,buys,none,I,41,59%,928,22.6,258,
+close above prior high,sells,none,I,40,50%,62,1.5,-265,
+close above prior high,both,none,A,80,48%,-23,-0.3,-771,11/18
+close above prior high,buys,none,A,40,42%,280,7.0,-422,
+close above prior high,sells,none,A,40,52%,-303,-7.6,-844,
+close above prior high,both,none,D,82,56%,805,9.8,240,8/18
+close above prior high,buys,none,D,41,59%,954,23.3,419,
+close above prior high,sells,none,D,41,54%,-149,-3.6,-564,
+close above prior high,both,15min,I,35,51%,294,8.4,-150,7/18
+close above prior high,buys,15min,I,15,53%,179,11.9,-248,
+close above prior high,sells,15min,I,20,50%,114,5.7,-210,
+close above prior high,both,15min,A,34,50%,-264,-7.8,-738,6/18
+close above prior high,buys,15min,A,15,47%,182,12.1,-226,
+close above prior high,sells,15min,A,19,53%,-445,-23.4,-859,
+close above prior high,both,15min,D,35,54%,-250,-7.1,-604,6/18
+close above prior high,buys,15min,D,15,53%,69,4.6,-236,
+close above prior high,sells,15min,D,20,55%,-319,-15.9,-640,
+close above prior high,both,1h,I,35,51%,25,0.7,-374,6/18
+close above prior high,buys,1h,I,13,54%,-73,-5.6,-416,
+close above prior high,sells,1h,I,22,50%,98,4.5,-226,
+close above prior high,both,1h,A,34,47%,-643,-18.9,-1117,6/18
+close above prior high,buys,1h,A,13,46%,-18,-1.4,-394,
+close above prior high,sells,1h,A,21,48%,-626,-29.8,-1039,
+close above prior high,both,1h,D,35,54%,-431,-12.3,-785,5/18
+close above prior high,buys,1h,D,13,54%,-101,-7.8,-382,
+close above prior high,sells,1h,D,22,55%,-330,-15.0,-652,
+pin bar at band,both,none,I,42,45%,92,2.2,-174,8/18
+pin bar at band,buys,none,I,19,42%,-31,-1.6,-258,
+pin bar at band,sells,none,I,23,48%,123,5.3,-43,
+pin bar at band,both,none,A,41,34%,-523,-12.8,-1061,7/18
+pin bar at band,buys,none,A,19,16%,-135,-7.1,-536,
+pin bar at band,sells,none,A,22,50%,-388,-17.7,-849,
+pin bar at band,both,none,D,41,41%,-147,-3.6,-596,8/18
+pin bar at band,buys,none,D,19,26%,5,0.2,-414,
+pin bar at band,sells,none,D,22,55%,-151,-6.9,-495,
+pin bar at band,both,15min,I,22,55%,161,7.3,-5,8/18
+pin bar at band,buys,15min,I,8,50%,12,1.6,-72,
+pin bar at band,sells,15min,I,14,57%,148,10.6,-18,
+pin bar at band,both,15min,A,22,36%,-472,-21.5,-932,5/18
+pin bar at band,buys,15min,A,8,25%,33,4.2,-138,
+pin bar at band,sells,15min,A,14,43%,-506,-36.1,-966,
+pin bar at band,both,15min,D,22,45%,-195,-8.9,-539,6/18
+pin bar at band,buys,15min,D,8,38%,41,5.1,-133,
+pin bar at band,sells,15min,D,14,50%,-236,-16.9,-580,
+pin bar at band,both,1h,I,22,55%,155,7.0,-11,8/18
+pin bar at band,buys,1h,I,8,50%,6,0.8,-78,
+pin bar at band,sells,1h,I,14,57%,148,10.6,-18,
+pin bar at band,both,1h,A,22,36%,-478,-21.7,-938,4/18
+pin bar at band,buys,1h,A,8,25%,27,3.4,-144,
+pin bar at band,sells,1h,A,14,43%,-506,-36.1,-966,
+pin bar at band,both,1h,D,22,45%,-201,-9.1,-545,5/18
+pin bar at band,buys,1h,D,8,38%,35,4.3,-139,
+pin bar at band,sells,1h,D,14,50%,-236,-16.9,-580,
+morning star,both,none,I,23,48%,446,19.4,-22,6/18
+morning star,buys,none,I,10,70%,544,54.4,75,
+morning star,sells,none,I,13,31%,-97,-7.5,-299,
+morning star,both,none,A,23,48%,-141,-6.2,-575,6/18
+morning star,buys,none,A,10,50%,257,25.7,-162,
+morning star,sells,none,A,13,46%,-398,-30.6,-671,
+morning star,both,none,D,23,52%,72,3.1,-320,6/18
+morning star,buys,none,D,10,70%,457,45.7,65,
+morning star,sells,none,D,13,38%,-385,-29.6,-589,
+morning star,both,15min,I,7,71%,350,49.9,-60,5/18
+morning star,buys,15min,I,5,80%,347,69.4,-5,
+morning star,sells,15min,I,2,50%,2,1.2,0,
+morning star,both,15min,A,7,43%,-193,-27.5,-499,3/18
+morning star,buys,15min,A,5,60%,260,51.9,-47,
+morning star,sells,15min,A,2,0%,-452,-226.1,0,
+morning star,both,15min,D,7,57%,-109,-15.5,-337,4/18
+morning star,buys,15min,D,5,80%,231,46.2,2,
+morning star,sells,15min,D,2,0%,-340,-169.9,0,
+morning star,both,1h,I,8,62%,194,24.3,-97,4/18
+morning star,buys,1h,I,4,75%,198,49.5,-24,
+morning star,sells,1h,I,4,50%,-4,-0.9,-82,
+morning star,both,1h,A,8,38%,-311,-38.9,-632,2/18
+morning star,buys,1h,A,4,50%,152,38.0,-24,
+morning star,sells,1h,A,4,25%,-464,-115.9,-294,
+morning star,both,1h,D,8,50%,-198,-24.8,-438,3/18
+morning star,buys,1h,D,4,75%,151,37.7,-24,
+morning star,sells,1h,D,4,25%,-349,-87.3,-221,
+tweezer,both,none,I,11,36%,-110,-10.0,-183,2/18
+tweezer,buys,none,I,2,50%,-18,-9.2,0,
+tweezer,sells,none,I,9,33%,-91,-10.1,-142,
+tweezer,both,none,A,11,36%,-192,-17.5,-365,2/18
+tweezer,buys,none,A,2,50%,27,13.7,0,
+tweezer,sells,none,A,9,33%,-220,-24.4,-351,
+tweezer,both,none,D,11,36%,-151,-13.7,-279,2/18
+tweezer,buys,none,D,2,50%,8,4.0,0,
+tweezer,sells,none,D,9,33%,-159,-17.6,-261,
+tweezer,both,15min,I,3,33%,-44,-14.5,0,1/18
+tweezer,sells,15min,I,3,33%,-44,-14.5,0,
+tweezer,both,15min,A,3,33%,-89,-29.7,0,1/18
+tweezer,sells,15min,A,3,33%,-89,-29.7,0,
+tweezer,both,15min,D,3,33%,-68,-22.6,0,1/18
+tweezer,sells,15min,D,3,33%,-68,-22.6,0,
+tweezer,both,1h,I,4,50%,-4,-1.1,-26,2/18
+tweezer,buys,1h,I,1,100%,30,30.0,0,
+tweezer,sells,1h,I,3,33%,-34,-11.5,0,
+tweezer,both,1h,A,4,25%,-110,-27.6,-83,1/18
+tweezer,buys,1h,A,1,100%,76,75.9,0,
+tweezer,sells,1h,A,3,0%,-186,-62.0,0,
+tweezer,both,1h,D,4,50%,-20,-5.1,-63,2/18
+tweezer,buys,1h,D,1,100%,57,56.5,0,
+tweezer,sells,1h,D,3,33%,-77,-25.6,0,
+any pattern,both,none,I,145,53%,1468,10.1,798,12/18
+any pattern,buys,none,I,70,56%,1102,15.7,432,
+any pattern,sells,none,I,75,51%,366,4.9,40,
+any pattern,both,none,A,137,42%,-629,-4.6,-1442,9/18
+any pattern,buys,none,A,67,37%,642,9.6,-145,
+any pattern,sells,none,A,70,46%,-1272,-18.2,-1932,
+any pattern,both,none,D,143,51%,924,6.5,315,9/18
+any pattern,buys,none,D,69,52%,1478,21.4,889,
+any pattern,sells,none,D,74,50%,-554,-7.5,-1050,
+any pattern,both,15min,I,66,56%,631,9.6,180,11/18
+any pattern,buys,15min,I,25,52%,197,7.9,-230,
+any pattern,sells,15min,I,41,59%,434,10.6,86,
+any pattern,both,15min,A,61,43%,-1072,-17.6,-1644,8/18
+any pattern,buys,15min,A,25,40%,258,10.3,-177,
+any pattern,sells,15min,A,36,44%,-1330,-37.0,-1890,
+any pattern,both,15min,D,65,51%,-288,-4.4,-793,9/18
+any pattern,buys,15min,D,25,48%,135,5.4,-190,
+any pattern,sells,15min,D,40,52%,-424,-10.6,-928,
+any pattern,both,1h,I,69,58%,466,6.8,47,11/18
+any pattern,buys,1h,I,25,56%,-2,-0.1,-345,
+any pattern,sells,1h,I,44,59%,468,10.6,121,
+any pattern,both,1h,A,64,41%,-1441,-22.5,-2013,6/18
+any pattern,buys,1h,A,25,40%,75,3.0,-361,
+any pattern,sells,1h,A,39,41%,-1516,-38.9,-2076,
+any pattern,both,1h,D,68,53%,-274,-4.0,-779,9/18
+any pattern,buys,1h,D,25,52%,56,2.3,-269,
+any pattern,sells,1h,D,43,53%,-330,-7.7,-835,
+hanging man,both,none,I,20,40%,-44,-2.2,-173,5/18
+hanging man,buys,none,I,11,45%,-50,-4.5,-142,
+hanging man,sells,none,I,9,33%,6,0.6,-103,
+hanging man,both,none,A,19,26%,-39,-2.1,-457,4/18
+hanging man,buys,none,A,11,9%,-156,-14.2,-254,
+hanging man,sells,none,A,8,50%,117,14.7,-282,
+hanging man,both,none,D,19,37%,139,7.3,-240,6/18
+hanging man,buys,none,D,11,27%,54,4.9,-228,
+hanging man,sells,none,D,8,50%,85,10.6,-214,
+hanging man,both,15min,I,7,43%,12,1.6,-64,2/18
+hanging man,buys,15min,I,3,33%,-23,-7.7,0,
+hanging man,sells,15min,I,4,50%,34,8.6,-16,
+hanging man,both,15min,A,6,50%,300,49.9,-56,3/18
+hanging man,buys,15min,A,3,0%,-56,-18.7,0,
+hanging man,sells,15min,A,3,100%,356,118.6,0,
+hanging man,both,15min,D,6,67%,264,44.0,-2,4/18
+hanging man,buys,15min,D,3,33%,-2,-0.6,0,
+hanging man,sells,15min,D,3,100%,266,88.5,0,
+hanging man,both,1h,I,7,57%,92,13.1,-18,3/18
+hanging man,buys,1h,I,2,50%,10,4.8,0,
+hanging man,sells,1h,I,5,60%,82,16.4,-26,
+hanging man,both,1h,A,6,50%,208,34.6,-148,3/18
+hanging man,buys,1h,A,2,0%,-24,-11.8,0,
+hanging man,sells,1h,A,4,75%,231,57.8,-124,
+hanging man,both,1h,D,6,67%,203,33.8,-63,4/18
+hanging man,buys,1h,D,2,50%,31,15.3,0,
+hanging man,sells,1h,D,4,75%,172,43.0,-94,
+three crows,both,none,I,70,60%,707,10.1,-38,12/18
+three crows,buys,none,I,37,59%,591,16.0,-154,
+three crows,sells,none,I,33,61%,116,3.5,-286,
+three crows,both,none,A,69,55%,116,1.7,-512,12/18
+three crows,buys,none,A,38,58%,525,13.8,-103,
+three crows,sells,none,A,31,52%,-409,-13.2,-786,
+three crows,both,none,D,70,61%,442,6.3,-33,13/18
+three crows,buys,none,D,39,64%,478,12.3,3,
+three crows,sells,none,D,31,58%,-36,-1.2,-331,
+three crows,both,15min,I,23,61%,81,3.5,-358,6/18
+three crows,buys,15min,I,10,70%,310,31.0,-45,
+three crows,sells,15min,I,13,54%,-228,-17.6,-582,
+three crows,both,15min,A,23,57%,-202,-8.8,-629,5/18
+three crows,buys,15min,A,10,70%,356,35.6,-8,
+three crows,sells,15min,A,13,46%,-558,-43.0,-880,
+three crows,both,15min,D,23,61%,8,0.4,-326,5/18
+three crows,buys,15min,D,10,70%,220,22.0,-52,
+three crows,sells,15min,D,13,54%,-212,-16.3,-489,
+three crows,both,1h,I,30,67%,588,19.6,36,8/18
+three crows,buys,1h,I,14,79%,622,44.4,138,
+three crows,sells,1h,I,16,56%,-34,-2.1,-436,
+three crows,both,1h,A,30,63%,264,8.8,-153,7/18
+three crows,buys,1h,A,14,79%,647,46.2,257,
+three crows,sells,1h,A,16,50%,-383,-24.0,-759,
+three crows,both,1h,D,30,67%,355,11.8,30,6/18
+three crows,buys,1h,D,14,79%,437,31.2,145,
+three crows,sells,1h,D,16,56%,-82,-5.1,-377,
+any pattern+,both,none,I,157,52%,1359,8.7,689,11/18
+any pattern+,buys,none,I,76,54%,952,12.5,282,
+any pattern+,sells,none,I,81,51%,408,5.0,81,
+any pattern+,both,none,A,148,41%,-605,-4.1,-1417,10/18
+any pattern+,buys,none,A,73,36%,701,9.6,-85,
+any pattern+,sells,none,A,75,45%,-1306,-17.4,-1967,
+any pattern+,both,none,D,154,49%,667,4.3,59,8/18
+any pattern+,buys,none,D,75,48%,1249,16.7,660,
+any pattern+,sells,none,D,79,49%,-582,-7.4,-1078,
+any pattern+,both,15min,I,68,57%,722,10.6,271,12/18
+any pattern+,buys,15min,I,25,52%,227,9.1,-200,
+any pattern+,sells,15min,I,43,60%,495,11.5,148,
+any pattern+,both,15min,A,62,44%,-889,-14.3,-1461,8/18
+any pattern+,buys,15min,A,25,40%,288,11.5,-147,
+any pattern+,sells,15min,A,37,46%,-1177,-31.8,-1746,
+any pattern+,both,15min,D,66,52%,-144,-2.2,-648,9/18
+any pattern+,buys,15min,D,25,48%,165,6.6,-160,
+any pattern+,sells,15min,D,41,54%,-309,-7.5,-813,
+any pattern+,both,1h,I,72,60%,605,8.4,186,12/18
+any pattern+,buys,1h,I,25,56%,28,1.1,-315,
+any pattern+,sells,1h,I,47,62%,577,12.3,230,
+any pattern+,both,1h,A,66,41%,-1382,-20.9,-1954,6/18
+any pattern+,buys,1h,A,25,40%,105,4.2,-331,
+any pattern+,sells,1h,A,41,41%,-1487,-36.3,-2055,
+any pattern+,both,1h,D,70,53%,-223,-3.2,-728,8/18
+any pattern+,buys,1h,D,25,52%,86,3.5,-239,
+any pattern+,sells,1h,D,45,53%,-309,-6.9,-814,
