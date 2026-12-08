@@ -74,6 +74,17 @@ No rule change is made in code without the user's OK.
 - If delta is not confirming at the candle that breaks the first high, skip the trade and wait for another breakout
   of a new high (sell mirrors).
 
+## 15. Major-sized points (user OK, Dec 8, on the 10:10:35 short)
+- After the major top, the first low (and the lower high) must be real major moves, not 10-second wiggles:
+  the first low takes back >= 1/3 of the leg into the top; same for delta on its own line. (1/3 is my number.)
+
+## 16. Stop away from wicks (user, Dec 8)
+- Put the stop where reaching it most probably means a NEW structure (so we exit earlier on better terms via item 8),
+  never right above a small swing where a wick takes it. Test: stop 1 pt beyond the major top (sell) / bottom (buy).
+
+## 17. Overfitting (user, Dec 8)
+- Rules must be general, not fitted to June 1. Judge SETUPS (not P&L) on days we have not looked at.
+
 ## Parked
 - Big-trade bubbles ("forget about the bubble for now").
 

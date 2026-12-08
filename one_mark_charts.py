@@ -7,15 +7,15 @@ import structure_levels as SL, structure_comp as S
 import sys
 SUF = sys.argv[1] if len(sys.argv) > 1 else 'medium'          # e.g. large_late = major trend, agreed item 10 entry
 MAJ = SUF.startswith('large')
-day = '2026-06-01'; D = S.all_days()[day]; YOU = '#c2185b'; BLU = '#1f6fd1'
-L = pd.read_csv('results/structure_5s/one/trades_2026-06-01_' + SUF + '.csv')
+day = sys.argv[2] if len(sys.argv) > 2 else '2026-06-01'; D = S.all_days()[day]; YOU = '#c2185b'; BLU = '#1f6fd1'
+L = pd.read_csv(f'results/structure_5s/one/trades_{day}_' + SUF + '.csv')
 for c_ in ('entry', 'exit'): L[c_] = pd.to_datetime(L[c_], utc=True).dt.tz_convert('America/New_York')
 T = L.groupby('entry').agg(side=('side', 'first'), entry_px=('entry_px', 'first'), stop=('stop', 'first'), risk=('risk_pts', 'first'), q=('contracts', 'first'),
                            usd=('usd', 'sum'), how=('why', lambda s: '/'.join(s))).reset_index(); T['n'] = np.arange(1, len(T) + 1)
 H = pd.read_csv('results/structure_5s/hand/hand_vs_structure.csv'); H = H[H.session == 'RTH']
 H['t'] = pd.to_datetime('2026-' + H.entry, format='%Y-%m-%d %H:%M').dt.tz_localize('America/New_York') - pd.Timedelta(seconds=1)  # fill at that 1-min candle close
 h, l, cv = D.h.values, D.l.values, D.cvd.values; LP = SL.levels(h, l, (D.c < D.o).values); LD = SL.levels(cv, cv)
-OUT = 'results/structure_5s/one/mark_2026-06-01' + ('' if SUF == 'medium' else '_' + SUF) + '/'; os.makedirs(OUT, exist_ok=True)
+OUT = f'results/structure_5s/one/mark_{day}' + ('' if SUF == 'medium' else '_' + SUF) + '/'; os.makedirs(OUT, exist_ok=True)
 money = lambda v: f'{"+" if v > 0 else "-"}${abs(v):,.0f}'; paths = []
 for k in range(13):
     t0 = pd.Timestamp(f'{day} 09:30', tz='America/New_York') + pd.Timedelta(minutes=30 * k); t1 = t0 + pd.Timedelta(minutes=30)
@@ -60,7 +60,7 @@ for k in range(13):
         for s_ in ('top', 'right', 'left'): ax_.spines[s_].set_visible(False)
     b.set_ylabel('cumulative delta', color=SL.MUTE, fontsize=8); b.set_xlim(-2, len(W) + 2)
     tk = [j for j in x if W.ts[j].second == 0 and W.ts[j].minute % 2 == 0]; b.set_xticks(tk); b.set_xticklabels([f'{W.ts[j]:%H:%M}' for j in tk])
-    a.set_title(('MAJOR TREND · ' if MAJ else '') + f'Jun 1  {t0:%H:%M}-{t1:%H:%M}  ·  test: {len(tr)} trades {money(tr.usd.sum()) if len(tr) else ""}  ·  you: {len(hy)}', loc='left', fontsize=12, fontweight='bold', color=SL.INK, pad=10)
+    a.set_title(('MAJOR TREND · ' if MAJ else '') + f'{t0:%b %-d}  {t0:%H:%M}-{t1:%H:%M}  ·  test: {len(tr)} trades {money(tr.usd.sum()) if len(tr) else ""}  ·  you: {len(hy)}', loc='left', fontsize=12, fontweight='bold', color=SL.INK, pad=10)
     vat = lambda t: D.vwap.values[int(np.searchsorted(D.ts.values, t.to_datetime64()))]
     lines = ['#   time      side   stop pts  from VWAP  exits                  result'] + [f'{r.n:<3} {r.entry:%H:%M:%S}  {r.side:<5}  {r.risk:>7.2f}  {r.entry_px - vat(r.entry):>+8.1f}   {r.how:<22} {money(r.usd):>6}' for r in tr.itertuples()]
     lines += [f'YOU {r.t:%H:%M:%S}  {r.side:<5}  entry {r.entry_px:,.2f}  exit {r.exit} {r.exit_px:,.2f}  {money(r.usd)}' for r in hy.itertuples()]
