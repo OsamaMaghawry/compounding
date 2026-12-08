@@ -31,7 +31,7 @@ COST, RISK = .75, 250
 
 def windows():
     W = []
-    for name, mm, length in (('TOKYO', int(os.environ.get('TOKYO_M', 1200)), 90), ('LONDON', 180, 90), ('NY', 570, 90)):
+    for name, mm, length in (('TOKYO', int(os.environ.get('TOKYO_M', 1200)), 90), ('LONDON', int(os.environ.get('LONDON_M', 180)), 90), ('NY', 570, 90)):
         for i in np.nonzero(F.m.values == mm)[0]:
             if ts[i] < pd.Timestamp(A0, tz='America/New_York'): continue
             W.append((name, i, length))
