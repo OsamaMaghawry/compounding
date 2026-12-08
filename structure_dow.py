@@ -14,7 +14,7 @@ OUT = 'results/structure_5s/dow/'; os.makedirs(OUT, exist_ok=True)
 FEE, TICK, DT = 1.5, .25, 1.0
 
 
-def run(D, r2=1.5, big=False, pen=0.0, bub=0, bub_from='H2'):
+def run(D, r2=1.5, big=False, pen=0.0, bub=0, bub_from='H2', mgmt=None, mdelta=True, only_loss=False, only_big=False):
     h, l, o, c, vw, cv = D.h.values, D.l.values, D.o.values, D.c.values, D.vwap.values, D.cvd.values
     n = len(D); mins = (D.ts.dt.hour * 60 + D.ts.dt.minute).values
     PM, PI, PJ, DI = TU.prep(D)
@@ -58,8 +58,21 @@ def run(D, r2=1.5, big=False, pen=0.0, bub=0, bub_from='H2'):
         q = 2 if 0 < risk <= 37.5 else 1 if 0 < risk <= 75 else 0
         if q == 0: t += 1; continue
         tg = {1: e + sig * risk, 2: e + sig * r2 * risk}; legs = {1: None, 2: None} if q == 2 else {2: None}; j = t + 1
+        MP = {'minor': PM, 'int': PI, 'major': PJ}.get(mgmt, [])
         while j < n and any(v is None for v in legs.values()):
             last = mins[j] >= 15 * 60 + 59 or j == n - 1
+            if mgmt:                                     # manual exit: first close through the newest structure low (long) / high (short) made after entry
+                ps = [p for p in MP if p[1] == -sig and p[0] > t and p[2] <= j - 1]
+                if ps:
+                    q0 = ps[-1][0]; lv = l[q0] if sig == 1 else h[q0]
+                    brk = (c[j] < lv) if sig == 1 else (c[j] > lv)
+                    dok = (not mdelta) or ((cv[j] < cv[q0]) if sig == 1 else (cv[j] > cv[q0]))
+                    if only_loss and (c[j] - e) * sig >= 0: brk = False
+                    if only_big and risk <= 37.5: brk = False
+                    if brk and dok and j + 1 < n:
+                        for k_ in legs:
+                            if legs[k_] is None: legs[k_] = (j + 1, o[j + 1], 'structure exit')
+                        break
             for k_ in list(legs):
                 if legs[k_] is not None: continue
                 hit_s = (h[j] >= stop) if sig == -1 else (l[j] <= stop)
