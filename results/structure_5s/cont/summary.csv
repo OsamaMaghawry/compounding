@@ -1,0 +1,11 @@
+range_max_atr,min_pause_min,first 8 days,last 5 days (unseen)
+1.5,3.0,0.6/day 20% -49 (no top3 -129) green 1/8 best day +78,0.2/day 100% +72 (no top3 +0) green 1/5 best day +72
+1.5,6.0,0.1/day 0% -72 (no top3 +0) green 0/8 best day +0,0.0/day 0% +0 (no top3 +0) green 0/5 best day +0
+2.0,3.0,0.0/day 0% +0 (no top3 +0) green 0/8 best day +0,0.2/day 100% +23 (no top3 +0) green 1/5 best day +23
+2.0,6.0,0.0/day 0% +0 (no top3 +0) green 0/8 best day +0,0.2/day 100% +23 (no top3 +0) green 1/5 best day +23
+2.5,3.0,0.1/day 0% -20 (no top3 +0) green 0/8 best day +0,0.4/day 0% -148 (no top3 +0) green 0/5 best day +0
+2.5,6.0,0.1/day 0% -20 (no top3 +0) green 0/8 best day +0,0.4/day 0% -148 (no top3 +0) green 0/5 best day +0
+3.0,3.0,0.1/day 100% +18 (no top3 +0) green 1/8 best day +18,0.0/day 0% +0 (no top3 +0) green 0/5 best day +0
+3.0,6.0,0.1/day 100% +18 (no top3 +0) green 1/8 best day +18,0.0/day 0% +0 (no top3 +0) green 0/5 best day +0
+4.0,3.0,0.2/day 50% +12 (no top3 +0) green 1/8 best day +18,0.0/day 0% +0 (no top3 +0) green 0/5 best day +0
+4.0,6.0,0.2/day 50% +12 (no top3 +0) green 1/8 best day +18,0.0/day 0% +0 (no top3 +0) green 0/5 best day +0
