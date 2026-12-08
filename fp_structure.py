@@ -23,6 +23,10 @@ if BAR > 1:                                                                  # r
         o=('o', 'first'), h=('h', 'max'), l=('l', 'min'), c=('c', 'last'), dl=('dl', 'sum'), atr=('atr', 'first'), tpv=('tpv', 'sum'), v=('v', 'sum'), ts=('ts', 'first'))
     MAP = {k: j for j, k in enumerate(G.index)}; ONE2BAR = np.array([MAP[k] for k in g])
     o, h, l, c, dl, atr, TPV, V = (G[k].values for k in ('o', 'h', 'l', 'c', 'dl', 'atr', 'tpv', 'v')); ts = G.ts.reset_index(drop=True)
+_cs = pd.Series(c); _d = _cs.diff(); _up = _d.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean(); _dn = (-_d.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean()
+RSI = (100 - 100 / (1 + _up / _dn.replace(0, np.nan))).fillna(50).values
+_m = _cs.ewm(span=12, adjust=False).mean() - _cs.ewm(span=26, adjust=False).mean(); MACDH = (_m - _m.ewm(span=9, adjust=False).mean()).values
+VOLR = (pd.Series(V) / pd.Series(V).rolling(20).mean().shift()).values
 OUT = OUT if BAR == 1 else OUT.rstrip('/') + f'_{BAR}m/'; os.makedirs(OUT, exist_ok=True)
 
 
@@ -62,6 +66,12 @@ def run(W, fair, K, n, cdm, stop_m, rr=1.5):
                 if not ((c[u] < sw) if d == -1 else (c[u] > sw)): continue
                 if cdm == 'below_ext':
                     if not ((cd[u - i0] < cd[kX - i0]) if d == -1 else (cd[u - i0] > cd[kX - i0])): continue
+                elif cdm == 'rsi_div':                                          # RSI lower at the lower high than at the extreme
+                    if not ((RSI[k2] < RSI[kX] - 2) if d == -1 else (RSI[k2] > RSI[kX] + 2)): continue
+                elif cdm == 'macd':                                             # MACD histogram already pointing the trade's way
+                    if not (MACDH[u] * d > 0): continue
+                elif cdm == 'volume':                                           # break candle on >= 1.5x normal volume
+                    if not (VOLR[u] >= 1.5): continue
                 elif cdm == 'struct':
                     seg = cd[:u - i0 + 1]; pk = int(np.argmax(seg) if d == -1 else np.argmin(seg))
                     kk = last_lower_pivot(seg, pk, len(seg), n, d == -1, seg[pk])
@@ -89,7 +99,7 @@ def run(W, fair, K, n, cdm, stop_m, rr=1.5):
 if __name__ == '__main__':
     tag = os.environ['TAG']; months = ('06', '07', '08', '09', '10') if tag == 'tune' else ('11', '12')
     W = windows(); res = []
-    for fair, K, n, cdm, sm in itertools.product(('open', 'pre60'), (1.5, 2.0), (2, 3, 5), ('struct', 'below_ext', 'none'), ('lh', 'ext')):
+    for fair, K, n, cdm, sm in itertools.product(('open', 'pre60'), (1.5, 2.0), tuple(int(x) for x in os.environ.get('PIVN', '2,3,5').split(',')), tuple(os.environ.get('DMODES', 'struct,below_ext,none').split(',')), ('lh', 'ext')):
         t = run(W, fair, K, n, cdm, sm)
         for s in ('TOKYO', 'LONDON', 'NY', 'NEWS_INLINE', 'ALL'):
             z = t if (s == 'ALL' or not len(t)) else t[t.session == s]
