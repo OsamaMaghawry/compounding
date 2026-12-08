@@ -1,0 +1,5 @@
+model,stop,trades,win,usd,max_dd,ret_dd,jun_oct,nov_dec,pass500,fail500,weeks
+price + delta,move to halfway after +1R,85,54%,8014,1156,6.9,7167,847,95%,5%,9.0
+price + delta,move to breakeven after +1R,85,48%,7778,906,8.6,6681,1097,98%,2%,9.6
+price only,move to halfway after +1R,106,46%,5984,1669,3.6,4891,1093,87%,13%,10.8
+price only,move to breakeven after +1R,106,42%,5734,1544,3.7,4891,843,90%,10%,11.8
