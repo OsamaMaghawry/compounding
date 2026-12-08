@@ -21,7 +21,7 @@ EXITS = 'ABCDEFGHIJKLM'
 
 
 PATTERNS = ['any green', 'hammer', 'engulfing', 'close above prior high', 'pin bar at band', 'morning star', 'tweezer', 'any pattern',
-            'hanging man', 'three crows', 'any pattern+']
+            'hanging man', 'three crows', 'any pattern+', 'harami', 'any pattern + harami']
 # For SELLS every pattern is the mirror: hammer -> SHOOTING STAR, hanging man (sell) <-> inverted hammer (buy),
 # three black crows (sell) <-> three white soldiers (buy).
 
@@ -47,10 +47,14 @@ def pattern(o, h, l, c, lo, up, i, d, name):
         # three black crows (sell): three red candles, each closing lower and opening inside the previous body.
         # Buy space: three white soldiers.
         'three crows': all(c[k] > o[k] for k in (i - 2, i - 1, i)) and c[i - 1] > c[i - 2] and c[i] > c[i - 1]
-                       and o[i - 2] < o[i - 1] <= c[i - 2] and o[i - 1] < o[i] <= c[i - 1]}
+                       and o[i - 2] < o[i - 1] <= c[i - 2] and o[i - 1] < o[i] <= c[i - 1],
+        # harami ('pregnant', the opposite of engulfing): previous candle red with a bigger body, this green body sits
+        # inside the previous body. Sells: bearish harami (mirror).
+        'harami': c[i - 1] < o[i - 1] and o[i] >= c[i - 1] and c[i] <= o[i - 1] and body < abs(o[i - 1] - c[i - 1])}
     if name == 'any green': return True
-    if name == 'any pattern': return any(v for k, v in pats.items() if k not in ('hanging man', 'three crows'))
-    if name == 'any pattern+': return any(pats.values())
+    if name == 'any pattern': return any(v for k, v in pats.items() if k not in ('hanging man', 'three crows', 'harami'))
+    if name == 'any pattern + harami': return any(v for k, v in pats.items() if k not in ('hanging man', 'three crows'))
+    if name == 'any pattern+': return any(v for k, v in pats.items() if k != 'harami')
     return bool(pats[name])
 
 
