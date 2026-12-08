@@ -164,7 +164,7 @@ def chart_all(D, Z, t0, t1, title, fn):
     fig, (a, b) = plt.subplots(2, 1, figsize=(7.2, 12.5), dpi=200, sharex=True, gridspec_kw=dict(height_ratios=[3, 1.25], hspace=.04))
     up = c >= o
     a.vlines(x, l, h, color=np.where(up, UP, DN), lw=.9, zorder=3)
-    a.bar(x, np.maximum(abs(c - o), .25), bottom=np.minimum(o, c), width=.7, color=np.where(up, UP, DN), zorder=4)
+    a.bar(x, np.maximum(abs(c - o), .25), bottom=np.minimum(o, c), width=.6, color=np.where(up, UP, DN), zorder=4)
     a.plot(x, W.vwap, color=VW, lw=2.2, zorder=5, label='VWAP (from 18:00 ET)')
     b.plot(x, W.cvd, color=PUR, lw=1.3, zorder=4)
     def col(lab): return UP if lab in ('HH', 'HL') else DN
@@ -172,10 +172,11 @@ def chart_all(D, Z, t0, t1, title, fn):
     xs = [s[0] for s in S]; ys = [s[1] for s in S]; a.plot(xs, ys, color='#555', lw=1, zorder=6)
     ds = [Ld.get(s[4], np.nan) for s in S]; dx = [s[0] for s in S]
     dxx = [s[0] for s in S]; dyy = [cvd_all[s[0] + a0] for s in S]; b.plot(dxx, dyy, color='#555', lw=1, zorder=6)
-    for (i, p, k, lab, q) in S:
+    for n, (i, p, k, lab, q) in enumerate(S, 1):
         a.scatter([i], [p], s=34, color=col(lab), zorder=8, edgecolor='white', lw=.7)
-        a.annotate(f"{'H' if k == 1 else 'L'}\n{lab}" if k == 1 else f"{lab}\n{'L'}", (i, p), xytext=(0, 8 if k == 1 else -9), textcoords='offset points',
-                   ha='center', va='bottom' if k == 1 else 'top', fontsize=7.5, fontweight='bold', color=col(lab), zorder=9, linespacing=.9)
+        a.annotate(f"{n}·{lab}", (i, p), xytext=(0, 9 if k == 1 else -10), textcoords='offset points',
+                   ha='center', va='bottom' if k == 1 else 'top', fontsize=8, fontweight='bold', color=col(lab), zorder=9,
+                   bbox=dict(boxstyle='round,pad=.15', fc='white', ec='none', alpha=.8))
         dv = cvd_all[i + a0]; prev = [cvd_all[s2[0]] for s2 in Z if s2[2] == k and s2[0] < i + a0]
         dlab = None if not prev else (('HH' if dv > prev[-1] else 'LH') if k == 1 else ('HL' if dv > prev[-1] else 'LL'))
         if dlab:
@@ -187,17 +188,16 @@ def chart_all(D, Z, t0, t1, title, fn):
         ax_.fill_between(x, 0, 1, where=~above, transform=ax_.get_xaxis_transform(), color=DN, alpha=.045, lw=0)
         ax_.grid(axis='y', color=GRID, lw=.7); ax_.set_axisbelow(True); ax_.tick_params(colors=MUTE, length=0, labelsize=8)
         for s in ('top', 'right', 'left'): ax_.spines[s].set_visible(False)
-    a.set_title(title, loc='left', fontsize=12, fontweight='bold', color=INK, pad=12); a.legend(loc='upper left', fontsize=8, frameon=False)
+    a.set_title(title + '   (VWAP = gold line)', loc='left', fontsize=12, fontweight='bold', color=INK, pad=12)
     b.set_ylabel('cumulative delta', color=MUTE, fontsize=8)
-    tk = [j for j in x if W.ts[j].second == 0]; b.set_xticks(tk); b.set_xticklabels([f'{W.ts[j]:%H:%M}' if W.ts[j].minute % 2 == 0 else '' for j in tk])
+    tk = [j for j in x if W.ts[j].second % 15 == 0]; b.set_xticks(tk); b.set_xticklabels([f'{W.ts[j]:%H:%M}' if W.ts[j].second == 0 else f':{W.ts[j].second}' for j in tk])
     b.set_xlim(-2, len(W) + 2)
-    note = ('5-second candles. EVERY swing high (H) and swing low (L) is marked, joined by the dark line. Each high is labeled against the high\n'
-            'before it (HH higher / LH lower), each low against the low before it (HL higher / LL lower). Green = HH/HL, red = LH/LL.\n'
-            'Delta (bottom) is read at the same swing candles and labeled the same way. Shading: green above VWAP, red below.\n'
-            'Swing = price turns 0.6 x the 1-minute ATR from the high/low. Swings are found once on the whole day, so they never move.')
-    fig.text(.03, .012, note, fontsize=7.2, color=INK, va='bottom')
+    note = ('5-second candles. Every swing is numbered in order. Highs: HH (above the previous high) or LH (below it).\n'
+            'Lows: HL (above the previous low) or LL (below it). Delta panel: the same swings, same labels.\n'
+            'Shading: green = price above VWAP, red = below. Swing = price turns 0.6 x the 1-minute ATR.')
+    fig.text(.03, .012, note, fontsize=7.6, color=INK, va='bottom')
     fig.subplots_adjust(left=.13, right=.97, top=.95, bottom=.075); fig.savefig(OUT + fn, facecolor='white'); plt.close(fig)
-    return [(f'{W.ts[i]:%H:%M:%S}', 'high' if k == 1 else 'low', p, lab) for (i, p, k, lab, q) in S]
+    return [(fn[5:-4], n, f'{W.ts[i]:%H:%M:%S}', 'high' if k == 1 else 'low', p, lab) for n, (i, p, k, lab, q) in enumerate(S, 1)]
 
 
 def run_all(windows, kp=.6):
@@ -210,4 +210,4 @@ def run_all(windows, kp=.6):
             fn = f'zoom_{day}_{s.replace(":", "")}.png'
             for r in chart_all(D, Z, f'{day} {s}', f'{day} {e}', f'NQ 5-second · {pd.Timestamp(day):%a %b %-d} · {s}–{e} ET', fn): rows.append((day, *r))
             print(fn)
-    pd.DataFrame(rows, columns=['day', 'time', 'swing', 'price', 'label']).to_csv(OUT + 'zoom_swings.csv', index=False)
+    pd.DataFrame(rows, columns=['day', 'chart', 'number', 'time', 'swing', 'price', 'label']).to_csv(OUT + 'zoom_swings.csv', index=False)
