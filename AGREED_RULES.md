@@ -65,6 +65,11 @@ No rule change is made in code without the user's OK.
 - How the test measures "real lower high" (my number, user can change it): the delta bounce is at least 1/3 of its
   drop from the top to the first low. 9:52 short: 193 of 516 (37%) -> real. 10:19:50 short: 78 of 489 (16%) -> not real.
 
+## 13. Enter on the candle, not after the points are "confirmed" (user, Dec 8, on the 12:26 buy)
+- Buy: low, then high, then higher low, then the candle CLOSES above the first high -> buy right there. Sell mirrors.
+- The test was minutes late because it waited until its major points were confirmed (30,483.50 / 30,471.25 were
+  only recognised at 12:26:15; the close above 30,483.50 was at 12:23:25). Now read live: `structure_live.py`.
+
 ## Parked
 - Big-trade bubbles ("forget about the bubble for now").
 
