@@ -39,6 +39,12 @@ def windows():
         for i in np.nonzero(F.m.values == mm)[0]:
             if ts[i] < pd.Timestamp(A0, tz='America/New_York') or i == 0: continue
             if V[i] >= 3 * max(V[i - 1], 1) and (h[i:i + 5].max() - l[i:i + 5].min()) >= .5 * atr[i]: W.append(('NEWS', i, 60))
+    if os.environ.get('CAL'):                                                 # use the dated calendar instead of volume detection
+        W = [w for w in W if w[0] != 'NEWS']
+        C = pd.read_csv('results/fair_price/news_calendar.csv')
+        for r in C.itertuples():
+            j = np.nonzero((ts.dt.strftime('%Y-%m-%d %H:%M') == f'{r.date} {r.time}').values)[0]
+            if len(j): W.append(('NEWS_' + r.label.upper(), int(j[0]), 60))
     return W
 
 
@@ -94,7 +100,7 @@ def stats(t):
     byday = t.groupby(t.entry.dt.date).usd.sum()
     r = dict(trades=len(t), win=f'{(t.R > 0).mean():.0%}', usd=round(tot), max_dd=round(dd), ret_dd=round(tot / max(dd, 1), 2),
              best_day_share=f'{byday.max() / tot:.0%}' if tot > 0 else '-', without_top3=round(tot - t.nlargest(3, 'usd').usd.sum()))
-    for s in ('TOKYO', 'LONDON', 'NY', 'NEWS'):
+    for s in ('TOKYO', 'LONDON', 'NY', 'NEWS', 'NEWS_INLINE', 'NEWS_SURPRISE'):
         z = t[t.session == s]; r[s] = f'{len(z)}/{round(z.usd.sum()):+}' if len(z) else '-'
     return r
 
