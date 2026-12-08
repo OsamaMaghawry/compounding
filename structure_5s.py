@@ -109,7 +109,7 @@ def chart(W, title, fn, kp, kd):
         for sw in S:
             i, p, k, lab = sw[:4]; agree = len(sw) < 6 or sw[5] == lab
             col = (UP if lab in ('HH', 'HL') else DN) if agree else '#9a9a9a'
-            if not agree: lab = lab + ' (diverges)' 
+
             ax_.scatter([i], [p], s=28, color=col, zorder=8, edgecolor='white', lw=.6)
             ax_.annotate(lab, (i, p), xytext=(0, 7 if k == 1 else -12), textcoords='offset points', ha='center', fontsize=8, fontweight='bold', color=col, zorder=9)
     b.plot(x, cv, color=PUR, lw=1.2, zorder=4); b.axhline(cv[0], color=GRID, lw=.8)
@@ -133,7 +133,7 @@ def chart(W, title, fn, kp, kd):
 if __name__ == '__main__':
     B = load(['2026-06-01', '2026-06-02', '2026-06-03'])
     B.drop(columns='b').to_csv(OUT + 'nq_5s_2026-06-01_02.csv.gz', index=False)
-    thr_p, thr_d = float(os.environ.get('KP', 1.0)), float(os.environ.get('KD', .6))
+    thr_p, thr_d = float(os.environ.get('KP', .6)), float(os.environ.get('KD', .6))
     rows = []
     for day in ('2026-06-01', '2026-06-02'):
         for s, e in (('09:30', '10:00'), ('10:00', '10:30'), ('10:30', '11:00'), ('11:00', '11:30')):
