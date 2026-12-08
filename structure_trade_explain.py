@@ -56,7 +56,7 @@ def explain(n):
     if steps: a.hlines(prev_v, X(prev_x), X(ix), color=SL.DN, lw=1.2, zorder=8); a.annotate('contract 2 stop\nfollows each new\nintermediate ' + ('low' if d == 1 else 'high'), (X(steps[0][0]), steps[0][1]), xytext=(8, -40 if d == 1 else 14), textcoords='offset points', fontsize=7.2, color=SL.DN, bbox=dict(boxstyle='round,pad=.15', fc='white', ec='none', alpha=.85))
     for (_, q), j in zip(legs.iterrows(), xs):
         a.scatter([X(j)], [q.exit_px], marker='X', s=120, color=SL.UP if q.usd > 0 else SL.DN, edgecolor='white', zorder=12)
-        a.annotate(f'c{q.leg} out {money(q.usd)}', (X(j), q.exit_px), xytext=(6, 6 if q.leg == 1 else -14), textcoords='offset points', fontsize=7.6, fontweight='bold', color=SL.UP if q.usd > 0 else SL.DN, zorder=12)
+        a.annotate(f'c{q.leg} out {money(q.usd)}', (X(j), q.exit_px), xytext=(-8, 8 if q.leg == 1 else -16), textcoords='offset points', ha='right', fontsize=7.6, fontweight='bold', color=SL.UP if q.usd > 0 else SL.DN, zorder=12)
     # delta
     for i in (dpx[0][0], dpx[1][0]):
         if a0 <= i <= a1: b.scatter([X(i)], [cv[i]], s=120, facecolor='none', edgecolor=PURP, lw=2, zorder=8)
@@ -65,7 +65,7 @@ def explain(n):
     for ax_ in (a, b):
         ax_.grid(axis='y', color=SL.GRID, lw=.7); ax_.set_axisbelow(True); ax_.tick_params(colors=SL.MUTE, length=0, labelsize=8)
         for s_ in ('top', 'right', 'left'): ax_.spines[s_].set_visible(False)
-    lo_, hi_ = min(W.l.min(), r.stop), max(W.h.max(), r.stop); pad = (hi_ - lo_) * .08; a.set_ylim(lo_ - pad, hi_ + pad)
+    lo_, hi_ = min(W.l.min(), r.stop, tgt), max(W.h.max(), r.stop, tgt); pad = (hi_ - lo_) * .08; a.set_ylim(lo_ - pad, hi_ + pad)
     b.set_ylabel('cumulative delta', color=SL.MUTE, fontsize=8); b.set_xlim(-2, len(W) + 26)
     every = 1 if len(W) <= 200 else 2 if len(W) <= 400 else 5
     tk = [j for j in x if W.ts[j].second == 0 and W.ts[j].minute % every == 0]; b.set_xticks(tk); b.set_xticklabels([f'{W.ts[j]:%H:%M}' for j in tk])
