@@ -20,7 +20,30 @@ FEE, TICK = 1.5, .25; OUT = 'results/bollinger/'
 EXITS = 'ABCDEFGHIJKLM'
 
 
-def run(R, flt, X, BW=2.0):
+PATTERNS = ['any green', 'hammer', 'engulfing', 'close above prior high', 'pin bar at band', 'morning star', 'tweezer', 'any pattern']
+
+
+def pattern(o, h, l, c, lo, up, i, d, name):
+    """Candle pattern on the trigger candle i (buy, d=+1; sell mirrors by flipping prices). Fixed definitions:
+    hammer: lower wick >= 2x body and close in the top third of the range; engulfing: body engulfs the previous red body;
+    close above prior high: closes above the previous candle's high; pin bar at band: low below the lower band, close back
+    inside, lower wick >= 2x body; morning star: red candle, small-body candle (body <= 1/3 of the red's), then this green
+    closes above the red's midpoint; tweezer: this low equal (within 1 tick) to the previous low."""
+    if d == -1: o, h, l, c, lo = -o, -l, -h, -c, -up
+    rng = h[i] - l[i]; body = abs(c[i] - o[i]); lw = min(o[i], c[i]) - l[i]
+    pats = {
+        'hammer': rng > 0 and lw >= 2 * body and c[i] >= l[i] + 2 / 3 * rng,
+        'engulfing': c[i - 1] < o[i - 1] and c[i] >= o[i - 1] and o[i] <= c[i - 1],
+        'close above prior high': c[i] > h[i - 1],
+        'pin bar at band': l[i] < lo[i] and c[i] > lo[i] and lw >= 2 * body,
+        'morning star': c[i - 2] < o[i - 2] and abs(c[i - 1] - o[i - 1]) <= abs(c[i - 2] - o[i - 2]) / 3 and c[i] > (o[i - 2] + c[i - 2]) / 2,
+        'tweezer': abs(l[i] - l[i - 1]) <= .25}
+    if name == 'any green': return True
+    if name == 'any pattern': return any(pats.values())
+    return bool(pats[name])
+
+
+def run(R, flt, X, BW=2.0, pat='any green'):
     o, h, l, c = R.o.values, R.h.values, R.l.values, R.c.values; n = len(R); ts = R.index
     mid = R.groupby('seg').c.transform(lambda v: v.rolling(20).mean()).values; sd = R.groupby('seg').c.transform(lambda v: v.rolling(20).std()).values
     lo, up = mid - BW * sd, mid + BW * sd
@@ -36,6 +59,7 @@ def run(R, flt, X, BW=2.0):
         elif arm and ((arm == 1 and c[i] > o[i]) or (arm == -1 and c[i] < o[i])):
             d = arm; arm = 0; ext = min(ext, l[i]) if d == 1 else max(ext, h[i])
             if flt is not None and flt[i] != d: i += 1; continue
+            if not pattern(o, h, l, c, lo, up, i, d, pat): i += 1; continue
             e = o[i + 1]; A = atr[i]
             if not A > 0: i += 1; continue
             sm = {'B': 1, 'C': 1, 'D': 1.5}.get(X, 2)
