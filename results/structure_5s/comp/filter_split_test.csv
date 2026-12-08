@@ -1,0 +1,9 @@
+skip if,first 8 days,last 5 days (unseen)
+(none),"36/day 32% +2,483 (no top3 -23) green 4/8","38/day 33% +527 (no top3 -1,136) green 2/5"
+wide,"9/day 26% +1,898 (no top3 -442) green 6/8",8/day 33% +927 (no top3 -390) green 3/5
+extended,"27/day 35% +3,950 (no top3 +1,444) green 4/8","31/day 33% +355 (no top3 -1,308) green 3/5"
+deep,"27/day 33% +3,278 (no top3 +772) green 4/8","26/day 34% +1,030 (no top3 -632) green 2/5"
+wide + extended,"8/day 29% +2,038 (no top3 -302) green 5/8",7/day 29% +733 (no top3 -584) green 3/5
+wide + deep,"8/day 29% +2,366 (no top3 +26) green 6/8",6/day 32% +965 (no top3 -352) green 2/5
+extended + deep,"18/day 39% +4,746 (no top3 +2,240) green 6/8",19/day 33% +858 (no top3 -804) green 2/5
+wide + extended + deep,"7/day 33% +2,506 (no top3 +166) green 5/8",5/day 27% +771 (no top3 -546) green 2/5
