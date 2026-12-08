@@ -43,7 +43,9 @@ def run(n, ma, sig, filt, L=9):
     hh = hot_hour_at.reindex(B.end.values, method='ffill').fillna(False).values.astype(bool)
     run_h = B.groupby('gday').h.cummax().values; run_l = B.groupby('gday').l.cummin().values
     dd_ = (run_h - run_l) >= 2 * B.gday.map(D.avg10).values
-    act = {'none': np.ones(len(B), bool), 'hour': hh, 'day': dd_, 'either': hh | dd_}[filt]
+    k = float(filt[3:]) if filt.startswith('day') and len(filt) > 3 else 2.0
+    dd_ = (run_h - run_l) >= k * B.gday.map(D.avg10).values
+    act = {'none': np.ones(len(B), bool), 'hour': hh, 'either': hh | dd_}.get(filt, dd_)
     mins = (B.ts.dt.hour * 60 + B.ts.dt.minute).values; endm = mins + n
     o, ts = B.o.values, B.ts
     skip = np.zeros(len(B), bool)                                                    # roll evenings (Globex day of the roll)
@@ -75,8 +77,8 @@ def stats(T):
 if __name__ == '__main__':
     hj = H[H.ts >= M0]; print('hot hours:', int(hj.hot.sum()), 'of', len(hj))
     res = []; TAG = os.environ.get('TAG', M0[:7])
-    for n, (ma, L), sig, filt in itertools.product((5, 10, 15, 60), (('EMA', 9), ('SMA', 9), ('EMA', 20)), ('cvd', 'bar'), ('hour', 'none')):
+    for n, (ma, L), sig, filt in itertools.product((5, 10, 15, 60), (('EMA', 9), ('SMA', 9), ('EMA', 20)), ('cvd', 'bar'), tuple(os.environ.get('FILTS', 'hour,none').split(','))):
         T = run(n, ma, sig, filt, L); r = dict(month=TAG, tf=f'{n}m', ma=f'{ma}{L}', delta=sig, filter=filt); r.update(stats(T)); res.append(r)
         T.to_csv(OUT + f'trades_{TAG}_{n}m_{ma}{L}_{sig}_{filt}.csv', index=False)
-    R = pd.DataFrame(res); R.to_csv(OUT + f'grid_{TAG}.csv', index=False); pd.set_option('display.width', 250)
+    R = pd.DataFrame(res); R.to_csv(OUT + f'grid_{TAG}' + os.environ.get('SUFFIX', '') + '.csv', index=False); pd.set_option('display.width', 250)
     print(R.to_string(index=False))
