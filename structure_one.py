@@ -13,7 +13,7 @@ import numpy as np, pandas as pd, structure_turn as TU
 FEE, TICK, EQ = 1.5, .25, 1.0
 
 
-def run(D, size='medium'):
+def run(D, size='medium', late=True):
     h, l, o, c, vw, cv = D.h.values, D.l.values, D.o.values, D.c.values, D.vwap.values, D.cvd.values
     n = len(D); mins = (D.ts.dt.hour * 60 + D.ts.dt.minute).values
     PM, PI, PJ, DI = TU.prep(D); P = {'small': sorted(PM), 'medium': PI, 'large': PJ}[size]
@@ -29,9 +29,18 @@ def run(D, size='medium'):
             H = hs[-1][0]; L1, L0 = ls[-1][0], ls[-2][0]
             if H in used or L1 > H and False: continue
             lv = h[H] if d == 1 else l[H]
-            if not ((c[t] > lv >= c[t - 1]) if d == 1 else (c[t] < lv <= c[t - 1])): continue
             hl = (l[L1] >= l[L0] - EQ) if d == 1 else (h[L1] <= h[L0] + EQ)          # higher low (or double bottom)
             if not hl: continue
+            fresh = (c[t] > lv >= c[t - 1]) if d == 1 else (c[t] < lv <= c[t - 1])
+            if not fresh:
+                # AGREED_RULES item 10 (user OK Dec 8): the points are only seen ~20-50 s after they print. If the close
+                # beyond the first low already happened after the lower/higher high printed, enter now when the points
+                # become visible, unless price already ran more than 1R (break level to stop) past the break level.
+                if not late or H > L1 or max(hs[-1][2], ls[-1][2]) != t: continue
+                lo_k = (l[L1] - TICK) if d == 1 else (h[L1] + TICK)
+                past = (c[L1:t + 1] > lv) if d == 1 else (c[L1:t + 1] < lv)
+                if not past.any() or not ((c[t] > lv) if d == 1 else (c[t] < lv)): continue
+                if (c[t] - lv) * d > (lv - lo_k) * d: continue
             dl = [p for p in DP if p[1] == -d and p[2] <= t][-2:]; dh = [p for p in DP if p[1] == d and p[2] <= t]
             if len(dl) < 2 or not dh: continue
             if not (((cv[dl[1][0]] > cv[dl[0][0]]) and cv[t] > cv[dh[-1][0]]) if d == 1 else ((cv[dl[1][0]] < cv[dl[0][0]]) and cv[t] < cv[dh[-1][0]])): continue

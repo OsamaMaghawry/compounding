@@ -6,7 +6,7 @@ plt.rcParams['text.parse_math'] = False
 import structure_levels as SL, structure_comp as S, structure_turn as TU
 day = '2026-06-01'; tm = sys.argv[1] if len(sys.argv) > 1 else '10:12:15'
 D = S.all_days()[day]; h, l, c, vw, cv = D.h.values, D.l.values, D.c.values, D.vwap.values, D.cvd.values; ts = D.ts
-L = pd.read_csv('results/structure_5s/one/trades_2026-06-01_medium.csv')
+L = pd.read_csv(f'results/structure_5s/one/trades_2026-06-01_medium{sys.argv[2] if len(sys.argv) > 2 else ""}.csv')
 for k in ('entry', 'exit', 'swing_high_time', 'higher_low_time', 'signal_time'): L[k] = pd.to_datetime(L[k], utc=True).dt.tz_convert('America/New_York')
 legs = L[L.entry.dt.strftime('%H:%M:%S') == tm]; r = legs.iloc[0]; d = 1 if r.side == 'long' else -1
 PM, PI, PJ, DI = TU.prep(D); at = lambda t: int(np.nonzero((ts == t).values)[0][0])
