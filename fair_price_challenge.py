@@ -16,7 +16,7 @@ OUT = 'results/fair_price/challenge/'; os.makedirs(OUT, exist_ok=True)
 o, h, l, c, dl, atr, ts, TPV, V = FP.o, FP.h, FP.l, FP.c, FP.dl, FP.atr, FP.ts, FP.TPV, FP.V
 
 
-def run(W, fair, K, ex, maxn=1, entry='turn'):
+def run(W, fair, K, ex, maxn=1, entry='turn', buf=.25, min_rr=1.0, cap=None):
     rows = []
     mode, par = (ex.split(':') + [None])[:2]; par = float(par) if par else None
     for name, i0, L in W:
@@ -38,8 +38,9 @@ def run(W, fair, K, ex, maxn=1, entry='turn'):
             if sig is None: u += 1; continue
             d, e, ei = sig
             X = h[i0:ei + 1].max() if d == -1 else l[i0:ei + 1].min()
-            rew = (fp - e) * d; st = X - d * .25 * a; risk = (e - st) * d
-            if rew <= .2 * a or risk <= 0 or rew < risk: u = ei + 1; continue
+            rew = (fp - e) * d; st = X - d * buf * a; risk = (e - st) * d
+            if cap and risk > cap * a: u = ei + 1; continue
+            if rew <= .2 * a or risk <= 0 or rew < min_rr * risk: u = ei + 1; continue
             if mode == 'fair': legs = [(1.0, fp)]
             elif mode == 'frac': legs = [(1.0, e + d * par * rew)]
             elif mode == 'R': legs = [(1.0, e + d * par * risk)]
