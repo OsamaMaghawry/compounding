@@ -70,6 +70,10 @@ No rule change is made in code without the user's OK.
 - The test was minutes late because it waited until its major points were confirmed (30,483.50 / 30,471.25 were
   only recognised at 12:26:15; the close above 30,483.50 was at 12:23:25). Now read live: `structure_live.py`.
 
+## 14. Delta must confirm on the breakout candle (user, Dec 8)
+- If delta is not confirming at the candle that breaks the first high, skip the trade and wait for another breakout
+  of a new high (sell mirrors).
+
 ## Parked
 - Big-trade bubbles ("forget about the bubble for now").
 

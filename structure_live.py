@@ -4,7 +4,8 @@ BUY (sell mirrors), on the major trend:
   2. After it price rises to a FIRST HIGH, then pulls back to a HIGHER LOW (above the bottom). The pullback must be real:
      at least 1/3 of the rise from the bottom to the first high (my number, same as item 12).
   3. A candle CLOSES above the first high -> buy the next candle's open. No waiting for the points to be "confirmed".
-  4. Delta does the same thing on its own line at that moment: delta bottom, delta first high, delta higher low (real
+  4. (item 14) If delta does not confirm on that candle, skip it and wait for a breakout of a new, higher high.
+  5. Delta does the same thing on its own line at that moment: delta bottom, delta first high, delta higher low (real
      pullback, 1/3), and delta now above its first high (no broadening).
   Stop 1 tick below the higher low. 2 MNQ if <= 37.5 pts, 1 if <= 75, else skip. Contract 1 at 1R, contract 2 at 1.5R or
   a close below the newest confirmed low after entry. One trade per bottom/top. $1.50 per contract round trip."""
@@ -38,21 +39,23 @@ def run(D, size='large', retr=1/3):
             an = [p for p in P if p[1] == -d and p[2] <= t]
             if not an: continue
             a = an[-1][0]
-            if a in used: continue
+            if a in used: continue                                                 # one trade per bottom/top
             pt = pattern(h, l, a, t, d, retr)
             if pt is None: continue
             fh, pl = pt; lv = h[fh] if d == 1 else l[fh]
-            if not ((c[t] > lv) if d == 1 else (c[t] < lv)): continue              # candle closes beyond the first high
+            if (a, fh) in used: continue                                           # this high's breakout was already used or skipped
+            if not ((c[t] > lv >= c[t - 1]) if d == 1 else (c[t] < lv <= c[t - 1])): continue   # THE candle that closes beyond the first high
             # delta: same pattern on its own line, bottom = delta extreme around the price bottom
             prev = [p for p in P if p[1] == d and p[0] < a]; a0 = prev[-1][0] if prev else max(a - 60, 0)
             da = a0 + (int(np.argmin(cv[a0:fh + 1])) if d == 1 else int(np.argmax(cv[a0:fh + 1])))
             dp = pattern(cv, cv, da, t, d, retr)
-            if dp is None or not ((cv[t] > cv[dp[0]]) if d == 1 else (cv[t] < cv[dp[0]])): continue
+            if dp is None or not ((cv[t] > cv[dp[0]]) if d == 1 else (cv[t] < cv[dp[0]])):
+                used.add((a, fh)); continue                     # item 14: delta not confirming on that candle -> skip, wait for a new high's breakout
             stop = (l[pl] - TICK) if d == 1 else (h[pl] + TICK)
-            if (c[t] - lv) * d > (lv - stop) * d: used.add(a); continue          # already ran > 1R past the break: skip it
+            if (c[t] - lv) * d > (lv - stop) * d: used.add((a, fh)); continue    # the break candle already ran > 1R: skip it
             sig, A, FH, PL, DF = d, a, fh, pl, dp; break
         if not sig: t += 1; continue
-        used.add(A); e = o[t + 1]; risk = (e - stop) * sig
+        used.add(A); used.add((A, FH)); e = o[t + 1]; risk = (e - stop) * sig
         q = 2 if 0 < risk <= 37.5 else 1 if 0 < risk <= 75 else 0
         if q == 0: t += 1; continue
         tg = {1: e + sig * risk, 2: e + sig * 1.5 * risk}; legs = {1: None, 2: None} if q == 2 else {2: None}; j = t + 1
