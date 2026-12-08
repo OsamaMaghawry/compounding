@@ -90,3 +90,8 @@ No rule change is made in code without the user's OK.
 
 ## Standing
 - Report results as "our test", never "the strategy". 5-second candles only. Show all turning points.
+
+## Classic test (Dec 8, "one last time")
+- Built `structure_classic.py`: one HH/HL rule, swings sized by 1 x 1-minute ATR, delta HH/HL + above its last high,
+  stop a quarter swing beyond the higher low, 1R / 1.5R / structure exit. Settings fixed BEFORE results, never tuned.
+- 18 days: 138 trades, 38% win, -$1,086 (without top 3: -$1,713), 7 of 18 days green. Results: `results/structure_5s/classic/`.
