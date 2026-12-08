@@ -15,7 +15,10 @@ TARGET      the fair price.  Time exit 60 min after the window ends.  1 or 2 tra
 $250 risk per trade (MNQ, fractional), 0.75 pt cost.  June 1 - 30 2026."""
 import itertools, os, numpy as np, pandas as pd
 OUT = 'results/fair_price/'; os.makedirs(OUT, exist_ok=True)
-F = pd.read_csv('results/orderflow/nq_flow_1m_ext4.csv.gz', usecols=['time', 'o', 'h', 'l', 'c', 'v', 'buy', 'sell']).drop_duplicates('time').sort_values('time').reset_index(drop=True)
+FP_FILE = os.environ.get('FP_FILE', 'results/orderflow/nq_flow_1m_ext4.csv.gz')     # other file = price only (no delta) e.g. the 2025 year
+F = pd.read_csv(FP_FILE).drop_duplicates('time').sort_values('time').reset_index(drop=True)
+if 'buy' not in F: F['buy'] = 0.0; F['sell'] = 0.0
+ROLLS = F.time[F.instrument_id != F.instrument_id.shift()].values[1:] if 'instrument_id' in F else np.array([])
 F['ts'] = pd.to_datetime(F.time, unit='s', utc=True).dt.tz_convert('America/New_York')
 A0, A1 = os.environ.get('START', '2026-06-01'), os.environ.get('END', '2026-07-01')
 F = F[(F.ts >= str(pd.Timestamp(A0) - pd.Timedelta(days=4))[:10]) & (F.ts < A1)].reset_index(drop=True)
@@ -31,10 +34,18 @@ COST, RISK = .75, 250
 
 def windows():
     W = []
-    for name, mm, length in (('TOKYO', int(os.environ.get('TOKYO_M', 1200)), 90), ('LONDON', int(os.environ.get('LONDON_M', 180)), 90), ('NY', 570, 90)):
-        for i in np.nonzero(F.m.values == mm)[0]:
+    if os.environ.get('LOCAL'):                                               # session opens by local clock: Tokyo 09:00 JST, London 08:00 UK
+        tk = ts.dt.tz_convert('Asia/Tokyo'); ld = ts.dt.tz_convert('Europe/London')
+        starts = [('TOKYO', np.nonzero(((tk.dt.hour == 9) & (tk.dt.minute == 0)).values)[0]), ('LONDON', np.nonzero(((ld.dt.hour == 8) & (ld.dt.minute == 0)).values)[0]),
+                  ('NY', np.nonzero((F.m.values == 570))[0])]
+    else:
+        starts = [(name, np.nonzero(F.m.values == mm)[0]) for name, mm in (('TOKYO', int(os.environ.get('TOKYO_M', 1200))), ('LONDON', int(os.environ.get('LONDON_M', 180))), ('NY', 570))]
+    for name, idx_ in starts:
+        for i in idx_:
             if ts[i] < pd.Timestamp(A0, tz='America/New_York'): continue
-            W.append((name, i, length))
+            t0 = F.time.values[i]
+            if len(ROLLS) and np.any((ROLLS > t0 - 86400) & (ROLLS <= t0 + 150 * 60)): continue   # skip a day around a contract roll
+            W.append((name, i, 90))
     for mm in (510, 600, 840):                                                 # news: volume spike at the release minute
         for i in np.nonzero(F.m.values == mm)[0]:
             if ts[i] < pd.Timestamp(A0, tz='America/New_York') or i == 0: continue
