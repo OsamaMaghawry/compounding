@@ -1,0 +1,11 @@
+tk1|The idea was right but the stop was too tight (9 pts). One flush candle at 20:57 dipped 1 pt through the stop, then price went straight up to the target 15 minutes later. Lost on noise, not on direction.
+tk2|The bounce off the low looked like a turn, but it was one push up into the old breakdown area and then lower again. The stop was only 8 pts - one ordinary wiggle took it out. The 1-min stretch had not ended, it was just resting.
+tk3|Price drifted up all session with no real exhaustion. The lower high was tiny; the market made a new high 10 minutes after entry. A slow grind is not a stretch to fade.
+tk4|Thanksgiving evening (US holiday, very thin market). A 24-pt "stretch" is nothing; price chopped sideways, then broke out the top and kept going. Holiday sessions should be skipped.
+tk5|Price went straight through the stop 9 minutes after entry. A small higher low inside a falling market: the trend simply resumed.
+ny1|Trend day from the open (+150 pts straight up). The 2 ATR line is based on the quiet night, so it was crossed in the first minute - the move was 10x ATR, a real trend, not a stretch. The lower high was a 5-minute pause; stopped out in 4 minutes.
+ny2|A strong opening drive down. The bounce broke a swing high, but one sharp flush 3 minutes later went through the higher low and took the stop. Price then bounced, but never reached the target.
+ny3|A 9x ATR flush at the open. The bounce broke a swing high, but sellers came straight back; stopped in 4 minutes and the low was broken later. Fading a 200-pt opening drive is fading a trend.
+ny4|This one almost worked: it reached +1R and missed the target by about 3 points, the stop moved halfway, then price ripped to a new high. Shows why holding for 1.5R costs trades in fast markets.
+ld1|London open: very tight stop (6 pts). The cost (0.75 pt) alone is 12% of the risk, and one spike above the lower high stopped it in 2 minutes.
+win|For contrast, the clean case: a real stretch, a clear lower high well below the top, and price walked back toward fair to the 1.5R target in 32 minutes.
