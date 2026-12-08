@@ -1,0 +1,19 @@
+version,period,trades,win,usd,max_dd,avg_loss,winners_cut,losers_made_smaller
+base: stop above lower high,tune,74,57%,6917,764,-212,0,0
+base: stop above lower high,check,11,45%,767,841,-182,0,0
+base: stop above lower high,all,85,55%,7685,1236,-207,0,0
+halfway from the start,tune,74,38%,3485,994,-116,14,30
+halfway from the start,check,11,45%,1222,511,-106,0,5
+halfway from the start,all,85,39%,4707,994,-115,14,35
+two-thirds from the start,tune,74,45%,4624,1099,-147,9,30
+two-thirds from the start,check,11,45%,1097,593,-127,0,5
+two-thirds from the start,all,85,45%,5721,1099,-145,9,35
+move to halfway after +0.5R,tune,74,46%,4799,760,-156,8,13
+move to halfway after +0.5R,check,11,45%,972,761,-148,0,2
+move to halfway after +0.5R,all,85,46%,5771,1150,-155,8,15
+move to halfway after +1R,tune,74,55%,7167,764,-186,1,7
+move to halfway after +1R,check,11,45%,847,761,-169,0,1
+move to halfway after +1R,all,85,54%,8014,1156,-184,1,8
+move to breakeven after +1R,tune,74,49%,6681,764,-139,6,8
+move to breakeven after +1R,check,11,45%,1097,511,-127,0,2
+move to breakeven after +1R,all,85,48%,7778,906,-138,6,10

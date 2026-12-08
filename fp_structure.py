@@ -92,7 +92,7 @@ def run(W, fair, K, n, cdm, stop_m, rr=1.5):
         if why == 'time': x = c[v]
         R = ((x - e) * d - FP.COST) / risk
         rows.append(dict(session=name, day=str(ts[i0].date()), entry=ts[ei], exit=ts[v], side=d, e=e, fair=fp, stop=st, risk=risk, X=X,
-                         lower_high_bar=ts[k2], R=R, usd=R * FP.RISK, why=why))
+                         lower_high_bar=ts[k2], R=R, usd=R * FP.RISK, why=why, ei=ei, tend=tend))
     return pd.DataFrame(rows)
 
 
@@ -106,3 +106,25 @@ if __name__ == '__main__':
             r = dict(session=s, fair=fair, K=K, pivot_n=n, delta=cdm, stop=sm); r.update(stats(z, months) if len(z) else dict(trades=0)); res.append(r)
     R = pd.DataFrame(res).drop(columns=['TOKYO', 'LONDON', 'NY', 'NEWS_INLINE'], errors='ignore'); R.to_csv(OUT + f'grid_{tag}.csv', index=False)
     print(R.groupby(['session', 'delta']).agg(pos=('usd', lambda x: (x > 0).mean()), usd=('usd', 'median'), win=('win', 'median'), trades=('trades', 'median')).round(2))
+
+
+def manage(t, init_frac=1.0, move_at=None, move_frac=.5):
+    """Re-simulate the same trades with another stop, SAME position size and SAME target price as the base version.
+    init_frac : initial stop at this fraction of the base stop distance (1.0 = base, 0.5 = halfway)
+    move_at   : after price moved this many base-R in our favour, tighten the stop to move_frac of the base distance
+    Returns R in BASE risk units (so $ = R x $250 at the base size)."""
+    out = []
+    for r in t.itertuples():
+        d, e, risk, ei, tend = int(r.side), r.e, r.risk, int(r.ei), int(r.tend)
+        tp = e + d * 1.5 * risk; st = e - d * init_frac * risk; best = 0.0; why, v = 'time', tend
+        for v in range(ei, tend + 1):
+            if (h[v] >= st) if d == -1 else (l[v] <= st): x = st if (o[v] - st) * d > 0 or v == ei else o[v]; why = 'stop'; break
+            if (l[v] <= tp) if d == -1 else (h[v] >= tp): x = tp if (o[v] - tp) * d < 0 or v == ei else o[v]; why = 'tp'; break
+            best = max(best, ((l[v] if d == -1 else h[v]) - e) * d / risk * (1 if d == 1 else -1) * (1 if d == 1 else -1))
+            fav = ((e - l[v]) if d == -1 else (h[v] - e)) / risk
+            if move_at is not None and fav >= move_at:
+                ns = e - d * move_frac * risk
+                if (ns - st) * d > 0: st = ns
+        if why == 'time': x = c[v]
+        out.append(((x - e) * d - FP.COST) / risk)
+    return np.array(out)
