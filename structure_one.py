@@ -13,7 +13,7 @@ import numpy as np, pandas as pd, structure_turn as TU
 FEE, TICK, EQ = 1.5, .25, 1.0
 
 
-def run(D, size='medium', late=True, dsame=True):
+def run(D, size='medium', late=True, dsame=True, dretr=1/3):
     h, l, o, c, vw, cv = D.h.values, D.l.values, D.o.values, D.c.values, D.vwap.values, D.cvd.values
     n = len(D); mins = (D.ts.dt.hour * 60 + D.ts.dt.minute).values
     PM, PI, PJ, DI = TU.prep(D); P = {'small': sorted(PM), 'medium': PI, 'large': PJ}[size]
@@ -51,6 +51,9 @@ def run(D, size='medium', late=True, dsame=True):
                 bounce = cv[f + 1:t + 1].max() if d == -1 else cv[f + 1:t + 1].min()
                 if f >= t: continue
                 if not ((bounce < top and cv[t] < cv[f]) if d == -1 else (bounce > top and cv[t] > cv[f])): continue
+                # item 12 (user Dec 8): no broadening (delta high, then straight to a lower low). The delta lower high must be a
+                # real bounce: at least dretr (1/3, my number) of the delta drop from its top to its first low.
+                if (bounce - cv[f]) < dretr * (top - cv[f]) if d == -1 else (cv[f] - bounce) < dretr * (cv[f] - top): continue
                 sig, Hk, Lk = d, H, L1; break
             dl = [p for p in DP if p[1] == -d and p[2] <= t][-2:]; dh = [p for p in DP if p[1] == d and p[2] <= t]
             if len(dl) < 2 or not dh: continue

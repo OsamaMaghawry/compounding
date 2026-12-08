@@ -59,6 +59,12 @@ No rule change is made in code without the user's OK.
 - On June 1 delta did exactly that with price: top 1,724 (9:47:40), first low 1,208 (9:49:55), lower high 1,401 (9:50:35),
   broke 1,208 on the same candle as price (9:51:30). The test missed it (it compared older delta highs) -> fixed.
 
+## 12. No broadening delta (user, Dec 8, on the 10:19:50 short)
+- Delta went from a higher high straight down to a lower low: that is a broadening pattern, not a turn. We don't take it.
+- Delta must show: high, first low, a real lower high, then break the first low. Only then execute (price the same).
+- How the test measures "real lower high" (my number, user can change it): the delta bounce is at least 1/3 of its
+  drop from the top to the first low. 9:52 short: 193 of 516 (37%) -> real. 10:19:50 short: 78 of 489 (16%) -> not real.
+
 ## Parked
 - Big-trade bubbles ("forget about the bubble for now").
 
