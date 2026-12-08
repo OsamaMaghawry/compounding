@@ -13,7 +13,7 @@ import numpy as np, pandas as pd, structure_turn as TU
 FEE, TICK, EQ = 1.5, .25, 1.0
 
 
-def run(D, size='medium', late=True):
+def run(D, size='medium', late=True, dsame=True):
     h, l, o, c, vw, cv = D.h.values, D.l.values, D.o.values, D.c.values, D.vwap.values, D.cvd.values
     n = len(D); mins = (D.ts.dt.hour * 60 + D.ts.dt.minute).values
     PM, PI, PJ, DI = TU.prep(D); P = {'small': sorted(PM), 'medium': PI, 'large': PJ}[size]
@@ -41,6 +41,17 @@ def run(D, size='medium', late=True):
                 past = (c[L1:t + 1] > lv) if d == 1 else (c[L1:t + 1] < lv)
                 if not past.any() or not ((c[t] > lv) if d == 1 else (c[t] < lv)): continue
                 if (c[t] - lv) * d > (lv - lo_k) * d: continue
+            if dsame:
+                # AGREED_RULES item 11 (user Dec 8): delta does the SAME pattern as price, read on the same swings:
+                # delta top (around the price top), delta first low (lowest delta between the price top and the price
+                # lower high), delta lower high after it (below the delta top), and delta now below its first low. Sell; buy mirrors.
+                a_ = ls[-2][0] if len(ls) >= 2 and ls[-2][0] < L0 else max(L0 - 60, 0)
+                top = cv[a_:H + 1].max() if d == -1 else cv[a_:H + 1].min()
+                f = L0 + (int(np.argmin(cv[L0:L1 + 1])) if d == -1 else int(np.argmax(cv[L0:L1 + 1])))
+                bounce = cv[f + 1:t + 1].max() if d == -1 else cv[f + 1:t + 1].min()
+                if f >= t: continue
+                if not ((bounce < top and cv[t] < cv[f]) if d == -1 else (bounce > top and cv[t] > cv[f])): continue
+                sig, Hk, Lk = d, H, L1; break
             dl = [p for p in DP if p[1] == -d and p[2] <= t][-2:]; dh = [p for p in DP if p[1] == d and p[2] <= t]
             if len(dl) < 2 or not dh: continue
             if not (((cv[dl[1][0]] > cv[dl[0][0]]) and cv[t] > cv[dh[-1][0]]) if d == 1 else ((cv[dl[1][0]] < cv[dl[0][0]]) and cv[t] < cv[dh[-1][0]])): continue

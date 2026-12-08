@@ -54,6 +54,11 @@ No rule change is made in code without the user's OK.
   Act once a candle CLOSES below that first low. Buy is the mirror.
 - The test acted much later (on the next low after the third high): "this is too late".
 
+## 11. Delta at the entry (user, Dec 8, on the 9:47-9:52 sell)
+- Delta is read the same way as price: top, first low, lower high, then delta breaks its first low. That is the confirmation.
+- On June 1 delta did exactly that with price: top 1,724 (9:47:40), first low 1,208 (9:49:55), lower high 1,401 (9:50:35),
+  broke 1,208 on the same candle as price (9:51:30). The test missed it (it compared older delta highs) -> fixed.
+
 ## Parked
 - Big-trade bubbles ("forget about the bubble for now").
 
