@@ -13,7 +13,8 @@ OUT = 'results/delta_ma/'; os.makedirs(OUT, exist_ok=True)
 COST = .75
 F = pd.read_csv('results/orderflow/nq_flow_1m_ext4.csv.gz').drop_duplicates('time').sort_values('time')
 F['ts'] = pd.to_datetime(F.time, unit='s', utc=True).dt.tz_convert('America/New_York')
-F = F[(F.ts >= '2026-05-01') & (F.ts < '2026-07-01')].reset_index(drop=True)
+M0, M1 = os.environ.get('M0', '2026-06-01'), os.environ.get('M1', '2026-07-01')
+F = F[(F.ts >= str(pd.Timestamp(M0) - pd.Timedelta(days=31))[:10]) & (F.ts < M1)].reset_index(drop=True)
 F['dl'] = F.buy - F.sell; F['gday'] = (F.ts + pd.Timedelta(hours=6)).dt.date
 
 
@@ -33,11 +34,11 @@ D['avg10'] = D.rng.rolling(10, min_periods=5).mean().shift()
 hot_hour_at = pd.Series(H.hot.values, index=H.end.values)                  # usable from the hour's end
 
 
-def run(n, ma, sig, filt):
+def run(n, ma, sig, filt, L=9):
     B = bars(n)
     x = B.dl.cumsum() if sig == 'cvd' else B.dl
-    m = x.ewm(span=9, adjust=False).mean() if ma == 'EMA' else x.rolling(9).mean()
-    above = (x > m).values; up = above & ~np.roll(above, 1); dn = ~above & np.roll(above, 1); up[:10] = dn[:10] = False
+    m = x.ewm(span=L, adjust=False).mean() if ma == 'EMA' else x.rolling(L).mean()
+    above = (x > m).values; up = above & ~np.roll(above, 1); dn = ~above & np.roll(above, 1); up[:L + 1] = dn[:L + 1] = False
     # hour filter value at each bar close = last finished hour
     hh = hot_hour_at.reindex(B.end.values, method='ffill').fillna(False).values.astype(bool)
     run_h = B.groupby('gday').h.cummax().values; run_l = B.groupby('gday').l.cummin().values
@@ -46,7 +47,7 @@ def run(n, ma, sig, filt):
     mins = (B.ts.dt.hour * 60 + B.ts.dt.minute).values; endm = mins + n
     o, ts = B.o.values, B.ts
     skip = ((B.ts >= '2026-06-16 18:00') & (B.ts < '2026-06-17 18:00')).values   # roll evening
-    live = (B.ts >= '2026-06-01').values
+    live = (B.ts >= M0).values
     pos, ent, rows = 0, None, []
     for i in range(len(B) - 1):
         j = i + 1                                                                  # fill on next bar open
@@ -71,12 +72,10 @@ def stats(T):
 
 
 if __name__ == '__main__':
-    J = D.loc[[d for d in D.index if str(d) >= '2026-06-01']]
-    print('days with range >= 2x avg:', [str(d) for d in J.index[J.rng >= 2 * J.avg10]])
-    hj = H[H.ts >= '2026-06-01']; print('hot hours in June:', int(hj.hot.sum()), 'of', len(hj))
-    res = []
-    for n, ma, sig, filt in itertools.product((5, 10, 15, 60), ('EMA', 'SMA'), ('cvd', 'bar'), ('hour', 'day', 'either', 'none')):
-        T = run(n, ma, sig, filt); r = dict(tf=f'{n}m', ma=ma, delta=sig, filter=filt); r.update(stats(T)); res.append(r)
-        if sig == 'cvd' and filt == 'either': T.to_csv(OUT + f'trades_{n}m_{ma}_cvd_either.csv', index=False)
-    R = pd.DataFrame(res); R.to_csv(OUT + 'june2026_grid.csv', index=False); pd.set_option('display.width', 250)
+    hj = H[H.ts >= M0]; print('hot hours:', int(hj.hot.sum()), 'of', len(hj))
+    res = []; TAG = os.environ.get('TAG', M0[:7])
+    for n, (ma, L), sig, filt in itertools.product((5, 10, 15, 60), (('EMA', 9), ('SMA', 9), ('EMA', 20)), ('cvd', 'bar'), ('hour', 'none')):
+        T = run(n, ma, sig, filt, L); r = dict(month=TAG, tf=f'{n}m', ma=f'{ma}{L}', delta=sig, filter=filt); r.update(stats(T)); res.append(r)
+        T.to_csv(OUT + f'trades_{TAG}_{n}m_{ma}{L}_{sig}_{filt}.csv', index=False)
+    R = pd.DataFrame(res); R.to_csv(OUT + f'grid_{TAG}.csv', index=False); pd.set_option('display.width', 250)
     print(R.to_string(index=False))
