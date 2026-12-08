@@ -46,7 +46,8 @@ def run(n, ma, sig, filt, L=9):
     act = {'none': np.ones(len(B), bool), 'hour': hh, 'day': dd_, 'either': hh | dd_}[filt]
     mins = (B.ts.dt.hour * 60 + B.ts.dt.minute).values; endm = mins + n
     o, ts = B.o.values, B.ts
-    skip = ((B.ts >= '2026-06-16 18:00') & (B.ts < '2026-06-17 18:00')).values   # roll evening
+    skip = np.zeros(len(B), bool)                                                    # roll evenings (Globex day of the roll)
+    for rd in ('2026-06-16', '2026-09-15', '2026-12-15'): skip |= ((B.ts >= f'{rd} 18:00') & (B.ts < str(pd.Timestamp(rd) + pd.Timedelta(days=1))[:10] + ' 18:00')).values
     live = (B.ts >= M0).values
     pos, ent, rows = 0, None, []
     for i in range(len(B) - 1):
