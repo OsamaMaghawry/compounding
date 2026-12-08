@@ -1,0 +1,9 @@
+date,time,event,actual,forecast,label
+2026-01-09,08:30,NFP (Dec),50k,60k,inline
+2026-01-13,08:30,CPI (Dec),core 0.2%,core 0.3%,inline
+2026-01-28,14:00,FOMC hold,hold,hold,inline
+2026-02-11,08:30,NFP (Jan; delayed),130k,55k,surprise
+2026-02-13,08:30,CPI (Jan),hl 2.4%y core 0.3%,hl 2.5%y core 0.3%,inline
+2026-03-06,08:30,NFP (Feb),-92k,60k,surprise
+2026-03-11,08:30,CPI (Feb),hl 0.3% core 0.2%,hl 0.3% core 0.2%,inline
+2026-03-18,14:00,FOMC hold,hold,hold,inline
