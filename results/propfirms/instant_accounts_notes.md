@@ -1,0 +1,25 @@
+# Instant-funded accounts: what we found (Dec 5–9, 2026)
+
+## IQ Capital Instant (official figures from the user's screenshots, Dec 5)
+- 50K: $2,000 drawdown; choose ONE mode: 0.5% per-trade loss cap ($250) OR $1,000 daily loss limit.
+- 100K: $3,000 drawdown; $500 per-trade cap OR $1,500 daily limit.
+- No profit target. 30% best-day consistency at payout. Payout every 10 days. 90% split.
+- Fee $349 / $699; reset $299 / $599; up to 10 accounts. Position-loss mode only on dxFeed platforms.
+- Drawdown type (end of day vs intraday) not shown on the page.
+- User decision Dec 5: start with the 50K, lowest breach risk.
+
+## Tradeify Lightning (review sites; Tradeify pages blocked from the cloud machine)
+- 50K: $2,000 drawdown / $1,250 daily limit. 100K: $3,500 / $2,250 (accounts bought from Nov 23, 2026).
+  150K: $5,000–5,250 / $3,000–3,750.
+- End-of-day trailing drawdown. 20% best-day consistency at the first payout. 90% split.
+- Bots only if you are the sole owner/developer; the same bot may not run at other firms.
+- Copying your own trades between your own Tradeify accounts: allowed. Copying to OTHER firms: not addressed (ask in writing).
+
+## Lucid LucidDirect (instant; not tested by us)
+- Review sites: 20% consistency per payout cycle, payout caps about $1,000–3,500. Not confirmed on Lucid's own pages.
+
+## Our test (locked order-flow model, 21 days, Dec 5)
+- IQ 50K at $200–250 risk/trade: breach 1–4%. IQ 100K at $300: breach 1.5–3%, worst 10% of re-runs +$2,318.
+- Tradeify 150K at $400: breach 0.2–0.6% (bigger drawdown).
+- Consistency: best day was 32–36% of profit -> fails IQ's 30% (close) and Tradeify's 20% (far).
+  Extra days needed before the first payout: about 25 on IQ vs about 40 on Tradeify.
