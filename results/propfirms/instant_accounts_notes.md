@@ -23,3 +23,12 @@
 - Tradeify 150K at $400: breach 0.2–0.6% (bigger drawdown).
 - Consistency: best day was 32–36% of profit -> fails IQ's 30% (close) and Tradeify's 20% (far).
   Extra days needed before the first payout: about 25 on IQ vs about 40 on Tradeify.
+
+## Dec 9: payout comparison, 50K, discretionary trading, all rules met (review sites, verify on dashboards)
+| | Profit needed per payout | Cap per payout | You receive (90%) | Frequency |
+|---|---|---|---|---|
+| Tradeify Lightning | $3,000 first, then $2,000 (resets, no carry-over) | $2,000 (payouts 1-3), $2,500 (4+) | $1,800 then $2,250 | no minimum days (5-day cadence) |
+| LucidDirect | $3,000 first, then $2,500 | $2,000 (1-3), $2,500 (4-5) | $1,800 then $2,250 | not confirmed |
+| IQ Capital Instant | no goal; max 50% of profit | $1,500 | $1,350 (needs ~$3,000 profit) | every 10 active trading days |
+Bottom line: Tradeify Lightning pays most per dollar earned and fastest; Lucid second; IQ last (lower cap, 10-day wait).
+Copying: Tradeify help center (as quoted by third-party sites) allows copying between your own Tradeify accounts; copying from other firms is NOT addressed; bots across firms are banned. No Tradeify rules were pasted in this chat.
