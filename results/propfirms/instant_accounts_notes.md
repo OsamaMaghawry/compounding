@@ -43,3 +43,10 @@ Copying: Tradeify help center (as quoted by third-party sites) allows copying be
   - Funded Trader Agreement: "Holding a position in a Trader-Controlled Account opposite a position in an External Account constitutes hedging and is a breach" -> the agreement anticipates your own external accounts; only the opposite direction is banned.
   - Tradeify blog: "external copying" banned = signals / pass-your-challenge services.
   - Verdict: same-direction copying of your own manual trades from your own MFFU account looks allowed; never stated word for word.
+
+## Dec 10 decision: copy setup
+- Tradeify Lightning 50K switched to Tradovate by Tradeify support; Rithmic login still active too.
+- MFFU DeepCharts (MFFU edition) only connects "dx feed prop" / demo feeds: no Tradovate or Rithmic, so Tradeify can't be traded there.
+- Tradesyncer has no 0.5 multiplier.
+- Decision: MFFU leads at 1:1 from DeepCharts; Tradeify follows through Rithmic (Tradesyncer tiles: DxFeed = MFFU leader, Rithmic = Tradeify follower), same direction.
+- Later option: Tradeify leads (1 micro, Tradovate web DOM) and MFFU follows at 2x, with analysis in DeepCharts.
