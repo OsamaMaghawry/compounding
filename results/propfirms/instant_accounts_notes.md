@@ -38,3 +38,8 @@ Copying: Tradeify help center (as quoted by third-party sites) allows copying be
 - Tradeify help "Group Trading / Copy Trading": only between accounts you own and manage; third-party copiers at your own risk. Funded Trader Agreement bans copying with any other person, allows your own accounts.
   Copying from another firm is not stated in what we could read; one search summary says a Tradeify blog post bans external copying (Tradeify site blocked from the cloud machine, not verified). Ask Tradeify chat.
 - Copier setup: leader = smallest / most restricted account; bigger accounts follow at whole-number multipliers (e.g. Lightning 50K x1 leader, MFFU 100K x2).
+- Dec 10 later search (official Tradeify text, as quoted by search results):
+  - Help center: "Using a trade copier across your own accounts does not violate any Tradeify rules, provided every account trades in the same direction."
+  - Funded Trader Agreement: "Holding a position in a Trader-Controlled Account opposite a position in an External Account constitutes hedging and is a breach" -> the agreement anticipates your own external accounts; only the opposite direction is banned.
+  - Tradeify blog: "external copying" banned = signals / pass-your-challenge services.
+  - Verdict: same-direction copying of your own manual trades from your own MFFU account looks allowed; never stated word for word.
