@@ -32,3 +32,9 @@
 | IQ Capital Instant | no goal; max 50% of profit | $1,500 | $1,350 (needs ~$3,000 profit) | every 10 active trading days |
 Bottom line: Tradeify Lightning pays most per dollar earned and fastest; Lucid second; IQ last (lower cap, 10-day wait).
 Copying: Tradeify help center (as quoted by third-party sites) allows copying between your own Tradeify accounts; copying from other firms is NOT addressed; bots across firms are banned. No Tradeify rules were pasted in this chat.
+
+## Dec 10: copying between firms
+- The screenshot the user remembered (Dec 6) is FundedNext's help page: FundedNext allows copying your own trades to/from other prop firms (same name, verified).
+- Tradeify help "Group Trading / Copy Trading": only between accounts you own and manage; third-party copiers at your own risk. Funded Trader Agreement bans copying with any other person, allows your own accounts.
+  Copying from another firm is not stated in what we could read; one search summary says a Tradeify blog post bans external copying (Tradeify site blocked from the cloud machine, not verified). Ask Tradeify chat.
+- Copier setup: leader = smallest / most restricted account; bigger accounts follow at whole-number multipliers (e.g. Lightning 50K x1 leader, MFFU 100K x2).
