@@ -50,3 +50,9 @@ Copying: Tradeify help center (as quoted by third-party sites) allows copying be
 - Tradesyncer has no 0.5 multiplier.
 - Decision: MFFU leads at 1:1 from DeepCharts; Tradeify follows through Rithmic (Tradesyncer tiles: DxFeed = MFFU leader, Rithmic = Tradeify follower), same direction.
 - Later option: Tradeify leads (1 micro, Tradovate web DOM) and MFFU follows at 2x, with analysis in DeepCharts.
+
+## Dec 10: Tradeify drawdown lock (verified)
+- Tradeify help center, "Rules: Trailing Max Drawdowns" (https://help.tradeify.co/en/articles/10495897-rules-trailing-max-drawdowns), as quoted by search:
+  on Sim Funded accounts the EOD trailing drawdown locks when the EOD balance exceeds the drawdown amount by $100, or immediately on a payout request, whichever comes first.
+  Locked floor = starting balance + $100 (Lightning 50K: lock at EOD $52,100, floor $50,100). Never moves again.
+- Payout requests can't be edited or cancelled; failing the account or dropping below payout thresholds before processing means the payout is denied.
