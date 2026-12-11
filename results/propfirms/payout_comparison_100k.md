@@ -18,3 +18,9 @@ except LucidDirect payout goals/caps (official "Payout Objectives" article via w
 | $12k | +$4,038 | +$4,010 | +$3,189 | +$1,919 |
 | $20k | +$8,988 | +$8,960 | about +$10,250 | +$8,319 |
 Select Flex assumes a payout every $3k of funded profit. Crossover where the challenge route overtakes the instant route: about $16-18k total profit.
+
+## Dec 11 updates
+- MFFU Pro 100K price: "Starting at $241 based on current promotions" ($401 regular), from the saved Pro page. No activation fee.
+- MFFU Pro pays bi-weekly ("Get Paid Bi-Weekly" on the page); $100,000 = lifetime total of Sim Funded payouts per user (above it, profit goes to live); 3 consecutive payouts on one account -> reviewed for live.
+- Plan priced: 1x MFFU Pro 100K ($241) + 2x Tradeify Select Flex 100K ($186 each) = $613. Tradeify activation fee not in the saved pages - check at checkout.
+- Select Flex: take every payout you're eligible for; fewer payouts lets the $3,500 cap trap profit inside.
