@@ -47,3 +47,15 @@ Select Flex assumes a payout every $3k of funded profit. Crossover where the cha
 | **New total** | **25.9K** | **36.4K** | **38.1K** | **100.3K** |
 | Old: 2 Flex 100K + 2 Pro + Lightning | 25.4K | 32.7K | 32.7K | 90.7K |
 Both plans make the same trading profit ($45K/month).
+
+### Dec 11: recomputed keeping the full drawdown room after the lock (user rule)
+Rule: never withdraw below floor + full drawdown -> keep $2.1K inside a 50K, $3.1K inside a 100K.
+Assumes Select Flex locks at start + $100 like Lightning, and Flex 100K drawdown = $3K (both unverified).
+| | Month 1 | Month 2 | Month 3 | 3 months |
+|---|---|---|---|---|
+| 4 Flex 50K | 9.7K | 17.5K | 17.9K | 45.1K |
+| 2 Flex 100K | 9.7K | 12.6K | 12.6K | 34.9K |
+| Lightning 50K (approx.) | 2.7K | 4.1K | 4.5K | 11.3K |
+| 2 Pro 100K (already kept the $3.1K buffer) | 11.0K | 16.0K | 16.0K | 43.0K |
+| Total with 4x50K | 23.4K | 37.5K | 38.4K | 99.3K |
+| Total with 2x100K | 23.4K | 32.7K | 33.1K | 89.2K |
