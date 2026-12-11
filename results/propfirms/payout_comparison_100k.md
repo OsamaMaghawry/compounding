@@ -24,3 +24,16 @@ Select Flex assumes a payout every $3k of funded profit. Crossover where the cha
 - MFFU Pro pays bi-weekly ("Get Paid Bi-Weekly" on the page); $100,000 = lifetime total of Sim Funded payouts per user (above it, profit goes to live); 3 consecutive payouts on one account -> reviewed for live.
 - Plan priced: 1x MFFU Pro 100K ($241) + 2x Tradeify Select Flex 100K ($186 each) = $613. Tradeify activation fee not in the saved pages - check at checkout.
 - Select Flex: take every payout you're eligible for; fewer payouts lets the $3,500 cap trap profit inside.
+
+## Dec 11: 4 Flex 50K + 1 Lightning 50K + 2 Pro 100K ($10K/month per account, cash after split)
+- Flex 50K (bought after Sep 1, 2026): 50% up to $2,500 per payout, 5 winning days of $150, 90% (Tradeify help page). Twice a month -> $4.5K/month each.
+- Lightning 50K: $3K first goal then $2K, cap $2K (payouts 1-3) then $2.5K, 90%; ~3 payouts in month 1, ~4 later (5-day cadence, unverified).
+- Pro 100K: monthly payout, 80%, $3.1K buffer in month 1.
+
+| Plan | Month 1 | Month 2 | Month 3 | 3 months |
+|---|---|---|---|---|
+| 4 Flex 50K | 18.0K | 18.0K | 18.0K | 54.0K |
+| 1 Lightning 50K | 5.4K | 9.0K | 9.0K | 23.4K |
+| 2 Pro 100K | 11.0K | 16.0K | 16.0K | 43.0K |
+| **New total** | **34.4K** | **43.0K** | **43.0K** | **120.4K** |
+| Old plan: 2 Flex 100K + 2 Pro + Lightning | 27.2K | 37.6K | 37.6K | 102.4K |
