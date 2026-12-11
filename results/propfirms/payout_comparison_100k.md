@@ -37,3 +37,13 @@ Select Flex assumes a payout every $3k of funded profit. Crossover where the cha
 | 2 Pro 100K | 11.0K | 16.0K | 16.0K | 43.0K |
 | **New total** | **34.4K** | **43.0K** | **43.0K** | **120.4K** |
 | Old plan: 2 Flex 100K + 2 Pro + Lightning | 27.2K | 37.6K | 37.6K | 102.4K |
+
+### Correction (user): $10K/month per 100K = $5K/month per 50K
+| Plan | Month 1 | Month 2 | Month 3 | 3 months |
+|---|---|---|---|---|
+| 4 Flex 50K (twice a month, 50% of profit) | 11.3K | 16.3K | 17.6K | 45.1K |
+| 1 Lightning 50K (~$4K, $4.5K, $5K gross) | 3.6K | 4.1K | 4.5K | 12.2K |
+| 2 Pro 100K | 11.0K | 16.0K | 16.0K | 43.0K |
+| **New total** | **25.9K** | **36.4K** | **38.1K** | **100.3K** |
+| Old: 2 Flex 100K + 2 Pro + Lightning | 25.4K | 32.7K | 32.7K | 90.7K |
+Both plans make the same trading profit ($45K/month).
