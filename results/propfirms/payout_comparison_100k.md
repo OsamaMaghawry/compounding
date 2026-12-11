@@ -70,3 +70,14 @@ Pro 50K (third-party): $2K EOD drawdown, $2,100 buffer, 80%, bi-weekly, $1K min,
 | Total with 4 Pro 50K | 23.0K | 36.1K | 32.2K | 91.2K |
 *Month 3: all 6 Pro accounts together pass $100K gross lifetime -> Pro cash in month 3 capped at 27.7K (not 32K).
 Per 100K account (10K/month): Pro 21.5K vs Flex 17.5K over 3 months -> Pro wins at 100K, Flex wins at 50K.
+
+## Dec 11: Tradeify max-out before the live review (third-party sources)
+Largest Tradeify size = 150K (no 200K). Live review: 3 payouts on one account or 10 total (unconfirmed); live closes all Tradeify sim accounts, starts at $0.
+| Tradeify 150K plan | Payouts 1-3 cap | Max in 3 payouts (gross) |
+|---|---|---|
+| Select Flex 150K ($4,500 DD, ~$369 list) | $4,500 each (50% of profit) | $13,500 (needs $18K profit) |
+| Growth 150K | $2.5K / $3K / $4K | $9,500 |
+| Lightning 150K | $3,000 each | $9,000 |
+Flex per account, 3 max payouts: 50K 7.5K (10K profit), 100K 10.5K (14K), 150K 13.5K (18K).
+10 payouts total: 150K Flex = $45K gross ($40.5K cash) vs 50K Flex = $25K ($22.5K cash).
+Rule: wait until profit = 2x cap before each payout so every payout is the max.
