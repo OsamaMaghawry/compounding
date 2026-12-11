@@ -114,6 +114,9 @@ MR_TICKERS = ["SPY", "QQQ"]
 MR_SIZE_PER_TICKER = 0.25           # 25% of account equity per ticker (SPY 25% + QQQ 25% = 50%)
 MR_RSI_ENTRY = 10                   # buy when the 2-day RSI (today's live price as today's close) is below this
 MR_EXIT_MA = 5                      # sell when the live price is above the 5-day average (from the day after the buy)
+MR_TREND_FILTER = True              # True = MR buys only when the ticker's live price is above its 200-day average
+                                    # (no buying dips in a downtrend); exits are not affected. False = no filter
+MR_TREND_MA = 200                   # days in the trend average
 MR_STRATEGY_ID = "MR"
 
 # ============================================================================
@@ -3267,7 +3270,7 @@ def mr_indicators(api, tickers):
     """2-day RSI and 5-day average per ticker, using daily closes up to yesterday plus today's LIVE price."""
     today = pd.Timestamp(datetime.now(timezone('America/New_York')).date())
     live = get_prices(api, tickers)
-    data = yf.download(tickers, period="6mo", interval="1d", auto_adjust=True, progress=False, group_by='column')
+    data = yf.download(tickers, period="2y", interval="1d", auto_adjust=True, progress=False, group_by='column')
     closes = data['Close'] if isinstance(data.columns, pd.MultiIndex) else data[['Close']].rename(columns={'Close': tickers[0]})
     out = {}
     for t in tickers:
@@ -3281,7 +3284,8 @@ def mr_indicators(api, tickers):
         up = d.clip(lower=0).ewm(alpha=1 / 2, adjust=False).mean()
         dn = (-d.clip(upper=0)).ewm(alpha=1 / 2, adjust=False).mean()
         rsi2 = float((100 - 100 / (1 + up / dn)).iloc[-1])
-        out[t] = {"price": float(live[t]), "rsi2": rsi2, "sma": float(c.tail(MR_EXIT_MA).mean())}
+        trend = float(c.tail(MR_TREND_MA).mean()) if len(c) >= MR_TREND_MA else float("nan")
+        out[t] = {"price": float(live[t]), "rsi2": rsi2, "sma": float(c.tail(MR_EXIT_MA).mean()), "trend_ma": trend}
     return out
 
 
@@ -3313,7 +3317,11 @@ def run_mr(api, api_key, account_equity, account_qty):
                 continue
             x = ind[t]
             held = holdings.get(t, 0.0)
-            if held <= 0 and x["rsi2"] < MR_RSI_ENTRY and last_exit.get(t) != today:
+            trend_ok = (not MR_TREND_FILTER) or (x["trend_ma"] == x["trend_ma"] and x["price"] > x["trend_ma"])
+            if held <= 0 and x["rsi2"] < MR_RSI_ENTRY and last_exit.get(t) != today and not trend_ok:
+                notes.append(f"{t}: no trade - 2-day RSI {x['rsi2']:.1f} < {MR_RSI_ENTRY} but price ${x['price']:.2f} is "
+                             f"not above the {MR_TREND_MA}-day average ${x['trend_ma']:.2f} (trend filter)")
+            elif held <= 0 and x["rsi2"] < MR_RSI_ENTRY and last_exit.get(t) != today:
                 qty = floor_qty(account_equity * MR_SIZE_PER_TICKER / x["price"])
                 if qty > 0:
                     orders.append({'ticker': t, 'qty': qty, 'side': 'buy'})
@@ -3761,7 +3769,7 @@ if __name__ == "__main__":
 
             print("\n" + "="*60)
             print("ALTON RS HYBRID MODEL - EQUITY-BASED ALTON & 3-DAY CYCLES")
-            print("Code version: 2026-12-05 COMBO 1 (3-day execution, no pause) + all orders at once + live log")
+            print("Code version: 2026-12-11 COMBO 1 (3-day execution, no pause) + all orders at once + live log + MR 200-day filter")
             print(f"Alton: {(1-rs_allocation_percentage)*100:.0f}% | RS: {rs_allocation_percentage*100:.0f}%")
             print(f"Cash Reserve: {ALTON_CASH_RESERVE_PCT:.1f}% | Execution Days: {execution_days}")
             print(f"Min Confidence To Switch: {MIN_CONFIDENCE_TO_SWITCH*100:.0f}%")
