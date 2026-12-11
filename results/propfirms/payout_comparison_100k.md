@@ -59,3 +59,14 @@ Assumes Select Flex locks at start + $100 like Lightning, and Flex 100K drawdown
 | 2 Pro 100K (already kept the $3.1K buffer) | 11.0K | 16.0K | 16.0K | 43.0K |
 | Total with 4x50K | 23.4K | 37.5K | 38.4K | 99.3K |
 | Total with 2x100K | 23.4K | 32.7K | 33.1K | 89.2K |
+
+### Dec 11: 4 Pro 50K vs 4 Flex 50K (with Lightning + 2 Pro 100K, full drawdown room kept)
+Pro 50K (third-party): $2K EOD drawdown, $2,100 buffer, 80%, bi-weekly, $1K min, ~$159. $100K lifetime limit is per USER (shared with the 2 Pro 100K).
+| | Month 1 | Month 2 | Month 3 | 3 months |
+|---|---|---|---|---|
+| 4 Flex 50K | 9.7K | 17.5K | 17.9K | 45.1K |
+| 4 Pro 50K | 9.3K | 16.0K | 16.0K* | 41.3K* |
+| Total with 4 Flex 50K | 23.4K | 37.5K | 38.4K | 99.3K |
+| Total with 4 Pro 50K | 23.0K | 36.1K | 32.2K | 91.2K |
+*Month 3: all 6 Pro accounts together pass $100K gross lifetime -> Pro cash in month 3 capped at 27.7K (not 32K).
+Per 100K account (10K/month): Pro 21.5K vs Flex 17.5K over 3 months -> Pro wins at 100K, Flex wins at 50K.
